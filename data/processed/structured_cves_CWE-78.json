@@ -1,0 +1,1705 @@
+[
+  {
+    "cve_id": "CVE-1999-0067",
+    "description": "phf CGI program allows remote command execution through shell metacharacters.",
+    "references": [
+      "http://www.cert.org/advisories/CA-1996-06.html",
+      "http://www.osvdb.org/136",
+      "http://www.securityfocus.com/bid/629"
+    ],
+    "cvss": {
+      "version": "2.0",
+      "score": 10.0,
+      "severity": "HIGH",
+      "vector_string": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+      "attributes": {
+        "attack_complexity": "L",
+        "authentication": "N",
+        "confidentiality_impact": "C",
+        "integrity_impact": "C",
+        "availability_impact": "C"
+      }
+    },
+    "cwe": {
+      "id": "CWE-78"
+    },
+    "affected_products": [
+      "apache:http_server (application)",
+      "ncsa:ncsa_httpd (application)"
+    ],
+    "raw_cve": {
+      "cve": {
+        "id": "CVE-1999-0067",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "1996-03-20T05:00:00.000",
+        "lastModified": "2026-06-16T21:47:30.077",
+        "vulnStatus": "Modified",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "phf CGI program allows remote command execution through shell metacharacters."
+          }
+        ],
+        "affected": [
+          {
+            "source": "cve@mitre.org",
+            "affectedData": [
+              {
+                "vendor": "n/a",
+                "product": "n/a",
+                "versions": [
+                  {
+                    "version": "n/a",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV2": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "2.0",
+                "vectorString": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+                "baseScore": 10.0,
+                "accessVector": "NETWORK",
+                "accessComplexity": "LOW",
+                "authentication": "NONE",
+                "confidentialityImpact": "COMPLETE",
+                "integrityImpact": "COMPLETE",
+                "availabilityImpact": "COMPLETE"
+              },
+              "baseSeverity": "HIGH",
+              "exploitabilityScore": 10.0,
+              "impactScore": 10.0,
+              "acInsufInfo": false,
+              "obtainAllPrivilege": true,
+              "obtainUserPrivilege": false,
+              "obtainOtherPrivilege": false,
+              "userInteractionRequired": false
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-78"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:apache:http_server:1.0.3:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "B5EA86B9-4F86-4ADA-BC6A-4F6E261848F6"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:ncsa:ncsa_httpd:1.5a:*:export:*:*:*:*:*",
+                    "matchCriteriaId": "7D7735EC-8C34-4C2B-B8CC-154182D070C2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "http://www.cert.org/advisories/CA-1996-06.html",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Third Party Advisory",
+              "US Government Resource"
+            ]
+          },
+          {
+            "url": "http://www.osvdb.org/136",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/629",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link",
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          },
+          {
+            "url": "http://www.cert.org/advisories/CA-1996-06.html",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Third Party Advisory",
+              "US Government Resource"
+            ]
+          },
+          {
+            "url": "http://www.osvdb.org/136",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/629",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link",
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "cve_id": "CVE-2001-1583",
+    "description": "lpd daemon (in.lpd) in Solaris 8 and earlier allows remote attackers to execute arbitrary commands via a job request with a crafted control file that is not properly handled when lpd invokes a mail program. NOTE: this might be the same vulnerability as CVE-2000-1220.",
+    "references": [
+      "http://marc.info/?l=bugtraq&m=99929694701826&w=2",
+      "http://metasploit.com/projects/Framework/modules/exploits/solaris_lpd_exec.pm",
+      "http://www.derkeiler.com/Mailing-Lists/securityfocus/incidents/2001-08/0490.html",
+      "http://www.osvdb.org/15131",
+      "http://www.securityfocus.com/bid/3274",
+      "https://exchange.xforce.ibmcloud.com/vulnerabilities/7087"
+    ],
+    "cvss": {
+      "version": "2.0",
+      "score": 10.0,
+      "severity": "HIGH",
+      "vector_string": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+      "attributes": {
+        "attack_complexity": "L",
+        "authentication": "N",
+        "confidentiality_impact": "C",
+        "integrity_impact": "C",
+        "availability_impact": "C"
+      }
+    },
+    "cwe": {
+      "id": "CWE-78"
+    },
+    "affected_products": [
+      "sun:sunos (operating system)"
+    ],
+    "raw_cve": {
+      "cve": {
+        "id": "CVE-2001-1583",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "2001-12-31T05:00:00.000",
+        "lastModified": "2026-06-16T21:56:33.140",
+        "vulnStatus": "Modified",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "lpd daemon (in.lpd) in Solaris 8 and earlier allows remote attackers to execute arbitrary commands via a job request with a crafted control file that is not properly handled when lpd invokes a mail program. NOTE: this might be the same vulnerability as CVE-2000-1220."
+          }
+        ],
+        "affected": [
+          {
+            "source": "cve@mitre.org",
+            "affectedData": [
+              {
+                "vendor": "n/a",
+                "product": "n/a",
+                "versions": [
+                  {
+                    "version": "n/a",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV2": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "2.0",
+                "vectorString": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+                "baseScore": 10.0,
+                "accessVector": "NETWORK",
+                "accessComplexity": "LOW",
+                "authentication": "NONE",
+                "confidentialityImpact": "COMPLETE",
+                "integrityImpact": "COMPLETE",
+                "availabilityImpact": "COMPLETE"
+              },
+              "baseSeverity": "HIGH",
+              "exploitabilityScore": 10.0,
+              "impactScore": 10.0,
+              "acInsufInfo": false,
+              "obtainAllPrivilege": true,
+              "obtainUserPrivilege": false,
+              "obtainOtherPrivilege": false,
+              "userInteractionRequired": false
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-78"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:sun:sunos:*:*:*:*:*:*:*:*",
+                    "versionEndIncluding": "5.9",
+                    "matchCriteriaId": "7B1F21FE-C4F7-4760-B565-32D4D679BC93"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "http://marc.info/?l=bugtraq&m=99929694701826&w=2",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Mailing List",
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "http://metasploit.com/projects/Framework/modules/exploits/solaris_lpd_exec.pm",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.derkeiler.com/Mailing-Lists/securityfocus/incidents/2001-08/0490.html",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.osvdb.org/15131",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/3274",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Exploit",
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          },
+          {
+            "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/7087",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          },
+          {
+            "url": "http://marc.info/?l=bugtraq&m=99929694701826&w=2",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Mailing List",
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "http://metasploit.com/projects/Framework/modules/exploits/solaris_lpd_exec.pm",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.derkeiler.com/Mailing-Lists/securityfocus/incidents/2001-08/0490.html",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.osvdb.org/15131",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/3274",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Exploit",
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          },
+          {
+            "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/7087",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "cve_id": "CVE-2002-0061",
+    "description": "Apache for Win32 before 1.3.24, and 2.0.x before 2.0.34-beta, allows remote attackers to execute arbitrary commands via shell metacharacters (a | pipe character) provided as arguments to batch (.bat) or .cmd scripts, which are sent unfiltered to the shell interpreter, typically cmd.exe.",
+    "references": [
+      "http://marc.info/?l=bugtraq&m=101674082427358&w=2",
+      "http://online.securityfocus.com/archive/1/263927",
+      "http://www.apacheweek.com/issues/02-03-29#apache1324",
+      "http://www.iss.net/security_center/static/8589.php",
+      "http://www.securityfocus.com/bid/4335",
+      "https://lists.apache.org/thread.html/r5419c9ba0951ef73a655362403d12bb8d10fab38274deb3f005816f5%40%3Ccvs.httpd.apache.org%3E",
+      "https://lists.apache.org/thread.html/r9f93cf6dde308d42a9c807784e8102600d0397f5f834890708bf6920%40%3Ccvs.httpd.apache.org%3E",
+      "https://lists.apache.org/thread.html/rf2f0f3611f937cf6cfb3b4fe4a67f69885855126110e1e3f2fb2728e%40%3Ccvs.httpd.apache.org%3E",
+      "https://lists.apache.org/thread.html/rf6449464fd8b7437704c55f88361b66f12d5b5f90bcce66af4be4ba9%40%3Ccvs.httpd.apache.org%3E"
+    ],
+    "cvss": {
+      "version": "2.0",
+      "score": 7.5,
+      "severity": "HIGH",
+      "vector_string": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+      "attributes": {
+        "attack_complexity": "L",
+        "authentication": "N",
+        "confidentiality_impact": "P",
+        "integrity_impact": "P",
+        "availability_impact": "P"
+      }
+    },
+    "cwe": {
+      "id": "CWE-78"
+    },
+    "affected_products": [
+      "apache:http_server (application)"
+    ],
+    "raw_cve": {
+      "cve": {
+        "id": "CVE-2002-0061",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "2002-03-21T05:00:00.000",
+        "lastModified": "2026-06-16T21:56:41.263",
+        "vulnStatus": "Modified",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Apache for Win32 before 1.3.24, and 2.0.x before 2.0.34-beta, allows remote attackers to execute arbitrary commands via shell metacharacters (a | pipe character) provided as arguments to batch (.bat) or .cmd scripts, which are sent unfiltered to the shell interpreter, typically cmd.exe."
+          },
+          {
+            "lang": "es",
+            "value": "El servidor Apache, en sus verisones para Win32 1.3.24  y anteriores, y 2.0.x hasta la 2.0.34-beta, permite que atacantes remotos ejecuten cualquier comando a trav\u00e9s del metacaracter \"|\" de la shell. Estos comandos vienen como argumentos a scrips .bat o .cmd. A su vez estos scripts pasan sin filtrado al int\u00e9rprete de shell, normalmente cmd.exe"
+          }
+        ],
+        "affected": [
+          {
+            "source": "cve@mitre.org",
+            "affectedData": [
+              {
+                "vendor": "n/a",
+                "product": "n/a",
+                "versions": [
+                  {
+                    "version": "n/a",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV2": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "2.0",
+                "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+                "baseScore": 7.5,
+                "accessVector": "NETWORK",
+                "accessComplexity": "LOW",
+                "authentication": "NONE",
+                "confidentialityImpact": "PARTIAL",
+                "integrityImpact": "PARTIAL",
+                "availabilityImpact": "PARTIAL"
+              },
+              "baseSeverity": "HIGH",
+              "exploitabilityScore": 10.0,
+              "impactScore": 6.4,
+              "acInsufInfo": false,
+              "obtainAllPrivilege": false,
+              "obtainUserPrivilege": false,
+              "obtainOtherPrivilege": true,
+              "userInteractionRequired": false
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-78"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*",
+                    "versionEndExcluding": "1.3.24",
+                    "matchCriteriaId": "4E3B99BC-3492-44F9-AF86-9B91379325AA"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*",
+                    "versionStartIncluding": "2.0.0",
+                    "versionEndExcluding": "2.0.34",
+                    "matchCriteriaId": "B32475E9-ACE6-440E-B919-05C561C5ADBA"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "http://marc.info/?l=bugtraq&m=101674082427358&w=2",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Mailing List",
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "http://online.securityfocus.com/archive/1/263927",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link",
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          },
+          {
+            "url": "http://www.apacheweek.com/issues/02-03-29#apache1324",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Release Notes"
+            ]
+          },
+          {
+            "url": "http://www.iss.net/security_center/static/8589.php",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/4335",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link",
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          },
+          {
+            "url": "https://lists.apache.org/thread.html/r5419c9ba0951ef73a655362403d12bb8d10fab38274deb3f005816f5%40%3Ccvs.httpd.apache.org%3E",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Issue Tracking",
+              "Mailing List",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "https://lists.apache.org/thread.html/r9f93cf6dde308d42a9c807784e8102600d0397f5f834890708bf6920%40%3Ccvs.httpd.apache.org%3E",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Issue Tracking",
+              "Mailing List",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "https://lists.apache.org/thread.html/rf2f0f3611f937cf6cfb3b4fe4a67f69885855126110e1e3f2fb2728e%40%3Ccvs.httpd.apache.org%3E",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Issue Tracking",
+              "Mailing List",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "https://lists.apache.org/thread.html/rf6449464fd8b7437704c55f88361b66f12d5b5f90bcce66af4be4ba9%40%3Ccvs.httpd.apache.org%3E",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Issue Tracking",
+              "Mailing List",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "http://marc.info/?l=bugtraq&m=101674082427358&w=2",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Mailing List",
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "http://online.securityfocus.com/archive/1/263927",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link",
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          },
+          {
+            "url": "http://www.apacheweek.com/issues/02-03-29#apache1324",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Release Notes"
+            ]
+          },
+          {
+            "url": "http://www.iss.net/security_center/static/8589.php",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/4335",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link",
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          },
+          {
+            "url": "https://lists.apache.org/thread.html/r5419c9ba0951ef73a655362403d12bb8d10fab38274deb3f005816f5%40%3Ccvs.httpd.apache.org%3E",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Issue Tracking",
+              "Mailing List",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "https://lists.apache.org/thread.html/r9f93cf6dde308d42a9c807784e8102600d0397f5f834890708bf6920%40%3Ccvs.httpd.apache.org%3E",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Issue Tracking",
+              "Mailing List",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "https://lists.apache.org/thread.html/rf2f0f3611f937cf6cfb3b4fe4a67f69885855126110e1e3f2fb2728e%40%3Ccvs.httpd.apache.org%3E",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Issue Tracking",
+              "Mailing List",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "https://lists.apache.org/thread.html/rf6449464fd8b7437704c55f88361b66f12d5b5f90bcce66af4be4ba9%40%3Ccvs.httpd.apache.org%3E",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Issue Tracking",
+              "Mailing List",
+              "Vendor Advisory"
+            ]
+          }
+        ],
+        "vendorComments": [
+          {
+            "organization": "Apache",
+            "comment": "Fixed in Apache HTTP Server 1.3.24:\nhttp://httpd.apache.org/security/vulnerabilities_13.html",
+            "lastModified": "2008-07-02T00:00:00"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "cve_id": "CVE-2002-1660",
+    "description": "calendar.php in vBulletin before 2.2.0 allows remote attackers to execute arbitrary commands via shell metacharacters in the command parameter.",
+    "references": [
+      "http://securitytracker.com/id?1005284",
+      "http://www.securiteam.com/exploits/5QP0P158AC.html",
+      "http://www.securityfocus.com/bid/5820",
+      "https://exchange.xforce.ibmcloud.com/vulnerabilities/10176"
+    ],
+    "cvss": {
+      "version": "2.0",
+      "score": 7.5,
+      "severity": "HIGH",
+      "vector_string": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+      "attributes": {
+        "attack_complexity": "L",
+        "authentication": "N",
+        "confidentiality_impact": "P",
+        "integrity_impact": "P",
+        "availability_impact": "P"
+      }
+    },
+    "cwe": {
+      "id": "CWE-78"
+    },
+    "affected_products": [
+      "jelsoft:vbulletin (application)"
+    ],
+    "raw_cve": {
+      "cve": {
+        "id": "CVE-2002-1660",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "2002-12-31T05:00:00.000",
+        "lastModified": "2026-06-16T21:59:44.500",
+        "vulnStatus": "Modified",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "calendar.php in vBulletin before 2.2.0 allows remote attackers to execute arbitrary commands via shell metacharacters in the command parameter."
+          }
+        ],
+        "affected": [
+          {
+            "source": "cve@mitre.org",
+            "affectedData": [
+              {
+                "vendor": "n/a",
+                "product": "n/a",
+                "versions": [
+                  {
+                    "version": "n/a",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV2": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "2.0",
+                "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+                "baseScore": 7.5,
+                "accessVector": "NETWORK",
+                "accessComplexity": "LOW",
+                "authentication": "NONE",
+                "confidentialityImpact": "PARTIAL",
+                "integrityImpact": "PARTIAL",
+                "availabilityImpact": "PARTIAL"
+              },
+              "baseSeverity": "HIGH",
+              "exploitabilityScore": 10.0,
+              "impactScore": 6.4,
+              "acInsufInfo": false,
+              "obtainAllPrivilege": false,
+              "obtainUserPrivilege": false,
+              "obtainOtherPrivilege": false,
+              "userInteractionRequired": false
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-78"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:jelsoft:vbulletin:*:*:*:*:*:*:*:*",
+                    "versionEndIncluding": "2.1.9",
+                    "matchCriteriaId": "D82C8942-7C53-429C-95FD-3548A65746D9"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "http://securitytracker.com/id?1005284",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Exploit",
+              "Patch"
+            ]
+          },
+          {
+            "url": "http://www.securiteam.com/exploits/5QP0P158AC.html",
+            "source": "cve@mitre.org"
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/5820",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Exploit"
+            ]
+          },
+          {
+            "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/10176",
+            "source": "cve@mitre.org"
+          },
+          {
+            "url": "http://securitytracker.com/id?1005284",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Exploit",
+              "Patch"
+            ]
+          },
+          {
+            "url": "http://www.securiteam.com/exploits/5QP0P158AC.html",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/5820",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Exploit"
+            ]
+          },
+          {
+            "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/10176",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "cve_id": "CVE-2002-1898",
+    "description": "Terminal 1.3 in Apple Mac OS X 10.2 allows remote attackers to execute arbitrary commands via shell metacharacters in a telnet:// link, which is executed by Terminal.app window.",
+    "references": [
+      "http://apple.slashdot.org/apple/02/09/21/122236.shtml?tid=172",
+      "http://lists.apple.com/archives/security-announce/2002/Sep/msg00001.html",
+      "http://www.iss.net/security_center/static/10156.php",
+      "http://www.securityfocus.com/bid/5768"
+    ],
+    "cvss": {
+      "version": "2.0",
+      "score": 7.2,
+      "severity": "HIGH",
+      "vector_string": "AV:L/AC:L/Au:N/C:C/I:C/A:C",
+      "attributes": {
+        "attack_complexity": "L",
+        "authentication": "N",
+        "confidentiality_impact": "C",
+        "integrity_impact": "C",
+        "availability_impact": "C"
+      }
+    },
+    "cwe": {
+      "id": "CWE-78"
+    },
+    "affected_products": [
+      "apple:terminal (application)"
+    ],
+    "raw_cve": {
+      "cve": {
+        "id": "CVE-2002-1898",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "2002-12-31T05:00:00.000",
+        "lastModified": "2026-06-16T22:00:15.930",
+        "vulnStatus": "Modified",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Terminal 1.3 in Apple Mac OS X 10.2 allows remote attackers to execute arbitrary commands via shell metacharacters in a telnet:// link, which is executed by Terminal.app window."
+          }
+        ],
+        "affected": [
+          {
+            "source": "cve@mitre.org",
+            "affectedData": [
+              {
+                "vendor": "n/a",
+                "product": "n/a",
+                "versions": [
+                  {
+                    "version": "n/a",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV2": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "2.0",
+                "vectorString": "AV:L/AC:L/Au:N/C:C/I:C/A:C",
+                "baseScore": 7.2,
+                "accessVector": "LOCAL",
+                "accessComplexity": "LOW",
+                "authentication": "NONE",
+                "confidentialityImpact": "COMPLETE",
+                "integrityImpact": "COMPLETE",
+                "availabilityImpact": "COMPLETE"
+              },
+              "baseSeverity": "HIGH",
+              "exploitabilityScore": 3.9,
+              "impactScore": 10.0,
+              "acInsufInfo": false,
+              "obtainAllPrivilege": true,
+              "obtainUserPrivilege": false,
+              "obtainOtherPrivilege": false,
+              "userInteractionRequired": false
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-78"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "operator": "AND",
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:apple:terminal:*:*:*:*:*:*:*:*",
+                    "versionEndExcluding": "1.3.1",
+                    "matchCriteriaId": "4BA786C7-14EB-47CD-A3D1-9FACA63A1143"
+                  }
+                ]
+              },
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": false,
+                    "criteria": "cpe:2.3:o:apple:mac_os_x:10.2:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "CDCF4FB3-F781-46D5-BEE7-485B3DC78B83"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "http://apple.slashdot.org/apple/02/09/21/122236.shtml?tid=172",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "http://lists.apple.com/archives/security-announce/2002/Sep/msg00001.html",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Mailing List",
+              "Patch",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "http://www.iss.net/security_center/static/10156.php",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link",
+              "Patch"
+            ]
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/5768",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link",
+              "Exploit",
+              "Patch",
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          },
+          {
+            "url": "http://apple.slashdot.org/apple/02/09/21/122236.shtml?tid=172",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "http://lists.apple.com/archives/security-announce/2002/Sep/msg00001.html",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Mailing List",
+              "Patch",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "http://www.iss.net/security_center/static/10156.php",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link",
+              "Patch"
+            ]
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/5768",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link",
+              "Exploit",
+              "Patch",
+              "Third Party Advisory",
+              "VDB Entry"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "cve_id": "CVE-2003-0041",
+    "description": "Kerberos FTP client allows remote FTP sites to execute arbitrary code via a pipe (|) character in a filename that is retrieved by the client.",
+    "references": [
+      "http://archives.neohapsis.com/archives/vulnwatch/2003-q1/0047.html",
+      "http://secunia.com/advisories/7979",
+      "http://secunia.com/advisories/8114",
+      "http://www.mandriva.com/security/advisories?name=MDKSA-2003:021",
+      "http://www.redhat.com/support/errata/RHSA-2003-020.html"
+    ],
+    "cvss": {
+      "version": "2.0",
+      "score": 10.0,
+      "severity": "HIGH",
+      "vector_string": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+      "attributes": {
+        "attack_complexity": "L",
+        "authentication": "N",
+        "confidentiality_impact": "C",
+        "integrity_impact": "C",
+        "availability_impact": "C"
+      }
+    },
+    "cwe": {
+      "id": "CWE-78"
+    },
+    "affected_products": [
+      "mandrakesoft:mandrake_linux (operating system)",
+      "mandrakesoft:mandrake_multi_network_firewall (application)",
+      "mit:kerberos_ftp_client (application)",
+      "redhat:linux (operating system)"
+    ],
+    "raw_cve": {
+      "cve": {
+        "id": "CVE-2003-0041",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "2003-02-19T05:00:00.000",
+        "lastModified": "2026-06-16T22:01:24.100",
+        "vulnStatus": "Modified",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Kerberos FTP client allows remote FTP sites to execute arbitrary code via a pipe (|) character in a filename that is retrieved by the client."
+          },
+          {
+            "lang": "es",
+            "value": "El cliente de ftp Kerberos permite a sitios FTP remotos ejecutar c\u00f3digo arbitrario mediante un car\u00e1cter de tuber\u00eda (|) en un nombre de fichero que recupera el cliente"
+          }
+        ],
+        "affected": [
+          {
+            "source": "cve@mitre.org",
+            "affectedData": [
+              {
+                "vendor": "n/a",
+                "product": "n/a",
+                "versions": [
+                  {
+                    "version": "n/a",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV2": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "2.0",
+                "vectorString": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+                "baseScore": 10.0,
+                "accessVector": "NETWORK",
+                "accessComplexity": "LOW",
+                "authentication": "NONE",
+                "confidentialityImpact": "COMPLETE",
+                "integrityImpact": "COMPLETE",
+                "availabilityImpact": "COMPLETE"
+              },
+              "baseSeverity": "HIGH",
+              "exploitabilityScore": 10.0,
+              "impactScore": 10.0,
+              "acInsufInfo": false,
+              "obtainAllPrivilege": true,
+              "obtainUserPrivilege": false,
+              "obtainOtherPrivilege": false,
+              "userInteractionRequired": false
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-78"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:mit:kerberos_ftp_client:*:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "B51B344D-A39A-4318-B291-88C5FD8513A1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:redhat:linux:6.2:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "0633B5A6-7A88-4A96-9462-4C09D124ED36"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:redhat:linux:7.0:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "29B186E5-7C2F-466E-AA4A-8F2B618F8A14"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:redhat:linux:7.1:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "1D46E093-1C68-43BB-B281-12117EC8DE0F"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:redhat:linux:7.2:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "E562907F-D915-4030-847A-3C6834A80D4E"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:redhat:linux:7.3:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "138985E6-5107-4E8B-A801-C3D5FE075227"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:redhat:linux:8.0:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "038FEDE7-986F-4CA5-9003-BA68352B87D4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:mandrakesoft:mandrake_multi_network_firewall:8.2:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "E4F3F3BB-E004-4FD9-9580-F2D5F3ED3701"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:mandrakesoft:mandrake_linux:8.1:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "205EF72B-7334-4AE0-9CA6-D2E8E5910C8E"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:mandrakesoft:mandrake_linux:8.2:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "DEB99324-3062-426F-8E2F-44DC3A7ADB2A"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:o:mandrakesoft:mandrake_linux:9.0:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "33F6F859-B7B8-4072-B073-6CC8291D642E"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "http://archives.neohapsis.com/archives/vulnwatch/2003-q1/0047.html",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://secunia.com/advisories/7979",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://secunia.com/advisories/8114",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.mandriva.com/security/advisories?name=MDKSA-2003:021",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "http://www.redhat.com/support/errata/RHSA-2003-020.html",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Broken Link",
+              "Patch",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "http://archives.neohapsis.com/archives/vulnwatch/2003-q1/0047.html",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://secunia.com/advisories/7979",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://secunia.com/advisories/8114",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link"
+            ]
+          },
+          {
+            "url": "http://www.mandriva.com/security/advisories?name=MDKSA-2003:021",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Third Party Advisory"
+            ]
+          },
+          {
+            "url": "http://www.redhat.com/support/errata/RHSA-2003-020.html",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Broken Link",
+              "Patch",
+              "Vendor Advisory"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "cve_id": "CVE-2004-2732",
+    "description": "nbmember.cgi in Netbilling 2.0 allows remote attackers to obtain sensitive information via the cmd=test option, which can be leveraged to determine the access key.",
+    "references": [
+      "http://securitytracker.com/id?1011881",
+      "http://web.archive.org/web/20041106200147/http://www.it-helpnet.de/bugless/bugs.php?mode=show&id=8&SID=",
+      "http://www.osvdb.org/10902",
+      "http://www.securityfocus.com/bid/11504",
+      "https://exchange.xforce.ibmcloud.com/vulnerabilities/17865"
+    ],
+    "cvss": {
+      "version": "2.0",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "vector_string": "AV:N/AC:M/Au:N/C:P/I:N/A:N",
+      "attributes": {
+        "attack_complexity": "M",
+        "authentication": "N",
+        "confidentiality_impact": "P",
+        "integrity_impact": "N",
+        "availability_impact": "N"
+      }
+    },
+    "cwe": {
+      "id": "CWE-78"
+    },
+    "affected_products": [
+      "netbilling:netbilling (application)"
+    ],
+    "raw_cve": {
+      "cve": {
+        "id": "CVE-2004-2732",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "2004-12-31T05:00:00.000",
+        "lastModified": "2026-06-16T22:10:14.617",
+        "vulnStatus": "Modified",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "nbmember.cgi in Netbilling 2.0 allows remote attackers to obtain sensitive information via the cmd=test option, which can be leveraged to determine the access key."
+          }
+        ],
+        "affected": [
+          {
+            "source": "cve@mitre.org",
+            "affectedData": [
+              {
+                "vendor": "n/a",
+                "product": "n/a",
+                "versions": [
+                  {
+                    "version": "n/a",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV2": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "2.0",
+                "vectorString": "AV:N/AC:M/Au:N/C:P/I:N/A:N",
+                "baseScore": 4.3,
+                "accessVector": "NETWORK",
+                "accessComplexity": "MEDIUM",
+                "authentication": "NONE",
+                "confidentialityImpact": "PARTIAL",
+                "integrityImpact": "NONE",
+                "availabilityImpact": "NONE"
+              },
+              "baseSeverity": "MEDIUM",
+              "exploitabilityScore": 8.6,
+              "impactScore": 2.9,
+              "acInsufInfo": false,
+              "obtainAllPrivilege": false,
+              "obtainUserPrivilege": false,
+              "obtainOtherPrivilege": false,
+              "userInteractionRequired": false
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-78"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:netbilling:netbilling:2.0:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "63115A57-8FF7-4199-8E50-30FC014D1245"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "http://securitytracker.com/id?1011881",
+            "source": "cve@mitre.org"
+          },
+          {
+            "url": "http://web.archive.org/web/20041106200147/http://www.it-helpnet.de/bugless/bugs.php?mode=show&id=8&SID=",
+            "source": "cve@mitre.org"
+          },
+          {
+            "url": "http://www.osvdb.org/10902",
+            "source": "cve@mitre.org"
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/11504",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Exploit"
+            ]
+          },
+          {
+            "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/17865",
+            "source": "cve@mitre.org"
+          },
+          {
+            "url": "http://securitytracker.com/id?1011881",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          },
+          {
+            "url": "http://web.archive.org/web/20041106200147/http://www.it-helpnet.de/bugless/bugs.php?mode=show&id=8&SID=",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          },
+          {
+            "url": "http://www.osvdb.org/10902",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/11504",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Exploit"
+            ]
+          },
+          {
+            "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/17865",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "cve_id": "CVE-2005-2368",
+    "description": "vim 6.3 before 6.3.082, with modelines enabled, allows external user-assisted attackers to execute arbitrary commands via shell metacharacters in the (1) glob or (2) expand commands of a foldexpr expression for calculating fold levels.",
+    "references": [
+      "http://lists.grok.org.uk/pipermail/full-disclosure/2005-July/035402.html",
+      "http://www.guninski.com/where_do_you_want_billg_to_go_today_5.html",
+      "http://www.redhat.com/support/errata/RHSA-2005-745.html",
+      "http://www.securityfocus.com/bid/14374",
+      "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A11302"
+    ],
+    "cvss": {
+      "version": "2.0",
+      "score": 9.3,
+      "severity": "HIGH",
+      "vector_string": "AV:N/AC:M/Au:N/C:C/I:C/A:C",
+      "attributes": {
+        "attack_complexity": "M",
+        "authentication": "N",
+        "confidentiality_impact": "C",
+        "integrity_impact": "C",
+        "availability_impact": "C"
+      }
+    },
+    "cwe": {
+      "id": "CWE-78"
+    },
+    "affected_products": [
+      "vim_development_group:vim (application)"
+    ],
+    "raw_cve": {
+      "cve": {
+        "id": "CVE-2005-2368",
+        "sourceIdentifier": "cve@mitre.org",
+        "published": "2005-07-26T04:00:00.000",
+        "lastModified": "2026-06-16T22:14:45.627",
+        "vulnStatus": "Modified",
+        "cveTags": [],
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "vim 6.3 before 6.3.082, with modelines enabled, allows external user-assisted attackers to execute arbitrary commands via shell metacharacters in the (1) glob or (2) expand commands of a foldexpr expression for calculating fold levels."
+          },
+          {
+            "lang": "es",
+            "value": "vim 6.3 anterior a la 6.3.082, con \"modelines\" habilitado, permite que atacantes remotos con la implicaci\u00f3n del usuario que ejecuten comandos arbitrarios mediante metacaracteres de shell en los comandos \"glob\" o \"expand\" de una expresi\u00f3n \"foldexpr\"."
+          }
+        ],
+        "affected": [
+          {
+            "source": "cve@mitre.org",
+            "affectedData": [
+              {
+                "vendor": "n/a",
+                "product": "n/a",
+                "versions": [
+                  {
+                    "version": "n/a",
+                    "status": "affected"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV2": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "2.0",
+                "vectorString": "AV:N/AC:M/Au:N/C:C/I:C/A:C",
+                "baseScore": 9.3,
+                "accessVector": "NETWORK",
+                "accessComplexity": "MEDIUM",
+                "authentication": "NONE",
+                "confidentialityImpact": "COMPLETE",
+                "integrityImpact": "COMPLETE",
+                "availabilityImpact": "COMPLETE"
+              },
+              "baseSeverity": "HIGH",
+              "exploitabilityScore": 8.6,
+              "impactScore": 10.0,
+              "acInsufInfo": false,
+              "obtainAllPrivilege": true,
+              "obtainUserPrivilege": false,
+              "obtainOtherPrivilege": false,
+              "userInteractionRequired": true
+            }
+          ]
+        },
+        "weaknesses": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "description": [
+              {
+                "lang": "en",
+                "value": "CWE-78"
+              }
+            ]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:vim_development_group:vim:6.3:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "27672CCF-59C2-45D8-8B82-822040DDAE34"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:vim_development_group:vim:6.3.011:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "C1B0FABE-75CE-4074-91FF-0D02DD0B6F1A"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:vim_development_group:vim:6.3.025:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "6536006A-DB7A-4A50-9CF3-30EEAB59A83F"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:vim_development_group:vim:6.3.030:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "E7240424-79F1-41AA-AF22-C66F9F94B7E5"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:vim_development_group:vim:6.3.044:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "E1BA3F17-DA8F-4E4F-B654-AEBED68B43B8"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:vim_development_group:vim:6.3.081:*:*:*:*:*:*:*",
+                    "matchCriteriaId": "B414DCD0-4413-4190-92E0-B206B78752AF"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "url": "http://lists.grok.org.uk/pipermail/full-disclosure/2005-July/035402.html",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Exploit",
+              "Patch",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "http://www.guninski.com/where_do_you_want_billg_to_go_today_5.html",
+            "source": "cve@mitre.org",
+            "tags": [
+              "Exploit",
+              "Patch",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "http://www.redhat.com/support/errata/RHSA-2005-745.html",
+            "source": "cve@mitre.org"
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/14374",
+            "source": "cve@mitre.org"
+          },
+          {
+            "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A11302",
+            "source": "cve@mitre.org"
+          },
+          {
+            "url": "http://lists.grok.org.uk/pipermail/full-disclosure/2005-July/035402.html",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Exploit",
+              "Patch",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "http://www.guninski.com/where_do_you_want_billg_to_go_today_5.html",
+            "source": "af854a3a-2127-422b-91ae-364da2661108",
+            "tags": [
+              "Exploit",
+              "Patch",
+              "Vendor Advisory"
+            ]
+          },
+          {
+            "url": "http://www.redhat.com/support/errata/RHSA-2005-745.html",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          },
+          {
+            "url": "http://www.securityfocus.com/bid/14374",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          },
+          {
+            "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A11302",
+            "source": "af854a3a-2127-422b-91ae-364da2661108"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,4901 @@
+[
+  {
+    "cve": {
+      "id": "CVE-1999-0027",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "1997-07-16T04:00:00.000",
+      "lastModified": "2026-06-16T21:47:22.983",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "root privileges via buffer overflow in eject command on SGI IRIX systems."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:L/AC:L/Au:N/C:C/I:C/A:C",
+              "baseScore": 7.2,
+              "accessVector": "LOCAL",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "COMPLETE",
+              "integrityImpact": "COMPLETE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 3.9,
+            "impactScore": 10.0,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": true,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:sgi:irix:*:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "056B3397-81A9-4128-9F49-ECEBE1743EE8"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/CVE-1999-0027",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/CVE-1999-0027",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-1999-0002",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "1998-10-12T04:00:00.000",
+      "lastModified": "2026-06-16T21:47:18.113",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in NFS mountd gives root access to remote attackers, mostly in Linux systems."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+              "baseScore": 10.0,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "COMPLETE",
+              "integrityImpact": "COMPLETE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 10.0,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": true,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:bsdi:bsd_os:1.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2F5E922C-239D-4F98-87ED-BB7998BE99C5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:caldera:openlinux:1.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A5C77FA7-C977-4223-B6AC-91B82C45129C"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:redhat:linux:2.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5302613E-F0DD-4B46-884C-49A977FD4147"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:redhat:linux:2.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "674066BB-2576-4AAE-B97F-A4470815F1AC"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:redhat:linux:3.0.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "445EECD3-2DB9-43D1-B26F-0979A3C02D45"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:redhat:linux:4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C9092D88-585D-4A0C-B181-E8D93563C74B"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:redhat:linux:4.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D8211154-6685-4FF0-B3ED-43A5E5763A10"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:redhat:linux:4.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F299301C-6BFC-436C-9CFD-2E291D3702AE"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:redhat:linux:5.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4BF54738-3C44-4FD4-AA9C-CAB2E86B1DC1"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:redhat:linux:5.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4EF44364-0F57-4B74-81B0-501EA6B58501"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "ftp://patches.sgi.com/support/free/security/advisories/19981006-01-I",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.ciac.org/ciac/bulletins/j-006.shtml",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/121",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "ftp://patches.sgi.com/support/free/security/advisories/19981006-01-I",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.ciac.org/ciac/bulletins/j-006.shtml",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/121",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Vendor Advisory"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-1999-0332",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "1998-12-01T05:00:00.000",
+      "lastModified": "2026-06-16T21:48:10.323",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in NetMeeting allows denial of service and remote command execution."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "baseScore": 7.5,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "PARTIAL",
+              "integrityImpact": "PARTIAL",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 6.4,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": true,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:netmeeting:2.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "3029C5D3-431E-4EBB-9D54-C9FDA557797B"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ184346",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ184346",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-1999-0349",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "1999-01-27T05:00:00.000",
+      "lastModified": "2026-06-16T21:48:12.357",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "A buffer overflow in the FTP list (ls) command in IIS allows remote attackers to conduct a denial of service and, in some cases, execute arbitrary commands."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "baseScore": 7.5,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "PARTIAL",
+              "integrityImpact": "PARTIAL",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 6.4,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": true,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:internet_information_server:3.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "547AB6E2-4E9F-4783-8BB4-0AE297A38C9C"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:internet_information_server:4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5D47E9C4-5439-4A82-BBD8-D6B482B47E51"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ188348",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.eeye.com/html/Research/Advisories/IIS%20Remote%20FTP%20Exploit/DoS%20Attack.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/1999/ms99-003",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ188348",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.eeye.com/html/Research/Advisories/IIS%20Remote%20FTP%20Exploit/DoS%20Attack.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/1999/ms99-003",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-1999-0802",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "1999-05-27T04:00:00.000",
+      "lastModified": "2026-06-16T21:49:05.283",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in Internet Explorer 5 allows remote attackers to execute commands via a malformed Favorites icon."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:H/Au:N/C:C/I:C/A:C",
+              "baseScore": 7.6,
+              "accessVector": "NETWORK",
+              "accessComplexity": "HIGH",
+              "authentication": "NONE",
+              "confidentialityImpact": "COMPLETE",
+              "integrityImpact": "COMPLETE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 4.9,
+            "impactScore": 10.0,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": true,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": true
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:internet_explorer:5.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E6B8985B-B927-4928-B1DB-18E29F796992"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ231450",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/1999/ms99-018",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ231450",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/1999/ms99-018",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-1999-0874",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "1999-06-16T04:00:00.000",
+      "lastModified": "2026-06-16T21:49:14.250",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in IIS 4.0 allows remote attackers to cause a denial of service via a malformed request for files with .HTR, .IDC, or .STM extensions."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+              "baseScore": 10.0,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "COMPLETE",
+              "integrityImpact": "COMPLETE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 10.0,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": true,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:internet_information_server:4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5D47E9C4-5439-4A82-BBD8-D6B482B47E51"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_2000:*:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4E545C63-FE9C-4CA1-AF0F-D999D84D2AFD"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:*:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "ED27882B-A02A-4D5F-9117-A47976C676E0"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E53CDA8E-50A8-4509-B070-CCA5604FFB21"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ234905",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.ciac.org/ciac/bulletins/j-048.shtml",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.eeye.com/html/Research/Advisories/AD06081999.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/1999/ms99-019",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A915",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ234905",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.ciac.org/ciac/bulletins/j-048.shtml",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.eeye.com/html/Research/Advisories/AD06081999.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/1999/ms99-019",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A915",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-1999-0700",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "1999-07-29T04:00:00.000",
+      "lastModified": "2026-06-16T21:48:52.550",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in Microsoft Phone Dialer (dialer.exe), via a malformed dialer entry in the dialer.ini file."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:L/AC:H/Au:N/C:C/I:C/A:C",
+              "baseScore": 6.2,
+              "accessVector": "LOCAL",
+              "accessComplexity": "HIGH",
+              "authentication": "NONE",
+              "confidentialityImpact": "COMPLETE",
+              "integrityImpact": "COMPLETE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "MEDIUM",
+            "exploitabilityScore": 1.9,
+            "impactScore": 10.0,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": true
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_2000:*:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4E545C63-FE9C-4CA1-AF0F-D999D84D2AFD"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:*:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "ED27882B-A02A-4D5F-9117-A47976C676E0"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E53CDA8E-50A8-4509-B070-CCA5604FFB21"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:*:terminal_server:*:*:*:*:*",
+                  "matchCriteriaId": "6E7E6AD3-5418-4FEA-84B5-833059CA880D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:sp1:*:*:*:*:*:*",
+                  "matchCriteriaId": "5BDCBCB8-DAA3-465F-ADDE-9143B8251989"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:sp2:*:*:*:*:*:*",
+                  "matchCriteriaId": "B86E0671-ED68-4549-B3AC-FD8BD79B0860"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:sp3:*:*:*:*:*:*",
+                  "matchCriteriaId": "BB76E7EC-C396-4537-9065-4E815DA7097C"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:sp4:*:*:*:*:*:*",
+                  "matchCriteriaId": "4CD026E2-B073-40A6-AD4A-8C76B9169B01"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ237185",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/1999/ms99-026",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ237185",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/1999/ms99-026",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-1999-0898",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "1999-11-04T05:00:00.000",
+      "lastModified": "2026-06-16T21:49:17.180",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflows in Windows NT 4.0 print spooler allow remote attackers to gain privileges or cause a denial of service via a malformed spooler request."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:L/AC:L/Au:N/C:C/I:C/A:C",
+              "baseScore": 7.2,
+              "accessVector": "LOCAL",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "COMPLETE",
+              "integrityImpact": "COMPLETE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 3.9,
+            "impactScore": 10.0,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": true,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E53CDA8E-50A8-4509-B070-CCA5604FFB21"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:sp1:*:*:*:*:*:*",
+                  "matchCriteriaId": "5BDCBCB8-DAA3-465F-ADDE-9143B8251989"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:sp2:*:*:*:*:*:*",
+                  "matchCriteriaId": "B86E0671-ED68-4549-B3AC-FD8BD79B0860"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:sp3:*:*:*:*:*:*",
+                  "matchCriteriaId": "BB76E7EC-C396-4537-9065-4E815DA7097C"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:sp4:*:*:*:*:*:*",
+                  "matchCriteriaId": "4CD026E2-B073-40A6-AD4A-8C76B9169B01"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:sp5:*:*:*:*:*:*",
+                  "matchCriteriaId": "DBFB3E49-3FB5-4947-856D-727CBFFBA543"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:sp6:*:*:*:*:*:*",
+                  "matchCriteriaId": "B9236480-6450-42E1-B1FF-F336488A683A"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ243649",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/768",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/1999/ms99-047",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ243649",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/768",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/1999/ms99-047",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-1999-0876",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2000-01-04T05:00:00.000",
+      "lastModified": "2026-06-16T21:49:14.490",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in Internet Explorer 4.0 via EMBED tag."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+              "baseScore": 10.0,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "COMPLETE",
+              "integrityImpact": "COMPLETE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 10.0,
+            "acInsufInfo": true,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:ie:3.0:*:mac_os:*:*:*:*:*",
+                  "matchCriteriaId": "2277E59E-D981-4D9D-8FC0-F124FB8B9C5B"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:ie:3.1:*:mac_os:*:*:*:*:*",
+                  "matchCriteriaId": "C6CB69E1-189F-425C-9023-DE2741669507"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:ie:4.0:a:*:*:*:*:*:*",
+                  "matchCriteriaId": "EB817B2B-6F65-4989-9177-153518F32894"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:internet_explorer:4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A5B815D9-BC21-4A17-AF00-B8AD181027D7"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:internet_explorer:4.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "44FF4E47-AD75-42C7-BB84-42BBA46A58B2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ185959",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://support.microsoft.com/support/kb/articles/q176/6/97.asp",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://support.microsoft.com/default.aspx?scid=kb%3B%5BLN%5D%3BQ185959",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://support.microsoft.com/support/kb/articles/q176/6/97.asp",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2001-0153",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2001-05-03T04:00:00.000",
+      "lastModified": "2026-06-16T21:53:46.343",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in VB-TSQL debugger object (vbsdicli.exe) in Visual Studio 6.0 Enterprise Edition allows remote attackers to execute arbitrary commands."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "baseScore": 7.5,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "PARTIAL",
+              "integrityImpact": "PARTIAL",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 6.4,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": true,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:visual_basic:6.0:*:enterprise:*:*:*:*:*",
+                  "matchCriteriaId": "6E335F67-3944-4AE1-A029-82AA7949292B"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:visual_studio:6.0:*:*:*:enterprise:*:*:*",
+                  "matchCriteriaId": "5167480D-01B7-4E58-A2FE-6684FA582130"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://razor.bindview.com/publish/advisories/adv_vbtsql.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-018",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://razor.bindview.com/publish/advisories/adv_vbtsql.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-018",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2001-0629",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2001-08-14T04:00:00.000",
+      "lastModified": "2026-06-16T21:54:39.843",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "HP Event Correlation Service (ecsd) as included with OpenView Network Node  Manager 6.1 allows a remote attacker to gain addition privileges via a buffer overflow attack in the '-restore_config' command line parameter."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+              "baseScore": 10.0,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "COMPLETE",
+              "integrityImpact": "COMPLETE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 10.0,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": true,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:hp:openview_network_node_manager:6.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "39C1B197-F043-4FB7-AFB3-AFC8B8B5B051"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://archives.neohapsis.com/archives/bugtraq/2001-05/0226.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/2761",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www1.itrc.hp.com/service/cki/docDisplay.do?docId=HPSBUX0107-158",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/6582",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://archives.neohapsis.com/archives/bugtraq/2001-05/0226.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/2761",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www1.itrc.hp.com/service/cki/docDisplay.do?docId=HPSBUX0107-158",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/6582",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2001-0576",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2001-08-22T04:00:00.000",
+      "lastModified": "2026-06-16T21:54:33.987",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "lpusers as included with SCO OpenServer 5.0 through 5.0.6 allows a  local attacker to gain additional privileges via a buffer overflow attack in the '-u' command line parameter."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:L/AC:L/Au:N/C:P/I:P/A:P",
+              "baseScore": 4.6,
+              "accessVector": "LOCAL",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "PARTIAL",
+              "integrityImpact": "PARTIAL",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "MEDIUM",
+            "exploitabilityScore": 3.9,
+            "impactScore": 6.4,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": true,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:sco:openserver:*:*:*:*:*:*:*:*",
+                  "versionEndIncluding": "5.0.6",
+                  "matchCriteriaId": "ABD1AB95-FECC-4A2B-93EF-170CD5FEBE6A"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://archives.neohapsis.com/archives/bugtraq/2001-03/0407.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://security-archive.merton.ox.ac.uk/bugtraq-200104/0221.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/6292",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://archives.neohapsis.com/archives/bugtraq/2001-03/0407.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://security-archive.merton.ox.ac.uk/bugtraq-200104/0221.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/6292",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2001-1456",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2001-09-04T04:00:00.000",
+      "lastModified": "2026-06-16T21:56:18.677",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in the (1) smap/smapd and (2) CSMAP daemons for Gauntlet Firewall 5.0 through 6.0 allows remote attackers to execute arbitrary code via a crafted mail message."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "baseScore": 7.5,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "PARTIAL",
+              "integrityImpact": "PARTIAL",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 6.4,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:mcafee:webshield_smtp:4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4DB55CC6-B578-4D2C-8AD8-3913DF079A1E"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:mcafee:webshield_smtp:4.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "ABCB467C-524E-4365-9805-170B7CF5C109"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:network_associates:gauntlet_firewall:4.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "342EA025-24C8-440F-9D63-B6808198C444"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:network_associates:gauntlet_firewall:unix_5.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C124496E-66B9-4D3B-B503-D581DD682AE3"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:network_associates:gauntlet_firewall:unix_5.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "731DA8F0-EE5F-4002-A26C-D6C19CC22647"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:network_associates:gauntlet_firewall:unix_6.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6E3C4FFE-CF16-4753-8D1E-7B39212BA999"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:h:pgp:e-ppliance_300:1.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5ED73199-35D9-41B2-967B-4F1005760A50"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:h:pgp:e-ppliance_300:1.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "892C2AA4-AC22-499F-8352-910142836135"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:h:pgp:e-ppliance_300:2.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F596836C-32B7-4BEE-99F1-161A82E35EA1"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:sgi:irix:6.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0ECE564D-B4BB-4C05-88CC-CDC3F8E4E366"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:sgi:irix:6.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B2D59247-56FA-46B4-BB51-2DAE71AFC145"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:sgi:irix:6.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "15BE08F8-5F3F-45DB-BFE0-1F6F2F57A4D4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:sgi:irix:6.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C30D6962-3DBB-4DF8-A04F-8E47AFEDCF99"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:h:network_associates:mcafee_e-ppliance:100_series:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0B1CD2D8-D04B-4D21-B7FF-059007DEC0B3"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:h:network_associates:mcafee_e-ppliance:120_series:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "82D3B1B4-4D4A-4208-BF38-DD7C9F4BA48C"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "ftp://patches.sgi.com/support/free/security/advisories/20011104-01-I",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch"
+          ]
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2001-25.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/206723",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/3290",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/7088",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "ftp://patches.sgi.com/support/free/security/advisories/20011104-01-I",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch"
+          ]
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2001-25.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/206723",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/3290",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/7088",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2001-0775",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2001-10-18T04:00:00.000",
+      "lastModified": "2026-06-16T21:54:56.080",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in xloadimage 4.1 (aka xli 1.16 and 1.17) in Linux allows remote attackers to execute arbitrary code via a FACES format image containing a long (1) Firstname or (2) Lastname field."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "baseScore": 7.5,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "PARTIAL",
+              "integrityImpact": "PARTIAL",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 6.4,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:xli:xli:1.16:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "44737F18-0C52-451E-9555-0A222F02B321"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:xli:xli:1.17:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6EE9AD48-3D2F-44AD-9950-494B14E3FC33"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:xloadimage:xloadimage:4.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7B1B749C-552E-4DE4-A43D-B21021D0EF6E"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://www.debian.org/security/2001/dsa-069",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.debian.org/security/2005/dsa-695",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.gentoo.org/security/en/glsa/glsa-200503-05.xml",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/6821.php",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.novell.com/linux/security/advisories/2001_024_xli_txt.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.redhat.com/support/errata/RHSA-2001-088.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/195823",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/3006",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.debian.org/security/2001/dsa-069",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.debian.org/security/2005/dsa-695",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.gentoo.org/security/en/glsa/glsa-200503-05.xml",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/6821.php",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.novell.com/linux/security/advisories/2001_024_xli_txt.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.redhat.com/support/errata/RHSA-2001-088.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/195823",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/3006",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Vendor Advisory"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2001-0803",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2001-12-06T05:00:00.000",
+      "lastModified": "2026-06-16T21:54:59.223",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in the client connection routine of libDtSvc.so.1 in CDE Subprocess Control Service (dtspcd) allows remote attackers to execute arbitrary commands."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+              "baseScore": 10.0,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "COMPLETE",
+              "integrityImpact": "COMPLETE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 10.0,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": true,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:open_group:cde_common_desktop_environment:1.0.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B1CF2E9D-CDA8-4131-93F3-7A2860A688C1"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:open_group:cde_common_desktop_environment:1.0.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "690A998B-EDDA-4247-96CC-318718C3F79F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:open_group:cde_common_desktop_environment:1.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B7178A47-F7D9-44FC-A2D2-82504EA6F115"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:open_group:cde_common_desktop_environment:1.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "74C56D68-802D-46C7-ABB1-DA1D9BE00C21"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:open_group:cde_common_desktop_environment:2.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "706EEB12-AB99-4126-956F-B7253D51D0A5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:open_group:cde_common_desktop_environment:2.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2F897B7F-2F0E-4D96-89EA-621D06B7D613"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "ftp://patches.sgi.com/support/free/security/advisories/20011107-01-P",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "ftp://stage.caldera.com/pub/security/openunix/CSSA-2001-SCO.30/",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://ftp.support.compaq.com/patches/.new/html/SSRT-541.shtml",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://sunsolve.sun.com/pub-cgi/retrieve.pl?doctype=coll&doc=secbull/214",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2001-31.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2002-01.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/172583",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Third Party Advisory",
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/advisories/3651",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/3517",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://xforce.iss.net/alerts/advise101.php",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/7396",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A70",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A74",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "ftp://patches.sgi.com/support/free/security/advisories/20011107-01-P",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "ftp://stage.caldera.com/pub/security/openunix/CSSA-2001-SCO.30/",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://ftp.support.compaq.com/patches/.new/html/SSRT-541.shtml",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://sunsolve.sun.com/pub-cgi/retrieve.pl?doctype=coll&doc=secbull/214",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2001-31.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2002-01.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/172583",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Third Party Advisory",
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/advisories/3651",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/3517",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://xforce.iss.net/alerts/advise101.php",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/7396",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A70",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A74",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2001-0819",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2001-12-06T05:00:00.000",
+      "lastModified": "2026-06-16T21:55:00.947",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "A buffer overflow in Linux fetchmail before 5.8.6 allows remote attackers to execute arbitrary code via a large 'To:' field in an email header."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "baseScore": 7.5,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "PARTIAL",
+              "integrityImpact": "PARTIAL",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 6.4,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:*:*:*:*:*:*:*:*",
+                  "versionEndIncluding": "5.8.5",
+                  "matchCriteriaId": "00047715-4AB1-411A-B1A2-02245F1266A3"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BF519D04-7596-42C6-A1D8-FC1018D1A414"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "9AFEC739-BDFA-4D14-9A04-96FFB71AE330"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E1923712-7B88-483E-B38A-0EA6FB38EB38"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C9608A96-D131-401B-B041-09ADEEB59354"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F4555DBB-B63B-4637-86A9-399B34B27D14"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.6:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D8AB8504-8CD1-4013-9413-1378F3BAE0AB"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "3DC47DA9-D110-4E6B-9F5B-D17ECB942B40"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "345D0848-958F-4B44-8F31-0793C36A5ADD"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7E179061-FB6A-44AA-8EAC-4916719D9A28"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "58A6B5F4-C799-45C4-9EAD-A55023767033"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "54FDB8B9-5537-4E08-8FA0-931D4BED43E3"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E7EB9B1D-C6B0-494B-8A8C-752E5659EA1D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "CC13DE1B-1428-4842-9567-BBE5EEF7042F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "215ED879-1E26-4FF4-8857-18499C5DE3A8"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.6:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "72604F3D-2DE8-4BFF-97D5-4AFA64399201"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "8792F7FF-9E56-4201-89FD-F0146D4F0DF9"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B12812E8-1C5B-46CF-A266-EE19C5CD3B12"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.9:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4DEAA0E8-746D-446D-AAEA-0ED287766332"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7D3E14C3-82AE-4D4A-8963-438BECBA5678"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4DCFB7BB-2879-4EB7-BE1D-163238E313C5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6ED223B6-1864-415C-96D6-64E1EDE4C840"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "14CBC8ED-CC10-40B6-8AA7-9F1342432ECB"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D3417C2E-1117-4FE7-B2FA-74CAB57235B2"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "07C61DC4-50D5-44B2-92F8-A59C65144108"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.6:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "31A37E19-1E07-4FD0-AC6D-6AC3ED954787"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "570C9443-81CE-42AC-B4A6-3B2ABAD97EC5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "853DD3E0-668F-4FAC-BA0B-D4E9C416D646"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "CEF70FCA-5DA4-4C0B-B876-0345FA077D44"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BF0C4F7C-0003-4C77-AE22-A9C2FCBFAF3B"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "78D12F53-07DE-447D-8403-40EB75B91955"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "19ECB844-F378-4A94-B9FC-A731B8186013"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "3169AA63-79F6-4B89-9405-8F6A2FB6FD64"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.6:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "88D1D54C-81A4-44CE-BE12-798CF7DD2CC4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D6615C7D-09B5-4943-A124-2FF9A0F4B927"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "EF18219F-0406-4D46-90DE-EA2A17C8EFF7"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.1.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "87B56DFD-BDA9-4D8B-BE54-BF59B762D574"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.1.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "33EA0CA8-468F-4A94-8DA3-5D820AB65973"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BA21C847-57ED-4E7D-9366-6038467D9080"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0450BD04-15D2-4122-A210-6225B89BDA7F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "18428805-AEB2-4BA4-9762-906B59CE74D3"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AFCCBB15-DFFE-4A57-A029-E57707D15E04"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0427B5C8-265C-47C3-9BAB-B2A0EAA1DEE5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "89A4B962-BE5B-471C-83EF-674525C5AE83"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.3.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7166ECCB-54FB-44EA-BA80-4D2AAF494AF2"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.3.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6B309C89-99E2-4F0B-976C-95E44A45ADC5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.3.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A3DE7EE7-F627-4955-8D95-1F00F1F85C7D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.3.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D549098D-FE16-4BCB-91C4-D71A8C8D2E9F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "57BFA165-6E2E-49AF-9E2D-3D8923CF36C7"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.4.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F5C67DFF-A1BE-4486-A11F-CD3729927220"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.4.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "1D365E6E-8777-4084-BEC8-7CBF4997D976"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.4.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "20C4FF28-0DBA-4995-8252-2D62FF896BC4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.5.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F80C6B9B-AFCE-46A1-8DEF-51C1B526EB18"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.5.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BF667DB5-F41E-4E73-A01F-4EC3F60BAD0C"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.5.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D2B144FA-A901-4CDF-AC3D-7F5E820B7A4B"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.5.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "96774635-9A12-4DAB-BCF6-2D678F244CE9"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.5.6:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "EFD2EE7A-36CB-4A26-8EEB-DACA2864D921"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.6.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C3898EBC-75A9-4DDD-A0AF-2CDEC72DAE4F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.7.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4267DCE8-985C-416D-A6B7-536585E5A573"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.7.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "50E63EDF-FF0A-447C-A3FC-7BA2414C15CA"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.7.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "61DDD4A1-6185-41B6-A715-4C70F0AA2631"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B10A7E3C-07CD-48A6-9075-5314B4E1EEAB"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "319955A4-27A8-46FF-ACE7-97E6DF27B2DD"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "925CF3DD-682B-40E6-900C-23F784CD9239"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "16366780-611E-4217-A614-EBA01421D148"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "43AEA36F-E730-4305-9CB6-738A7152F02E"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-01:43.fetchmail.asc",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://distro.conectiva.com.br/atualizacoes/?id=a&anuncio=000403",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://download.immunix.org/ImmunixOS/7.0/updates/IMNX-2001-70-025-01",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.caldera.com/support/security/advisories/CSSA-2001-022.1.txt",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.debian.org/security/2001/dsa-060",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.linux-mandrake.com/en/security/2001/MDKSA-2001-063.php3?dis=7.1",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.linuxsecurity.com/advisories/other_advisory-1451.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.novell.com/linux/security/advisories/2001_026_fetchmail_txt.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.redhat.com/support/errata/RHSA-2001-103.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/2877",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/6704",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-01:43.fetchmail.asc",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://distro.conectiva.com.br/atualizacoes/?id=a&anuncio=000403",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://download.immunix.org/ImmunixOS/7.0/updates/IMNX-2001-70-025-01",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.caldera.com/support/security/advisories/CSSA-2001-022.1.txt",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.debian.org/security/2001/dsa-060",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.linux-mandrake.com/en/security/2001/MDKSA-2001-063.php3?dis=7.1",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.linuxsecurity.com/advisories/other_advisory-1451.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.novell.com/linux/security/advisories/2001_026_fetchmail_txt.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.redhat.com/support/errata/RHSA-2001-103.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/2877",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/6704",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2001-1539",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2001-12-31T05:00:00.000",
+      "lastModified": "2026-06-16T21:56:27.953",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Stack consumption vulnerability in Internet Explorer The JavaScript settimeout function in Internet Explorer allows remote attackers to cause a denial of service (crash) via the JavaScript settimeout function.  NOTE: the vendor could not reproduce the problem."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+              "baseScore": 5.0,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "NONE",
+              "integrityImpact": "NONE",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "MEDIUM",
+            "exploitabilityScore": 10.0,
+            "impactScore": 2.9,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:internet_explorer:6.0.2900:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7B90EA4B-DA10-44B7-BD3D-6AE1197212D5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://archives.neohapsis.com/archives/bugtraq/2001-12/0008.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://archives.neohapsis.com/archives/bugtraq/2001-12/0034.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/7661.php",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://archives.neohapsis.com/archives/bugtraq/2001-12/0008.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://archives.neohapsis.com/archives/bugtraq/2001-12/0034.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/7661.php",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2001-1582",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2001-12-31T05:00:00.000",
+      "lastModified": "2026-06-16T21:56:33.027",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in the LDAP naming services library (libsldap) in Sun Solaris 8 allows local users to execute arbitrary code via a long LDAP_OPTIONS environment variable to a privileged program that uses libsldap."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:L/AC:L/Au:N/C:C/I:C/A:C",
+              "baseScore": 7.2,
+              "accessVector": "LOCAL",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "COMPLETE",
+              "integrityImpact": "COMPLETE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 3.9,
+            "impactScore": 10.0,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": true,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:sun:solaris:8.0:unkown:x86:*:*:*:*:*",
+                  "matchCriteriaId": "630E151B-FD9D-4C0F-A09F-16B9055E3913"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:sun:sunos:5.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A2475113-CFE4-41C8-A86F-F2DA6548D224"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://seclists.org/bugtraq/2001/Jul/0077.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://seclists.org/bugtraq/2001/Jul/0091.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://seclists.org/bugtraq/2001/Jun/0365.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securiteam.com/unixfocus/5IP0O2A4KS.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Exploit"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/2931",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Exploit",
+            "Patch"
+          ]
+        },
+        {
+          "url": "http://seclists.org/bugtraq/2001/Jul/0077.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://seclists.org/bugtraq/2001/Jul/0091.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://seclists.org/bugtraq/2001/Jun/0365.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securiteam.com/unixfocus/5IP0O2A4KS.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Exploit"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/2931",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Exploit",
+            "Patch"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2002-0053",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2002-03-08T05:00:00.000",
+      "lastModified": "2026-06-16T21:56:40.197",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in SNMP agent service in Windows 95/98/98SE, Windows NT 4.0, Windows 2000, and Windows XP allows remote attackers to cause a denial of service or execute arbitrary code via a malformed management request.  NOTE: this candidate may be split or merged with other candidates.  This and other PROTOS-related candidates, especially CVE-2002-0012 and CVE-2002-0013, will be updated when more accurate information is available."
+        },
+        {
+          "lang": "es",
+          "value": "Desbordamiento de buffer en el agente del servicio SNMP en Windows 95/98/98SE, y Windows NT4/2000/XP permite a atacantes remotos causar una denegaci\u00f3n de servicio o ejecutar c\u00f3digo arbitrario mediante una petici\u00f3n de administraci\u00f3n malformada. NOTA: Esta candidata puede ser separada o mezclada con otras candidatas. Esta y otras, especialmente CAN-2002-0012 y CAN-2002-0013, ser\u00e1n actualizadas cuando est\u00e9 disponible informaci\u00f3n m\u00e1s detallada."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "baseScore": 7.5,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "PARTIAL",
+              "integrityImpact": "PARTIAL",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 6.4,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_2000:*:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4E545C63-FE9C-4CA1-AF0F-D999D84D2AFD"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_95:*:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "82F7322B-8022-4D0B-ADB3-D0F5B6F20309"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_98:*:gold:*:*:*:*:*:*",
+                  "matchCriteriaId": "2D3B703C-79B2-4FA2-9E12-713AB977A880"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_98se:*:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AA733AD2-D948-46A0-A063-D29081A56F1F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E53CDA8E-50A8-4509-B070-CCA5604FFB21"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_xp:*:gold:*:*:*:*:*:*",
+                  "matchCriteriaId": "580B0C9B-DD85-40FA-9D37-BAC0C96D57FC"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2002-0012",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2002-0013",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2002-03.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Third Party Advisory",
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.ee.oulu.fi/research/ouspg/protos/testing/c06/snmpv1/index.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/107186",
+          "source": "cve@mitre.org",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/854306",
+          "source": "cve@mitre.org",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2002/ms02-006",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A209",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A402",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2002-0012",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2002-0013",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2002-03.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Third Party Advisory",
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.ee.oulu.fi/research/ouspg/protos/testing/c06/snmpv1/index.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/107186",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/854306",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2002/ms02-006",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A209",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A402",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2002-0070",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2002-03-15T05:00:00.000",
+      "lastModified": "2026-06-16T21:56:42.483",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in Windows Shell (used as the Windows Desktop) allows local and possibly remote attackers to execute arbitrary code via a custom URL handler that has not been removed for an application that has been improperly uninstalled."
+        },
+        {
+          "lang": "es",
+          "value": "El desbordamiento del b\u00fafer en el Windows Shell (usado como escritorio de Windows) permite a atacantes locales y posibles atacantes remotos, la ejecuci\u00f3n de c\u00f3digo arbitrario mediante un manejador de URL que no ha sido eliminado de una aplicaci\u00f3n defectuosamente desinstalada."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:H/Au:N/C:C/I:C/A:C",
+              "baseScore": 7.6,
+              "accessVector": "NETWORK",
+              "accessComplexity": "HIGH",
+              "authentication": "NONE",
+              "confidentialityImpact": "COMPLETE",
+              "integrityImpact": "COMPLETE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 4.9,
+            "impactScore": 10.0,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": true,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_2000:*:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4E545C63-FE9C-4CA1-AF0F-D999D84D2AFD"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_98:*:gold:*:*:*:*:*:*",
+                  "matchCriteriaId": "2D3B703C-79B2-4FA2-9E12-713AB977A880"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_98se:*:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AA733AD2-D948-46A0-A063-D29081A56F1F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E53CDA8E-50A8-4509-B070-CCA5604FFB21"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:microsoft:windows_nt:4.0:*:terminal_server:*:*:*:*:*",
+                  "matchCriteriaId": "6E7E6AD3-5418-4FEA-84B5-833059CA880D"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://marc.info/?l=bugtraq&m=101594127017290&w=2",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/8384.php",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.ntbugtraq.com/default.asp?pid=36&sid=1&A2=ind0203&L=ntbugtraq&F=P&S=&P=2404",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/4248",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2002/ms02-014",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A147",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A18",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://marc.info/?l=bugtraq&m=101594127017290&w=2",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/8384.php",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.ntbugtraq.com/default.asp?pid=36&sid=1&A2=ind0203&L=ntbugtraq&F=P&S=&P=2404",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/4248",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2002/ms02-014",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A147",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A18",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2002-0649",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2002-08-12T04:00:00.000",
+      "lastModified": "2026-06-16T21:57:51.633",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Multiple buffer overflows in the Resolution Service for Microsoft SQL Server 2000 and Microsoft Desktop Engine 2000 (MSDE) allow remote attackers to cause a denial of service or execute arbitrary code via UDP packets to port 1434 in which (1) a 0x04 byte that causes the SQL Monitor thread to generate a long registry key name, or (2) a 0x08 byte with a long string causes heap corruption, as exploited by the Slammer/Sapphire worm."
+        },
+        {
+          "lang": "es",
+          "value": "Multiples desbordamientos de buffers en  el Servicio de Resoluci\u00f3n en SQL Server 2000 y Microsoft Desktop Engine 2000 (MSDE) permite a atacantes remotos causar una denegaci\u00f3n de servicio o ejecutar c\u00f3digo arbitrario mediante paquetes UDP enviados al puerto 1434 en los que \r\n(1) un byte 0x04 causa al hilo de ejecuci\u00f3n del Monitor SQL generar un nombre de clave del registro largo, o (2) un byte 0x08 con una cadena larga causa corrupci\u00f3n en la pila, tal como se realiza en los exploits por el gusano Slammer/Sapphire."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "baseScore": 7.5,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "PARTIAL",
+              "integrityImpact": "PARTIAL",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 6.4,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": true,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:data_engine:2000:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "51ABD323-BF3F-4825-8788-8FCD614E83E4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:sql_server:2000:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A5D559EE-727C-405C-987C-247973A84D32"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:sql_server:2000:sp1:*:*:*:*:*:*",
+                  "matchCriteriaId": "4A74EBC1-FD61-4DD1-AC8A-E4B0F333A980"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:sql_server:2000:sp2:*:*:*:*:*:*",
+                  "matchCriteriaId": "4BC2A389-68BF-45B1-833D-96B331844424"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://marc.info/?l=bugtraq&m=102760196931518&w=2",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://marc.info/?l=ntbugtraq&m=102760479902411&w=2",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://secunia.com/advisories/7945",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2002-22.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2003-04.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/399260",
+          "source": "cve@mitre.org",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/484891",
+          "source": "cve@mitre.org",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308306/30/26180/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308321/30/26180/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308324/30/26180/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308388/30/26180/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308393/30/26180/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308396/30/26150/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308418/30/26150/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308419/30/26150/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308760/30/26120/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308806/30/26120/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/309096/30/26120/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/309324/30/26120/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/309776/30/26090/threaded",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5310",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2002/ms02-039",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A1077",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://marc.info/?l=bugtraq&m=102760196931518&w=2",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://marc.info/?l=ntbugtraq&m=102760479902411&w=2",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://secunia.com/advisories/7945",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2002-22.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.cert.org/advisories/CA-2003-04.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/399260",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.kb.cert.org/vuls/id/484891",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "US Government Resource"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308306/30/26180/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308321/30/26180/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308324/30/26180/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308388/30/26180/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308393/30/26180/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308396/30/26150/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308418/30/26150/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308419/30/26150/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308760/30/26120/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/308806/30/26120/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/309096/30/26120/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/309324/30/26120/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/archive/1/309776/30/26090/threaded",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5310",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2002/ms02-039",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A1077",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2002-0813",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2002-08-12T04:00:00.000",
+      "lastModified": "2026-06-16T21:58:11.100",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Heap-based buffer overflow in the TFTP server capability in Cisco IOS 11.1, 11.2, and 11.3 allows remote attackers to cause a denial of service (reset) or modify configuration via a long filename."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:M/Au:N/C:N/I:N/A:C",
+              "baseScore": 7.1,
+              "accessVector": "NETWORK",
+              "accessComplexity": "MEDIUM",
+              "authentication": "NONE",
+              "confidentialityImpact": "NONE",
+              "integrityImpact": "NONE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 8.6,
+            "impactScore": 6.9,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:cisco:ios:11.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "82B6315D-7BEF-419F-9B93-3CF669E986D1"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:cisco:ios:11.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E8026B11-6144-467F-8094-F4F73CD37526"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:cisco:ios:11.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "33CCFFC6-9D26-4C39-AF76-0B8FCDE743CF"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://marc.info/?l=bugtraq&m=103002169829669&w=2",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://online.securityfocus.com/archive/1/284634",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.cisco.com/warp/public/707/ios-tftp-long-filename-pub.shtml",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/9700.php",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.osvdb.org/854",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5328",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://marc.info/?l=bugtraq&m=103002169829669&w=2",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://online.securityfocus.com/archive/1/284634",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.cisco.com/warp/public/707/ios-tftp-long-filename-pub.shtml",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/9700.php",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.osvdb.org/854",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5328",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2002-1174",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2002-10-11T04:00:00.000",
+      "lastModified": "2026-06-16T21:58:52.433",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflows in Fetchmail 6.0.0 and earlier allow remote attackers to cause a denial of service (crash) or execute arbitrary code via (1) long headers that are not properly processed by the readheaders function, or (2) via long Received: headers, which are not properly parsed by the parse_received function."
+        },
+        {
+          "lang": "es",
+          "value": "Desbordamientos de b\u00fafer en Fetchmail 6.0.0 y anteriores permiten a atacantes remotos causar una denegaci\u00f3n de servicio (ca\u00edda) o ejecutar c\u00f3digo arbitrario mediante\r\ncabeceras largas que no son adecuadamente procesadas por la funci\u00f3n readheadesrs, o \r\nmediante cabeceras largas Received:, que no son procesadas adecuadamente por la funci\u00f3n parse_received"
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "baseScore": 7.5,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "PARTIAL",
+              "integrityImpact": "PARTIAL",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 6.4,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": true,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:*:*:*:*:*:*:*:*",
+                  "versionEndIncluding": "6.0.0",
+                  "matchCriteriaId": "39C26905-0EB8-4141-B3EC-6C30FC34452E"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BF519D04-7596-42C6-A1D8-FC1018D1A414"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "9AFEC739-BDFA-4D14-9A04-96FFB71AE330"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E1923712-7B88-483E-B38A-0EA6FB38EB38"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C9608A96-D131-401B-B041-09ADEEB59354"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F4555DBB-B63B-4637-86A9-399B34B27D14"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.6:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D8AB8504-8CD1-4013-9413-1378F3BAE0AB"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "3DC47DA9-D110-4E6B-9F5B-D17ECB942B40"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.5.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "345D0848-958F-4B44-8F31-0793C36A5ADD"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7E179061-FB6A-44AA-8EAC-4916719D9A28"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "58A6B5F4-C799-45C4-9EAD-A55023767033"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "54FDB8B9-5537-4E08-8FA0-931D4BED43E3"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E7EB9B1D-C6B0-494B-8A8C-752E5659EA1D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "CC13DE1B-1428-4842-9567-BBE5EEF7042F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "215ED879-1E26-4FF4-8857-18499C5DE3A8"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.6:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "72604F3D-2DE8-4BFF-97D5-4AFA64399201"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "8792F7FF-9E56-4201-89FD-F0146D4F0DF9"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B12812E8-1C5B-46CF-A266-EE19C5CD3B12"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.6.9:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4DEAA0E8-746D-446D-AAEA-0ED287766332"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7D3E14C3-82AE-4D4A-8963-438BECBA5678"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4DCFB7BB-2879-4EB7-BE1D-163238E313C5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6ED223B6-1864-415C-96D6-64E1EDE4C840"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "14CBC8ED-CC10-40B6-8AA7-9F1342432ECB"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D3417C2E-1117-4FE7-B2FA-74CAB57235B2"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "07C61DC4-50D5-44B2-92F8-A59C65144108"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.6:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "31A37E19-1E07-4FD0-AC6D-6AC3ED954787"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:4.7.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "570C9443-81CE-42AC-B4A6-3B2ABAD97EC5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "853DD3E0-668F-4FAC-BA0B-D4E9C416D646"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "CEF70FCA-5DA4-4C0B-B876-0345FA077D44"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BF0C4F7C-0003-4C77-AE22-A9C2FCBFAF3B"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "78D12F53-07DE-447D-8403-40EB75B91955"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "19ECB844-F378-4A94-B9FC-A731B8186013"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "3169AA63-79F6-4B89-9405-8F6A2FB6FD64"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.6:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "88D1D54C-81A4-44CE-BE12-798CF7DD2CC4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D6615C7D-09B5-4943-A124-2FF9A0F4B927"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.0.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "EF18219F-0406-4D46-90DE-EA2A17C8EFF7"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.1.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "87B56DFD-BDA9-4D8B-BE54-BF59B762D574"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.1.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "33EA0CA8-468F-4A94-8DA3-5D820AB65973"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BA21C847-57ED-4E7D-9366-6038467D9080"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0450BD04-15D2-4122-A210-6225B89BDA7F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "18428805-AEB2-4BA4-9762-906B59CE74D3"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AFCCBB15-DFFE-4A57-A029-E57707D15E04"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0427B5C8-265C-47C3-9BAB-B2A0EAA1DEE5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.2.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "89A4B962-BE5B-471C-83EF-674525C5AE83"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.3.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7166ECCB-54FB-44EA-BA80-4D2AAF494AF2"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.3.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6B309C89-99E2-4F0B-976C-95E44A45ADC5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.3.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A3DE7EE7-F627-4955-8D95-1F00F1F85C7D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.3.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D549098D-FE16-4BCB-91C4-D71A8C8D2E9F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "57BFA165-6E2E-49AF-9E2D-3D8923CF36C7"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.4.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F5C67DFF-A1BE-4486-A11F-CD3729927220"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.4.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "1D365E6E-8777-4084-BEC8-7CBF4997D976"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.4.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "20C4FF28-0DBA-4995-8252-2D62FF896BC4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.5.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F80C6B9B-AFCE-46A1-8DEF-51C1B526EB18"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.5.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BF667DB5-F41E-4E73-A01F-4EC3F60BAD0C"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.5.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D2B144FA-A901-4CDF-AC3D-7F5E820B7A4B"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.5.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "96774635-9A12-4DAB-BCF6-2D678F244CE9"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.5.6:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "EFD2EE7A-36CB-4A26-8EEB-DACA2864D921"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.6.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C3898EBC-75A9-4DDD-A0AF-2CDEC72DAE4F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.7.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4267DCE8-985C-416D-A6B7-536585E5A573"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.7.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "50E63EDF-FF0A-447C-A3FC-7BA2414C15CA"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.7.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "61DDD4A1-6185-41B6-A715-4C70F0AA2631"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B10A7E3C-07CD-48A6-9075-5314B4E1EEAB"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "319955A4-27A8-46FF-ACE7-97E6DF27B2DD"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "925CF3DD-682B-40E6-900C-23F784CD9239"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "16366780-611E-4217-A614-EBA01421D148"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "43AEA36F-E730-4305-9CB6-738A7152F02E"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2B9536BA-6334-4957-9632-6D64365B88AB"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.6:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F52FA32B-8048-4FD7-9D20-20DC5E52098B"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.11:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "9FA92DF1-3AAD-46AC-A9E4-E9386C977818"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.13:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "837D66DB-F9CB-41F1-A091-BCFBAC2F45B6"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.14:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "74D12B67-6E66-419A-A28F-6306402931EB"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.8.17:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A71FCBED-B25D-48E3-916C-FBA9E0DE8D12"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.9.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "1A17995E-DCAF-465A-8ABD-F1EA0D538784"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.9.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "93D03D78-C56E-4189-97FC-916C918EDFEE"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.9.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "19A66C77-041F-4A12-8A36-233A6B50641C"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.9.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C945059C-EF39-486D-A804-FBB8704AB927"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.9.10:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "1258CA65-FBC1-4848-A9E5-A8F5E5D6FBD5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.9.11:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A91C6418-41F0-46EB-ACFC-FCE907F5AA87"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:fetchmail:fetchmail:5.9.13:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0C020534-7596-496C-B9B0-739F58F6F4EF"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://distro.conectiva.com.br/atualizacoes/?id=a&anuncio=000531",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://marc.info/?l=bugtraq&m=103340148625187&w=2",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://rhn.redhat.com/errata/RHSA-2002-215.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.debian.org/security/2002/dsa-171",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/10203.php",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.linux-mandrake.com/en/security/2002/MDKSA-2002-063.php",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.linuxsecurity.com/advisories/other_advisory-2402.html",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5825",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5827",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://distro.conectiva.com.br/atualizacoes/?id=a&anuncio=000531",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://marc.info/?l=bugtraq&m=103340148625187&w=2",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://rhn.redhat.com/errata/RHSA-2002-215.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.debian.org/security/2002/dsa-171",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/10203.php",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.linux-mandrake.com/en/security/2002/MDKSA-2002-063.php",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.linuxsecurity.com/advisories/other_advisory-2402.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5825",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5827",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2002-1200",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2002-10-28T05:00:00.000",
+      "lastModified": "2026-06-16T21:58:55.507",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Balabit Syslog-NG 1.4.x before 1.4.15, and 1.5.x before 1.5.20, when using template filenames or output, does not properly track the size of a buffer when constant characters are encountered during macro expansion, which allows remote attackers to cause a denial of service and possibly execute arbitrary code."
+        },
+        {
+          "lang": "es",
+          "value": "Balabit Syslog-NG 1.4.x antes de 1.4.15, y 1.4.x antes de 1.5.20, cuando se usan plantillas de nombres de fichero o de salida, no controla adecuadamente el tama\u00f1o de un b\u00fafer cuando se encuentran caracteres constantes durante una expansi\u00f3n de macro, lo que permite a atacantes remotos causar una denegaci\u00f3n de servicio y posiblemente ejecutar c\u00f3digo arbitrario."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "baseScore": 7.5,
+              "accessVector": "NETWORK",
+              "accessComplexity": "LOW",
+              "authentication": "NONE",
+              "confidentialityImpact": "PARTIAL",
+              "integrityImpact": "PARTIAL",
+              "availabilityImpact": "PARTIAL"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 10.0,
+            "impactScore": 6.4,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": true,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oneidentity:syslog-ng:1.4.0:rc3:*:*:*:*:*:*",
+                  "matchCriteriaId": "2FB78B77-64B2-4BDB-A323-A68703C6A7A4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oneidentity:syslog-ng:1.4.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B622DC01-D651-429B-B976-467596DE791F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oneidentity:syslog-ng:1.4.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "788D220F-2CAD-4E16-8853-9F45AC97A2EC"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oneidentity:syslog-ng:1.4.9:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F387EC59-F86A-461C-894E-1A09D186D93B"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oneidentity:syslog-ng:1.4.10:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E1041037-D106-4D19-AC72-39594E4CBB55"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oneidentity:syslog-ng:1.4.15:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "55321D71-D819-4767-991A-ECB084BB6531"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oneidentity:syslog-ng:1.5.15:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F8E1C408-AE21-4ABF-9061-E1B82C178ED9"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oneidentity:syslog-ng:1.5.20:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AC636B75-7F1B-4165-A8C8-697295CE856E"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://distro.conectiva.com.br/atualizacoes/?id=a&anuncio=000547",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Broken Link"
+          ]
+        },
+        {
+          "url": "http://marc.info/?l=bugtraq&m=103426595021928&w=2",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.balabit.hu/static/zsa/ZSA-2002-014-en.txt",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.debian.org/security/2002/dsa-175",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/10339.php",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.linuxsecurity.com/advisories/other_advisory-2513.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.novell.com/linux/security/advisories/2002_039_syslog_ng.html",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5934",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://distro.conectiva.com.br/atualizacoes/?id=a&anuncio=000547",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Broken Link"
+          ]
+        },
+        {
+          "url": "http://marc.info/?l=bugtraq&m=103426595021928&w=2",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.balabit.hu/static/zsa/ZSA-2002-014-en.txt",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Exploit",
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.debian.org/security/2002/dsa-175",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/10339.php",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.linuxsecurity.com/advisories/other_advisory-2513.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.novell.com/linux/security/advisories/2002_039_syslog_ng.html",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5934",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cve": {
+      "id": "CVE-2002-1222",
+      "sourceIdentifier": "cve@mitre.org",
+      "published": "2002-10-28T05:00:00.000",
+      "lastModified": "2026-06-16T21:58:57.593",
+      "vulnStatus": "Modified",
+      "cveTags": [],
+      "descriptions": [
+        {
+          "lang": "en",
+          "value": "Buffer overflow in the embedded HTTP server for Cisco Catalyst switches running CatOS 5.4 through 7.3 allows remote attackers to cause a denial of service (reset) via a long HTTP request."
+        },
+        {
+          "lang": "es",
+          "value": "Desbordamiento de b\u00fafer en el servidor HTTP embebido en conmutadores Cisco Catalyst corriendo CatOS 5.4 a 7.3 permite a atacantes remotos causar una denegaci\u00f3n de servicio (reset) mediante una petici\u00f3n HTTP larga."
+        }
+      ],
+      "affected": [
+        {
+          "source": "cve@mitre.org",
+          "affectedData": [
+            {
+              "vendor": "n/a",
+              "product": "n/a",
+              "versions": [
+                {
+                  "version": "n/a",
+                  "status": "affected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "cvssMetricV2": [
+          {
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "cvssData": {
+              "version": "2.0",
+              "vectorString": "AV:N/AC:M/Au:N/C:N/I:N/A:C",
+              "baseScore": 7.1,
+              "accessVector": "NETWORK",
+              "accessComplexity": "MEDIUM",
+              "authentication": "NONE",
+              "confidentialityImpact": "NONE",
+              "integrityImpact": "NONE",
+              "availabilityImpact": "COMPLETE"
+            },
+            "baseSeverity": "HIGH",
+            "exploitabilityScore": 8.6,
+            "impactScore": 6.9,
+            "acInsufInfo": false,
+            "obtainAllPrivilege": false,
+            "obtainUserPrivilege": false,
+            "obtainOtherPrivilege": false,
+            "userInteractionRequired": false
+          }
+        ]
+      },
+      "weaknesses": [
+        {
+          "source": "nvd@nist.gov",
+          "type": "Primary",
+          "description": [
+            {
+              "lang": "en",
+              "value": "CWE-119"
+            }
+          ]
+        }
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:cisco:catos:5.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "01AE0EAB-F266-437A-B615-69536AF50B49"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:cisco:catos:5.5:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "9E8A2EE7-8C86-44F0-899C-FD98E08C6E0D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:cisco:catos:5.5\\(13a\\):*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BF90D0A9-302D-4C66-B145-1EAC5EEBFC3D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:cisco:catos:6.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "06F049B3-FBE6-4951-896E-B8AE2D7BFBAB"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:cisco:catos:6.1\\(2\\):*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AA37670F-3FF4-476E-AA4A-7F98229C6EB0"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:cisco:catos:7.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "CC67FF4D-ED26-44B7-8AB9-26F0BB2946BF"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:cisco:catos:7.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4A7B5E1E-5698-4F69-AB53-C9F6339758C9"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://www.cisco.com/warp/public/707/catos-http-overflow-vuln.shtml",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/10382.php",
+          "source": "cve@mitre.org"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5976",
+          "source": "cve@mitre.org",
+          "tags": [
+            "Exploit",
+            "Patch"
+          ]
+        },
+        {
+          "url": "http://www.cisco.com/warp/public/707/catos-http-overflow-vuln.shtml",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://www.iss.net/security_center/static/10382.php",
+          "source": "af854a3a-2127-422b-91ae-364da2661108"
+        },
+        {
+          "url": "http://www.securityfocus.com/bid/5976",
+          "source": "af854a3a-2127-422b-91ae-364da2661108",
+          "tags": [
+            "Exploit",
+            "Patch"
+          ]
+        }
+      ]
+    }
+  }
+]

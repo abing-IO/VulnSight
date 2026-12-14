@@ -1,0 +1,43 @@
+# Core Dependencies
+requests>=2.25.1
+pandas>=1.3.0
+numpy>=1.20.0
+pydantic>=2.0.0
+
+# AST Parsing & CLI
+tree-sitter>=0.24.0
+tree-sitter-c>=0.23.0
+typer>=0.12.0
+rich>=13.0.0
+
+# Knowledge Base & Retrieval
+scikit-learn>=1.0.0
+sentence-transformers>=2.0.0
+elasticsearch>=8.0.0
+
+# Local LLM Interaction (Ollama)
+ollama>=0.1.0
+
+# Web Dashboard & API
+fastapi>=0.115.0
+uvicorn>=0.30.0
+httpx>=0.27.0
+
+# Data Processing & Utilities
+PyYAML>=5.4.0
+tqdm>=4.60.0
+python-dotenv>=0.19.0
+
+# Evaluation & Plotting
+scipy>=1.7.0
+seaborn>=0.11.0
+matplotlib>=3.3.0
+
+# Documentation & Reporting
+jinja2>=3.0.0
+markdown>=3.3.0
+
+# Development & Testing
+pytest>=6.0.0
+black>=21.0.0
+flake8>=3.9.0

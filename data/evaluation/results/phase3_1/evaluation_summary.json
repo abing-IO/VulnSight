@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "evaluation_timestamp": "2026-10-08T21:00:01Z",
+    "total_samples": 40,
+    "total_pairs": 20,
+    "model_used": "qwen2.5-coder:3b",
+    "temperature": 0.1,
+    "top_k": 5,
+    "cwe_boost_weight": 1.5,
+    "kb_path": "/home/abing/Disk E/projects/Final Year Project/cve-cwe-rag/data/knowledge_base/knowledge_items.jsonl",
+    "dataset_path": "/home/abing/Disk E/projects/Final Year Project/cve-cwe-rag/data/evaluation/dataset.jsonl"
+  },
+  "rq1_cwe_prediction": {
+    "total_vulnerable_evaluated": 20,
+    "top1_accuracy": 0.95,
+    "top3_hit_rate": 0.95,
+    "macro_f1": 0.9737,
+    "per_class": {
+      "CWE-78": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474
+      },
+      "CWE-119": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "rq2_retrieval": {
+    "plain_bm25": {
+      "top_k": 5,
+      "vulnerable_samples_evaluated": 20,
+      "hit_rate_at_k": 0.8,
+      "precision_at_k": 0.55,
+      "mrr": 0.6117,
+      "per_cwe": {
+        "CWE-78": {
+          "count": 10,
+          "hit_rate_at_k": 0.8,
+          "precision_at_k": 0.58,
+          "mrr": 0.67
+        },
+        "CWE-119": {
+          "count": 10,
+          "hit_rate_at_k": 0.8,
+          "precision_at_k": 0.52,
+          "mrr": 0.5533
+        }
+      }
+    },
+    "cwe_aware_rag": {
+      "top_k": 5,
+      "vulnerable_samples_evaluated": 20,
+      "hit_rate_at_k": 0.95,
+      "precision_at_k": 0.89,
+      "mrr": 0.95,
+      "per_cwe": {
+        "CWE-78": {
+          "count": 10,
+          "hit_rate_at_k": 0.9,
+          "precision_at_k": 0.78,
+          "mrr": 0.9
+        },
+        "CWE-119": {
+          "count": 10,
+          "hit_rate_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    "delta_hit_rate": 0.15,
+    "delta_precision": 0.34,
+    "delta_mrr": 0.3383
+  },
+  "rq3_rq4_detection": {
+    "direct_llm": {
+      "confusion_matrix": {
+        "tp": 20,
+        "fp": 20,
+        "tn": 0,
+        "fn": 0
+      },
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "vulnerable_recall": 1.0,
+      "patched_false_positive_rate": 1.0,
+      "total_pairs": 20,
+      "pairwise_correct": 0,
+      "pairwise_accuracy": 0.0,
+      "cwe_accuracy_on_true_positives": 0.15,
+      "per_cwe": {
+        "CWE-78": {
+          "samples": 20,
+          "tp": 10,
+          "fp": 10,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "patched_fpr": 1.0,
+          "pairs_total": 10,
+          "pairs_correct": 0,
+          "pairwise_accuracy": 0.0
+        },
+        "CWE-119": {
+          "samples": 20,
+          "tp": 10,
+          "fp": 10,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "patched_fpr": 1.0,
+          "pairs_total": 10,
+          "pairs_correct": 0,
+          "pairwise_accuracy": 0.0
+        }
+      },
+      "latency": {
+        "cwe_prediction_sec": {
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "retrieval_sec": {
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "llm_sec": {
+          "mean": 12.7342,
+          "median": 12.922
+        },
+        "total_sec": {
+          "mean": 12.7343,
+          "median": 12.922
+        }
+      }
+    },
+    "plain_bm25_rag": {
+      "confusion_matrix": {
+        "tp": 20,
+        "fp": 20,
+        "tn": 0,
+        "fn": 0
+      },
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "vulnerable_recall": 1.0,
+      "patched_false_positive_rate": 1.0,
+      "total_pairs": 20,
+      "pairwise_correct": 0,
+      "pairwise_accuracy": 0.0,
+      "cwe_accuracy_on_true_positives": 0.6,
+      "per_cwe": {
+        "CWE-78": {
+          "samples": 20,
+          "tp": 10,
+          "fp": 10,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "patched_fpr": 1.0,
+          "pairs_total": 10,
+          "pairs_correct": 0,
+          "pairwise_accuracy": 0.0
+        },
+        "CWE-119": {
+          "samples": 20,
+          "tp": 10,
+          "fp": 10,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "patched_fpr": 1.0,
+          "pairs_total": 10,
+          "pairs_correct": 0,
+          "pairwise_accuracy": 0.0
+        }
+      },
+      "latency": {
+        "cwe_prediction_sec": {
+          "mean": 0.0,
+          "median": 0.0
+        },
+        "retrieval_sec": {
+          "mean": 0.0022,
+          "median": 0.0022
+        },
+        "llm_sec": {
+          "mean": 18.6506,
+          "median": 18.1846
+        },
+        "total_sec": {
+          "mean": 18.6529,
+          "median": 18.1867
+        }
+      }
+    },
+    "cwe_aware_rag": {
+      "confusion_matrix": {
+        "tp": 20,
+        "fp": 18,
+        "tn": 2,
+        "fn": 0
+      },
+      "accuracy": 0.55,
+      "precision": 0.5263,
+      "recall": 1.0,
+      "f1": 0.6897,
+      "vulnerable_recall": 1.0,
+      "patched_false_positive_rate": 0.9,
+      "total_pairs": 20,
+      "pairwise_correct": 2,
+      "pairwise_accuracy": 0.1,
+      "cwe_accuracy_on_true_positives": 0.95,
+      "per_cwe": {
+        "CWE-78": {
+          "samples": 20,
+          "tp": 10,
+          "fp": 8,
+          "tn": 2,
+          "fn": 0,
+          "accuracy": 0.6,
+          "precision": 0.5556,
+          "recall": 1.0,
+          "f1": 0.7143,
+          "patched_fpr": 0.8,
+          "pairs_total": 10,
+          "pairs_correct": 2,
+          "pairwise_accuracy": 0.2
+        },
+        "CWE-119": {
+          "samples": 20,
+          "tp": 10,
+          "fp": 10,
+          "tn": 0,
+          "fn": 0,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "patched_fpr": 1.0,
+          "pairs_total": 10,
+          "pairs_correct": 0,
+          "pairwise_accuracy": 0.0
+        }
+      },
+      "latency": {
+        "cwe_prediction_sec": {
+          "mean": 0.0043,
+          "median": 0.0039
+        },
+        "retrieval_sec": {
+          "mean": 0.0016,
+          "median": 0.0014
+        },
+        "llm_sec": {
+          "mean": 26.8466,
+          "median": 25.8415
+        },
+        "total_sec": {
+          "mean": 26.8526,
+          "median": 25.8474
+        }
+      }
+    }
+  }
+}

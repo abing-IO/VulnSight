@@ -1,0 +1,84 @@
+{
+  "file_path": "/home/abing/Disk E/projects/Final Year Project/cve-cwe-rag/demo_samples/fresh_ping_utility.c",
+  "file_extension": ".c",
+  "source_code_length": 923,
+  "predicted_cwes": [
+    {
+      "cwe_id": "CWE-78",
+      "cwe_name": "OS Command Injection",
+      "confidence": 0.556,
+      "matched_patterns": [
+        "system",
+        "snprintf(cmd",
+        "char cmd[256]"
+      ],
+      "matched_keywords": [
+        "argv",
+        "system",
+        "cmd"
+      ],
+      "explanation": "Found 3 pattern matches and 3 keyword matches for OS Command Injection"
+    }
+  ],
+  "top_prediction": {
+    "cwe_id": "CWE-78",
+    "cwe_name": "OS Command Injection",
+    "confidence": 0.556,
+    "matched_patterns": [
+      "system",
+      "snprintf(cmd",
+      "char cmd[256]"
+    ],
+    "matched_keywords": [
+      "argv",
+      "system",
+      "cmd"
+    ],
+    "explanation": "Found 3 pattern matches and 3 keyword matches for OS Command Injection"
+  },
+  "mitigation_analysis": {
+    "mitigation_score": 0.2,
+    "is_likely_patched": false,
+    "detected_guards": [
+      {
+        "type": "bounds_check",
+        "cwe_target": "CWE-119",
+        "line": 15,
+        "snippet": "if (target_host == NULL || strlen(target_host) == 0) { ... }",
+        "description": "Explicit boundary validation with early exit",
+        "guard_type": "bounds_check"
+      },
+      {
+        "type": "bounded_format",
+        "cwe_target": "CWE-119",
+        "line": 21,
+        "snippet": "snprintf(cmd, sizeof(cmd), \"ping -c 3 %s\", target_host);",
+        "description": "Bounded format function with explicit destination buffer capacity",
+        "guard_type": "bounded_format"
+      }
+    ],
+    "cwe78_status": {
+      "active": true,
+      "mitigated": false,
+      "sinks": [
+        {
+          "name": "system",
+          "line": 24,
+          "snippet": "system(cmd)",
+          "type": "shell_execution"
+        }
+      ]
+    },
+    "cwe119_status": {
+      "active": false,
+      "mitigated": false,
+      "sinks": []
+    },
+    "neutralized_sinks": [],
+    "unmitigated_sinks": [
+      "system"
+    ],
+    "parser_used": "tree_sitter"
+  },
+  "analysis_timestamp": ""
+}

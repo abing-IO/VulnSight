@@ -1,0 +1,44 @@
+{
+  "file_path": "../fresh_sql_injection.cpp",
+  "file_extension": ".cpp",
+  "source_code_length": 1213,
+  "predicted_cwes": [
+    {
+      "cwe_id": "CWE-89",
+      "cwe_name": "SQL Injection",
+      "confidence": 0.4,
+      "matched_patterns": [
+        "execute"
+      ],
+      "matched_keywords": [
+        "from",
+        "where",
+        "select",
+        "database",
+        "query",
+        "sql",
+        "execute"
+      ],
+      "explanation": "Found 1 pattern matches and 7 keyword matches for SQL Injection"
+    }
+  ],
+  "top_prediction": {
+    "cwe_id": "CWE-89",
+    "cwe_name": "SQL Injection",
+    "confidence": 0.4,
+    "matched_patterns": [
+      "execute"
+    ],
+    "matched_keywords": [
+      "from",
+      "where",
+      "select",
+      "database",
+      "query",
+      "sql",
+      "execute"
+    ],
+    "explanation": "Found 1 pattern matches and 7 keyword matches for SQL Injection"
+  },
+  "analysis_timestamp": ""
+}

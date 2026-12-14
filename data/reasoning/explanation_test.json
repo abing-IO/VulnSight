@@ -1,0 +1,139 @@
+{
+  "detection_result": {
+    "vulnerable": true,
+    "confidence": 0.159,
+    "detection_method": "CWE-aware Knowledge-level RAG",
+    "model_used": "deepseek-coder:6.7b"
+  },
+  "cwe_classification": {
+    "primary_cwe": "CWE-78",
+    "cwe_name": "OS Command Injection",
+    "confidence": 0.159,
+    "all_predictions": [
+      {
+        "cwe_id": "CWE-78",
+        "cwe_name": "OS Command Injection",
+        "confidence": 0.159,
+        "matched_patterns": [
+          "system"
+        ],
+        "matched_keywords": [
+          "command",
+          "system",
+          "injection"
+        ],
+        "explanation": "Found 1 pattern matches and 3 keyword matches for OS Command Injection"
+      },
+      {
+        "cwe_id": "CWE-119",
+        "cwe_name": "Buffer Overflow",
+        "confidence": 0.147,
+        "matched_patterns": [
+          "strcpy"
+        ],
+        "matched_keywords": [
+          "overflow",
+          "bounds",
+          "buffer"
+        ],
+        "explanation": "Found 1 pattern matches and 3 keyword matches for Buffer Overflow"
+      }
+    ]
+  },
+  "vulnerability_explanation": {
+    "root_cause": "Improper handling of input",
+    "triggering_condition": "Processing of user-controlled input exceeding bounds or containing shell metacharacters",
+    "impact": "Potential for arbitrary code execution, buffer overflow, or unauthorized command execution",
+    "context_from_knowledge": {
+      "similar_vulnerabilities_found": 5,
+      "knowledge_sources": [
+        "NVD"
+      ],
+      "extraction_models_used": [
+        "qwen2.5-coder:3b"
+      ],
+      "matched_cves": [
+        "CVE-2002-1898",
+        "CVE-1999-0027",
+        "CVE-1999-0002",
+        "CVE-1999-0332",
+        "CVE-1999-0802"
+      ]
+    }
+  },
+  "fixing_recommendations": {
+    "general_advice": "Implement proper input validation and sanitization",
+    "specific_practices": [
+      "Validate all input against strict length and character constraints",
+      "Replace unsafe functions (e.g. strcpy) with bounded alternatives (e.g. strncpy / snprintf)",
+      "Avoid direct shell execution (e.g. system()) with user input; use parameterized APIs or execvp with sanitized arguments",
+      "Implement proper memory bounds checking and defensive error handling"
+    ],
+    "references": [
+      "http://apple.slashdot.org/apple/02/09/21/122236.shtml?tid=172",
+      "http://lists.apple.com/archives/security-announce/2002/Sep/msg00001.html",
+      "http://www.iss.net/security_center/static/10156.php",
+      "http://www.securityfocus.com/bid/5768"
+    ]
+  },
+  "knowledge_augmentation": {
+    "knowledge_items_used": 5,
+    "knowledge_item_ids": [
+      "kb_cve-2002-1898",
+      "kb_cve-1999-0027",
+      "kb_cve-1999-0002",
+      "kb_cve-1999-0332",
+      "kb_cve-1999-0802"
+    ],
+    "retrieved_cves": [
+      "CVE-2002-1898",
+      "CVE-1999-0027",
+      "CVE-1999-0002",
+      "CVE-1999-0332",
+      "CVE-1999-0802"
+    ],
+    "retrieval_ranks": [
+      {
+        "rank": 1,
+        "cve_id": "CVE-2002-1898",
+        "cwe_id": "CWE-78",
+        "relevance_score": 33.1179,
+        "raw_bm25_score": 26.7404,
+        "cwe_boost": 1.2385
+      },
+      {
+        "rank": 2,
+        "cve_id": "CVE-1999-0027",
+        "cwe_id": "CWE-119",
+        "relevance_score": 28.1437,
+        "raw_bm25_score": 23.0592,
+        "cwe_boost": 1.2205
+      },
+      {
+        "rank": 3,
+        "cve_id": "CVE-1999-0002",
+        "cwe_id": "CWE-119",
+        "relevance_score": 24.9413,
+        "raw_bm25_score": 20.4353,
+        "cwe_boost": 1.2205
+      },
+      {
+        "rank": 4,
+        "cve_id": "CVE-1999-0332",
+        "cwe_id": "CWE-119",
+        "relevance_score": 24.1859,
+        "raw_bm25_score": 19.8163,
+        "cwe_boost": 1.2205
+      },
+      {
+        "rank": 5,
+        "cve_id": "CVE-1999-0802",
+        "cwe_id": "CWE-119",
+        "relevance_score": 23.9665,
+        "raw_bm25_score": 19.6366,
+        "cwe_boost": 1.2205
+      }
+    ],
+    "augmentation_method": "BM25 retrieval + CWE-aware boosting"
+  }
+}

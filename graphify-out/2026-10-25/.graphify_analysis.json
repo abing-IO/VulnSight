@@ -1,0 +1,221 @@
+{
+  "communities": {
+    "0": [
+      "src_knowledge_extract_knowledge",
+      "src_knowledge_extract_knowledge_call_ollama",
+      "src_knowledge_extract_knowledge_create_knowledge_extraction_prompt",
+      "src_knowledge_extract_knowledge_ensure_string",
+      "src_knowledge_extract_knowledge_extract",
+      "src_knowledge_extract_knowledge_extract_knowledge_from_cves",
+      "src_knowledge_extract_knowledge_py_any",
+      "src_knowledge_extract_knowledge_py_command",
+      "src_knowledge_extract_knowledge_py_path",
+      "src_knowledge_extract_knowledge_rationale_171",
+      "src_knowledge_extract_knowledge_rationale_190",
+      "src_knowledge_extract_knowledge_rationale_25",
+      "src_knowledge_extract_knowledge_rationale_311",
+      "src_knowledge_extract_knowledge_rationale_352",
+      "src_knowledge_extract_knowledge_rationale_50",
+      "src_knowledge_extract_knowledge_validate_and_build_knowledge_item"
+    ],
+    "1": [
+      "simple_end_to_end",
+      "simple_end_to_end_main",
+      "src_reasoning_knowledge_reasoning",
+      "src_reasoning_knowledge_reasoning_generate_explanation_with_knowledge",
+      "src_reasoning_knowledge_reasoning_load_knowledge_base",
+      "src_reasoning_knowledge_reasoning_py_any",
+      "src_reasoning_knowledge_reasoning_py_command",
+      "src_reasoning_knowledge_reasoning_py_path",
+      "src_reasoning_knowledge_reasoning_rationale_17",
+      "src_reasoning_knowledge_reasoning_rationale_188",
+      "src_reasoning_knowledge_reasoning_rationale_35",
+      "src_reasoning_knowledge_reasoning_rationale_65",
+      "src_reasoning_knowledge_reasoning_reason",
+      "src_reasoning_knowledge_reasoning_retrieve_relevant_knowledge"
+    ],
+    "2": [
+      "src_preprocessing_process_cve",
+      "src_preprocessing_process_cve_extract_cve_info",
+      "src_preprocessing_process_cve_extract_cvss_info",
+      "src_preprocessing_process_cve_process",
+      "src_preprocessing_process_cve_process_cves",
+      "src_preprocessing_process_cve_py_any",
+      "src_preprocessing_process_cve_py_command",
+      "src_preprocessing_process_cve_py_path",
+      "src_preprocessing_process_cve_rationale_191",
+      "src_preprocessing_process_cve_rationale_228",
+      "src_preprocessing_process_cve_rationale_26",
+      "src_preprocessing_process_cve_rationale_97"
+    ],
+    "3": [
+      "src_analysis_predict_cwe",
+      "src_analysis_predict_cwe_analyze_file",
+      "src_analysis_predict_cwe_predict",
+      "src_analysis_predict_cwe_predict_cwe_from_code",
+      "src_analysis_predict_cwe_py_any",
+      "src_analysis_predict_cwe_py_command",
+      "src_analysis_predict_cwe_py_path",
+      "src_analysis_predict_cwe_rationale_115",
+      "src_analysis_predict_cwe_rationale_173",
+      "src_analysis_predict_cwe_rationale_214",
+      "test_direct"
+    ],
+    "4": [
+      "src_ingestion_fetch_nvd",
+      "src_ingestion_fetch_nvd_fetch",
+      "src_ingestion_fetch_nvd_fetch_cves_by_cwe",
+      "src_ingestion_fetch_nvd_py_any",
+      "src_ingestion_fetch_nvd_py_command",
+      "src_ingestion_fetch_nvd_py_path",
+      "src_ingestion_fetch_nvd_rationale_170",
+      "src_ingestion_fetch_nvd_rationale_187",
+      "src_ingestion_fetch_nvd_rationale_35",
+      "src_ingestion_fetch_nvd_save_cves_raw"
+    ],
+    "5": [
+      "src_retrieval_bm25_retrieval",
+      "src_retrieval_bm25_retrieval_load_knowledge_base",
+      "src_retrieval_bm25_retrieval_py_any",
+      "src_retrieval_bm25_retrieval_py_command",
+      "src_retrieval_bm25_retrieval_py_path",
+      "src_retrieval_bm25_retrieval_rationale_107",
+      "src_retrieval_bm25_retrieval_rationale_18",
+      "src_retrieval_bm25_retrieval_rationale_61",
+      "src_retrieval_bm25_retrieval_search",
+      "src_retrieval_bm25_retrieval_search_knowledge_base"
+    ],
+    "6": [
+      "pipeline_demo",
+      "pipeline_demo_display_results",
+      "pipeline_demo_py_command",
+      "pipeline_demo_rationale_22",
+      "pipeline_demo_rationale_54",
+      "pipeline_demo_rationale_85",
+      "pipeline_demo_run_command",
+      "pipeline_demo_run_pipeline"
+    ],
+    "7": [
+      "complete_demo",
+      "complete_demo_main",
+      "complete_demo_rationale_13",
+      "complete_demo_run_command"
+    ],
+    "8": [
+      "simple_demo",
+      "simple_demo_main",
+      "simple_demo_rationale_13",
+      "simple_demo_run_step"
+    ]
+  },
+  "cohesion": {
+    "0": 0.19166666666666668,
+    "1": 0.24175824175824176,
+    "2": 0.24242424242424243,
+    "3": 0.2545454545454545,
+    "4": 0.28888888888888886,
+    "5": 0.3111111111111111,
+    "6": 0.32142857142857145,
+    "7": 0.6666666666666666,
+    "8": 0.6666666666666666
+  },
+  "gods": [
+    {
+      "id": "src_knowledge_extract_knowledge_extract_knowledge_from_cves",
+      "label": "extract_knowledge_from_cves()",
+      "degree": 7
+    },
+    {
+      "id": "src_reasoning_knowledge_reasoning_retrieve_relevant_knowledge",
+      "label": "retrieve_relevant_knowledge()",
+      "degree": 7
+    },
+    {
+      "id": "src_reasoning_knowledge_reasoning_reason",
+      "label": "reason()",
+      "degree": 6
+    },
+    {
+      "id": "src_analysis_predict_cwe_analyze_file",
+      "label": "analyze_file()",
+      "degree": 6
+    },
+    {
+      "id": "src_ingestion_fetch_nvd_fetch",
+      "label": "fetch()",
+      "degree": 6
+    },
+    {
+      "id": "src_retrieval_bm25_retrieval_search_knowledge_base",
+      "label": "search_knowledge_base()",
+      "degree": 6
+    },
+    {
+      "id": "src_knowledge_extract_knowledge_extract",
+      "label": "extract()",
+      "degree": 5
+    },
+    {
+      "id": "src_knowledge_extract_knowledge_validate_and_build_knowledge_item",
+      "label": "validate_and_build_knowledge_item()",
+      "degree": 5
+    },
+    {
+      "id": "src_reasoning_knowledge_reasoning_generate_explanation_with_knowledge",
+      "label": "generate_explanation_with_knowledge()",
+      "degree": 5
+    },
+    {
+      "id": "src_reasoning_knowledge_reasoning_load_knowledge_base",
+      "label": "load_knowledge_base()",
+      "degree": 5
+    }
+  ],
+  "surprises": [
+    {
+      "source": "main()",
+      "target": "predict_cwe_from_code()",
+      "source_files": [
+        "simple_end_to_end.py",
+        "src/analysis/predict_cwe.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "main()",
+      "target": "generate_explanation_with_knowledge()",
+      "source_files": [
+        "simple_end_to_end.py",
+        "src/reasoning/knowledge_reasoning.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    },
+    {
+      "source": "main()",
+      "target": "retrieve_relevant_knowledge()",
+      "source_files": [
+        "simple_end_to_end.py",
+        "src/reasoning/knowledge_reasoning.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `main()` connect `retrieve_relevant_knowledge` to `analyze_file`?",
+      "why": "High betweenness centrality (0.039) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `predict_cwe_from_code()` connect `analyze_file` to `retrieve_relevant_knowledge`?",
+      "why": "High betweenness centrality (0.028) - this node is a cross-community bridge."
+    }
+  ]
+}

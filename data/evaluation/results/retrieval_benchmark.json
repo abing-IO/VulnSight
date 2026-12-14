@@ -1,0 +1,120 @@
+{
+  "all_40_samples": [
+    {
+      "system": "Plain BM25 (Lexical)",
+      "samples_evaluated": 40,
+      "avg_top1_score": 29.2125725,
+      "exact": {
+        "hit_rate_at_1": 77.5,
+        "hit_rate_at_3": 90.0,
+        "hit_rate_at_5": 90.0,
+        "precision_at_5": 79.5,
+        "mrr": 0.8333333333333333
+      },
+      "taxonomic": {
+        "hit_rate_at_1": 87.5,
+        "hit_rate_at_3": 95.0,
+        "hit_rate_at_5": 95.0,
+        "precision_at_5": 86.5,
+        "mrr": 0.9083333333333332
+      }
+    },
+    {
+      "system": "Flat CWE Boost (Exact)",
+      "samples_evaluated": 40,
+      "avg_top1_score": 43.9593475,
+      "exact": {
+        "hit_rate_at_1": 90.0,
+        "hit_rate_at_3": 90.0,
+        "hit_rate_at_5": 90.0,
+        "precision_at_5": 88.00000000000001,
+        "mrr": 0.9
+      },
+      "taxonomic": {
+        "hit_rate_at_1": 92.5,
+        "hit_rate_at_3": 95.0,
+        "hit_rate_at_5": 95.0,
+        "precision_at_5": 90.0,
+        "mrr": 0.9375
+      }
+    },
+    {
+      "system": "Hierarchical CWE Boost (Proposed)",
+      "samples_evaluated": 40,
+      "avg_top1_score": 43.9593475,
+      "exact": {
+        "hit_rate_at_1": 90.0,
+        "hit_rate_at_3": 90.0,
+        "hit_rate_at_5": 90.0,
+        "precision_at_5": 87.5,
+        "mrr": 0.9
+      },
+      "taxonomic": {
+        "hit_rate_at_1": 92.5,
+        "hit_rate_at_3": 95.0,
+        "hit_rate_at_5": 95.0,
+        "precision_at_5": 90.0,
+        "mrr": 0.9375
+      }
+    }
+  ],
+  "vulnerable_20_samples": [
+    {
+      "system": "Plain BM25 (Lexical)",
+      "samples_evaluated": 20,
+      "avg_top1_score": 30.252384999999997,
+      "exact": {
+        "hit_rate_at_1": 80.0,
+        "hit_rate_at_3": 95.0,
+        "hit_rate_at_5": 95.0,
+        "precision_at_5": 83.0,
+        "mrr": 0.8666666666666668
+      },
+      "taxonomic": {
+        "hit_rate_at_1": 90.0,
+        "hit_rate_at_3": 95.0,
+        "hit_rate_at_5": 95.0,
+        "precision_at_5": 89.0,
+        "mrr": 0.9166666666666667
+      }
+    },
+    {
+      "system": "Flat CWE Boost (Exact)",
+      "samples_evaluated": 20,
+      "avg_top1_score": 45.222035,
+      "exact": {
+        "hit_rate_at_1": 95.0,
+        "hit_rate_at_3": 95.0,
+        "hit_rate_at_5": 95.0,
+        "precision_at_5": 93.0,
+        "mrr": 0.95
+      },
+      "taxonomic": {
+        "hit_rate_at_1": 95.0,
+        "hit_rate_at_3": 95.0,
+        "hit_rate_at_5": 95.0,
+        "precision_at_5": 93.0,
+        "mrr": 0.95
+      }
+    },
+    {
+      "system": "Hierarchical CWE Boost (Proposed)",
+      "samples_evaluated": 20,
+      "avg_top1_score": 45.222035,
+      "exact": {
+        "hit_rate_at_1": 95.0,
+        "hit_rate_at_3": 95.0,
+        "hit_rate_at_5": 95.0,
+        "precision_at_5": 92.0,
+        "mrr": 0.95
+      },
+      "taxonomic": {
+        "hit_rate_at_1": 95.0,
+        "hit_rate_at_3": 95.0,
+        "hit_rate_at_5": 95.0,
+        "precision_at_5": 93.0,
+        "mrr": 0.95
+      }
+    }
+  ]
+}

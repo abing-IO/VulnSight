@@ -1,0 +1,51 @@
+{
+  "file_path": "../test_vulnerable_code.c",
+  "file_extension": ".c",
+  "source_code_length": 818,
+  "predicted_cwes": [
+    {
+      "cwe_id": "CWE-78",
+      "cwe_name": "OS Command Injection",
+      "confidence": 0.556,
+      "matched_patterns": [
+        "system",
+        "snprintf(command",
+        "char command[256]"
+      ],
+      "matched_keywords": [
+        "argv",
+        "system",
+        "command"
+      ],
+      "explanation": "Found 3 pattern matches and 3 keyword matches for OS Command Injection"
+    },
+    {
+      "cwe_id": "CWE-119",
+      "cwe_name": "Buffer Overflow",
+      "confidence": 0.294,
+      "matched_patterns": [
+        "strcpy"
+      ],
+      "matched_keywords": [
+        "buffer"
+      ],
+      "explanation": "Found 1 pattern matches and 1 keyword matches for Buffer Overflow"
+    }
+  ],
+  "top_prediction": {
+    "cwe_id": "CWE-78",
+    "cwe_name": "OS Command Injection",
+    "confidence": 0.556,
+    "matched_patterns": [
+      "system",
+      "snprintf(command",
+      "char command[256]"
+    ],
+    "matched_keywords": [
+      "argv",
+      "system",
+      "command"
+    ],
+    "explanation": "Found 3 pattern matches and 3 keyword matches for OS Command Injection"
+  }
+}

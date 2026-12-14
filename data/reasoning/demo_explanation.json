@@ -1,0 +1,127 @@
+{
+  "detection_result": {
+    "vulnerable": null,
+    "confidence": 0.0,
+    "detection_method": "CWE-aware Knowledge-level RAG (OLLAMA_FAILED)",
+    "model_used": "qwen2.5-coder:3b",
+    "error": "Failed to connect to local Ollama server at http://localhost:11434/api/generate after 3 attempts: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\")). Ensure 'ollama serve' is running and model 'qwen2.5-coder:3b' is installed."
+  },
+  "cwe_classification": {
+    "primary_cwe": "CWE-119",
+    "cwe_name": "Buffer Overflow",
+    "confidence": 0.25,
+    "all_predictions": [
+      {
+        "cwe_id": "CWE-119",
+        "cwe_name": "Buffer Overflow",
+        "confidence": 0.25,
+        "matched_patterns": [
+          "strcpy"
+        ],
+        "matched_keywords": [],
+        "explanation": "Found 1 pattern matches and 0 keyword matches for Buffer Overflow"
+      },
+      {
+        "cwe_id": "CWE-476",
+        "cwe_name": "NULL Pointer Dereference",
+        "confidence": 0.25,
+        "matched_patterns": [
+          "if (untrusted_payload == null) {\n        return -1;\n    }"
+        ],
+        "matched_keywords": [],
+        "explanation": "Found 1 pattern matches and 0 keyword matches for NULL Pointer Dereference"
+      }
+    ],
+    "error": "Failed to connect to local Ollama server at http://localhost:11434/api/generate after 3 attempts: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\")). Ensure 'ollama serve' is running and model 'qwen2.5-coder:3b' is installed."
+  },
+  "vulnerability_explanation": {
+    "error": "Ollama local inference failed: Failed to connect to local Ollama server at http://localhost:11434/api/generate after 3 attempts: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\")). Ensure 'ollama serve' is running and model 'qwen2.5-coder:3b' is installed.",
+    "status": "FAILED",
+    "context_from_knowledge": {
+      "similar_vulnerabilities_found": 5,
+      "knowledge_sources": [
+        "NVD"
+      ],
+      "extraction_models_used": [
+        "qwen2.5-coder:3b"
+      ],
+      "matched_cves": [
+        "CVE-1999-0002",
+        "CVE-1999-0027",
+        "CVE-1999-0802",
+        "CVE-1999-0349",
+        "CVE-1999-0332"
+      ]
+    }
+  },
+  "fixing_recommendations": {
+    "general_advice": "Ollama reasoning failed. Check local Ollama service status.",
+    "specific_practices": [],
+    "references": [
+      "ftp://patches.sgi.com/support/free/security/advisories/19981006-01-I",
+      "http://www.ciac.org/ciac/bulletins/j-006.shtml",
+      "http://www.securityfocus.com/bid/121",
+      "https://exchange.xforce.ibmcloud.com/vulnerabilities/CVE-1999-0027"
+    ]
+  },
+  "knowledge_augmentation": {
+    "knowledge_items_used": 5,
+    "knowledge_item_ids": [
+      "kb_cve-1999-0002",
+      "kb_cve-1999-0027",
+      "kb_cve-1999-0802",
+      "kb_cve-1999-0349",
+      "kb_cve-1999-0332"
+    ],
+    "retrieved_cves": [
+      "CVE-1999-0002",
+      "CVE-1999-0027",
+      "CVE-1999-0802",
+      "CVE-1999-0349",
+      "CVE-1999-0332"
+    ],
+    "retrieval_ranks": [
+      {
+        "rank": 1,
+        "cve_id": "CVE-1999-0002",
+        "cwe_id": "CWE-119",
+        "relevance_score": 30.4534,
+        "raw_bm25_score": 22.1479,
+        "cwe_boost": 1.375
+      },
+      {
+        "rank": 2,
+        "cve_id": "CVE-1999-0027",
+        "cwe_id": "CWE-119",
+        "relevance_score": 29.1291,
+        "raw_bm25_score": 21.1848,
+        "cwe_boost": 1.375
+      },
+      {
+        "rank": 3,
+        "cve_id": "CVE-1999-0802",
+        "cwe_id": "CWE-119",
+        "relevance_score": 25.4109,
+        "raw_bm25_score": 18.4806,
+        "cwe_boost": 1.375
+      },
+      {
+        "rank": 4,
+        "cve_id": "CVE-1999-0349",
+        "cwe_id": "CWE-119",
+        "relevance_score": 21.5877,
+        "raw_bm25_score": 15.7002,
+        "cwe_boost": 1.375
+      },
+      {
+        "rank": 5,
+        "cve_id": "CVE-1999-0332",
+        "cwe_id": "CWE-119",
+        "relevance_score": 20.2935,
+        "raw_bm25_score": 14.7589,
+        "cwe_boost": 1.375
+      }
+    ],
+    "augmentation_method": "BM25 retrieval + CWE-aware boosting"
+  }
+}
