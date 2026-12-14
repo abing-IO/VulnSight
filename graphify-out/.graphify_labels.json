@@ -6,9 +6,9 @@
   "4": "fetch",
   "5": "evaluate.py",
   "6": "run_pipeline",
-  "7": "run_command",
+  "7": "server.py",
   "8": "run_step",
-  "9": "server.py",
+  "9": "gcc_verifier.py",
   "10": "Forensic Analysis of Phase 2 Evaluation: Empirical Bottlenecks and Root-Cause Diagnostics",
   "11": "test_cwe_hierarchy.py",
   "12": "Phase 3.1 Technical Report: CWE Predictor Improvement & Retrieval Validation",
@@ -27,5 +27,9 @@
   "25": "fresh_ping_utility.c",
   "26": "AGENTS.md",
   "27": "evaluation/__init__.py",
-  "28": "verification/__init__.py"
+  "28": "verification/__init__.py",
+  "29": "normalize_cwe_id",
+  "30": "retrieve_relevant_knowledge",
+  "31": "benchmark_retrieval.py",
+  "32": "test_plain_bm25_no_cwe_boost"
 }
