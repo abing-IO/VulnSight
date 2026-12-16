@@ -1,16 +1,16 @@
-# Graph Report - cve-cwe-rag  (2026-12-14)
+# Graph Report - cve-cwe-rag  (2026-12-16)
 
 ## Corpus Check
-- 77 files · ~133,563 words
+- 80 files · ~138,785 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 520 nodes · 870 edges · 33 communities (29 shown, 4 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 39 edges (avg confidence: 0.86)
+- 557 nodes · 948 edges · 34 communities (30 shown, 4 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 41 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `760b9a72`
+- Built from commit: `a208b292`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,11 +20,11 @@
 - extract_cve_info
 - predict_cwe_from_code
 - fetch
-- evaluate.py
+- knowledge_reasoning.py
 - run_pipeline
 - server.py
 - run_step
-- gcc_verifier.py
+- verify_and_heal_patch
 - Forensic Analysis of Phase 2 Evaluation: Empirical Bottlenecks and Root-Cause Diagnostics
 - test_cwe_hierarchy.py
 - Phase 3.1 Technical Report: CWE Predictor Improvement & Retrieval Validation
@@ -33,29 +33,30 @@
 - VulnSight: Dynamic CWE-Aware Retrieval-Augmented Generation for Explainable Software Security
 - test_web_server.py
 - Evaluation Dataset (Phase 1 Benchmark)
-- extract_evaluation_cves
+- prepare_raft_dataset.py
 - Current State: Working End-to-End Pipeline
 - fresh_sql_auth.c
 - fresh_uaf.c
 - fresh_packet_parser.c
 - fresh_ping_utility.c
 - AGENTS.md
-- normalize_cwe_id
-- retrieve_relevant_knowledge
-- benchmark_retrieval.py
-- test_plain_bm25_no_cwe_boost
+- TestGccVerifier
+- get_deterministic_fallback_patch
+- gcc_verifier.py
+- compile_and_verify_c_code
+- training/__init__.py
 
 ## God Nodes (most connected - your core abstractions)
-1. `predict_cwe_from_code()` - 36 edges
-2. `analyze_mitigations()` - 30 edges
+1. `predict_cwe_from_code()` - 39 edges
+2. `analyze_mitigations()` - 32 edges
 3. `retrieve_knowledge()` - 28 edges
 4. `build_retrieval_query()` - 21 edges
 5. `verify_and_heal_patch()` - 19 edges
 6. `run_cwe_rag_sample()` - 18 edges
 7. `call_ollama_reasoning()` - 16 edges
-8. `compile_and_verify_c_code()` - 15 edges
-9. `TestGccVerifier` - 15 edges
-10. `generate_explanation_with_knowledge()` - 14 edges
+8. `compile_and_verify_c_code()` - 16 edges
+9. `build_reasoning_prompt()` - 15 edges
+10. `TestGccVerifier` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `test_predict_cwe_detects_patterns()` --calls--> `predict_cwe_from_code()`  [INFERRED]
@@ -64,23 +65,23 @@
   simple_end_to_end.py → src/analysis/predict_cwe.py
 - `main()` --calls--> `generate_explanation_with_knowledge()`  [INFERRED]
   simple_end_to_end.py → src/reasoning/knowledge_reasoning.py
-- `main()` --calls--> `build_retrieval_query()`  [INFERRED]
-  simple_end_to_end.py → src/retrieval/bm25_retrieval.py
-- `main()` --calls--> `load_knowledge_base()`  [INFERRED]
-  simple_end_to_end.py → src/retrieval/bm25_retrieval.py
+- `test_build_retrieval_query_incorporates_cwes_and_code()` --calls--> `predict_cwe_from_code()`  [INFERRED]
+  tests/test_cwe_retrieval.py → src/analysis/predict_cwe.py
+- `test_end_to_end_reasoning_integration()` --calls--> `predict_cwe_from_code()`  [INFERRED]
+  tests/test_cwe_retrieval.py → src/analysis/predict_cwe.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (33 total, 4 thin omitted)
+## Communities (34 total, 4 thin omitted)
 
 ### Community 0 - "extract_knowledge.py"
 Cohesion: 0.19
 Nodes (15): call_ollama(), create_knowledge_extraction_prompt(), _ensure_string(), extract(), extract_knowledge_from_cves(), Any, command, Path (+7 more)
 
 ### Community 1 - "retrieve_knowledge"
-Cohesion: 0.12
-Nodes (24): BM25Okapi, build_retrieval_query(), extract_code_keywords(), load_knowledge_base(), Any, command, Path, Extract salient code tokens (function names, identifiers) while filtering… (+16 more)
+Cohesion: 0.09
+Nodes (32): main(), command, Path, Dynamically retrieve relevant knowledge items using BM25 with CWE-aware…, Generate knowledge-augmented explanation for source code vulnerability using…, reason(), retrieve_relevant_knowledge(), BM25Okapi (+24 more)
 
 ### Community 2 - "extract_cve_info"
 Cohesion: 0.24
@@ -88,39 +89,39 @@ Nodes (11): extract_cve_info(), extract_cvss_info(), process(), process_cves(), 
 
 ### Community 3 - "predict_cwe_from_code"
 Cohesion: 0.08
-Nodes (42): parametrize, analyze_file(), analyze_mitigations(), predict(), predict_cwe_from_code(), Any, command, Path (+34 more)
+Nodes (43): parametrize, analyze_file(), analyze_mitigations(), predict(), predict_cwe_from_code(), Any, command, Path (+35 more)
 
 ### Community 4 - "fetch"
 Cohesion: 0.29
 Nodes (9): fetch(), fetch_cves_by_cwe(), Any, command, Path, Save raw CVE data to JSON file, Fetch CVE data from NVD API for specified CWEs, Fetch CVE data for specific CWE IDs from NVD API Args: cwe_ids: List of CWE… (+1 more)
 
-### Community 5 - "evaluate.py"
+### Community 5 - "knowledge_reasoning.py"
 Cohesion: 0.06
-Nodes (68): RuntimeError, compute_rq1_cwe_metrics(), compute_rq2_retrieval_metrics(), compute_rq3_rq4_detection_metrics(), evaluate_system(), load_evaluation_dataset(), evaluate_patched_samples(), Any (+60 more)
+Nodes (69): RuntimeError, compute_rq1_cwe_metrics(), compute_rq2_retrieval_metrics(), compute_rq3_rq4_detection_metrics(), evaluate_system(), load_evaluation_dataset(), evaluate_patched_samples(), Any (+61 more)
 
 ### Community 6 - "run_pipeline"
 Cohesion: 0.32
 Nodes (7): display_results(), command, Run a command and return success status Args: cmd: Command to run as list…, Display results in a formatted panel Args: step: Step name data: Data to…, Run the complete end-to-end pipeline: Source Code → CWE Prediction → CVEs →…, run_command(), run_pipeline()
 
 ### Community 7 - "server.py"
-Cohesion: 0.27
-Nodes (10): BaseModel, get, post, analyze_code(), AnalyzeRequest, get_sample_content(), health_check(), index_page() (+2 more)
+Cohesion: 0.33
+Nodes (8): BaseModel, get, AnalyzeRequest, get_sample_content(), health_check(), index_page(), list_samples(), VerifyRequest
 
 ### Community 8 - "run_step"
 Cohesion: 0.67
 Nodes (3): main(), Run a command and return success, run_step()
 
-### Community 9 - "gcc_verifier.py"
-Cohesion: 0.05
-Nodes (44): main(), Run a command and return success, run_command(), skipif, extract_c_code_from_markdown(), get_deterministic_fallback_patch(), Extract C source code from markdown fences (```c ... ``` or ``` ... ```)., Provide audited, compilable reference patches for standard benchmark samples… (+36 more)
+### Community 9 - "verify_and_heal_patch"
+Cohesion: 0.19
+Nodes (12): main(), Run a command and return success, run_command(), extract_c_code_from_markdown(), Extract C source code from markdown fences (```c ... ``` or ``` ... ```)., Synthesize a clean, compilable, patched C implementation fixing the reported…, synthesize_secure_patch(), main() (+4 more)
 
 ### Community 10 - "Forensic Analysis of Phase 2 Evaluation: Empirical Bottlenecks and Root-Cause Diagnostics"
 Cohesion: 0.05
 Nodes (39): 10. Recommended Phase 3 Direction & Technical Priority, 11. Proposed Controlled Phase 3 Experiment (Phase 3.1), 12. Limitations, 1. Executive Summary, 2.1 Dataset Composition & Provenance, 2.2 Frozen Knowledge Base & Zero-Leakage Guarantee, 2.3 Evaluation Summary Metric Table (Phase 2 Baseline), 2. Phase 2 Experimental Setup & Ground-Truth Baseline (+31 more)
 
 ### Community 11 - "test_cwe_hierarchy.py"
-Cohesion: 0.26
-Nodes (15): calculate_hierarchical_boost(), get_cwe_distance(), get_cwe_name(), get_match_type(), main(), Return official MITRE CWE weakness name, or fallback if unregistered., Public helper to get shortest taxonomic distance between two CWE IDs., Public helper to get taxonomic match type string. (+7 more)
+Cohesion: 0.08
+Nodes (40): evaluate_retrieval_system(), is_relevant(), main(), print_comparison_tables(), Any, Path, Check if retrieved item CWE is relevant to ground truth. Args: retrieved_cwe:…, Run retrieval evaluation across given samples for a specific configuration. (+32 more)
 
 ### Community 12 - "Phase 3.1 Technical Report: CWE Predictor Improvement & Retrieval Validation"
 Cohesion: 0.08
@@ -146,9 +147,9 @@ Nodes (20): Verify /api/analyze detects mitigation guards on patched code., Veri
 Cohesion: 0.14
 Nodes (13): 1. Overview & Purpose, 2. Dataset Composition & Scope, 3. Zero-Leakage Guarantee, 4. Complete Dataset Inventory & Provenance, 5. JSON Schema Specification, 6. How to Run the Verification Audit, A. CVE-ID Disjointness, B. Direct Content & Source-Code Disjointness (+5 more)
 
-### Community 18 - "extract_evaluation_cves"
-Cohesion: 0.25
-Nodes (9): Curated Library of Authentic C/C++ CVE Knowledge Records Spans all categories…, build_expanded_knowledge_base(), extract_evaluation_cves(), main(), Path, Construct the expanded zero-leakage knowledge base. Loads original 13 items…, CLI entrypoint for knowledge base expansion and verification., Extract all CVE identifiers present in the evaluation benchmark dataset. (+1 more)
+### Community 18 - "prepare_raft_dataset.py"
+Cohesion: 0.11
+Nodes (31): build_raft_record(), clean_juliet_c_pair(), extract_bigvul_pairs(), _extract_ifdef_block(), extract_juliet_cwe78_pairs(), load_eval_leakage_guards(), main(), _neutralize_juliet_identifiers() (+23 more)
 
 ### Community 19 - "Current State: Working End-to-End Pipeline"
 Cohesion: 0.25
@@ -162,17 +163,21 @@ Nodes (3): authenticate_user_patched(), authenticate_user_vulnerable(), sqlite3
 Cohesion: 0.67
 Nodes (3): cleanup_session_patched(), cleanup_session_vulnerable(), SessionContext
 
-### Community 29 - "normalize_cwe_id"
-Cohesion: 0.27
-Nodes (7): CWEHierarchyGraph, normalize_cwe_id(), Normalize any CWE representation to standard 'CWE-XXX' uppercase format., Graph structure managing MITRE CWE taxonomy traversal and distance queries., Compute shortest taxonomic distance between two CWEs. Returns: 0 for exact…, Determine taxonomic relationship category between two CWEs. Returns: 'exact':…, test_normalize_cwe_id()
+### Community 29 - "TestGccVerifier"
+Cohesion: 0.15
+Nodes (7): skipif, Verify full verify_and_heal_patch lifecycle on packet parser sample., Code with invalid syntax should fail compilation and list errors., A binary that returns non-zero should not be verified., An infinite loop should trigger execution_timeout., Non-existent file should report failure cleanly., TestGccVerifier
 
-### Community 30 - "retrieve_relevant_knowledge"
-Cohesion: 0.25
-Nodes (8): main(), command, Path, Dynamically retrieve relevant knowledge items using BM25 with CWE-aware…, Generate knowledge-augmented explanation for source code vulnerability using…, reason(), retrieve_relevant_knowledge(), test_end_to_end_reasoning_integration()
+### Community 30 - "get_deterministic_fallback_patch"
+Cohesion: 0.17
+Nodes (9): get_deterministic_fallback_patch(), Provide audited, compilable reference patches for standard benchmark samples…, Any, Perform dynamic exploit execution testing to prove exploit neutralization. For…, run_dynamic_exploit_test(), Verify that patched fresh_packet_parser.c passes AST post-patch check., Verify that patched fresh_ping_utility.c passes AST post-patch check., Verify dynamic 100-byte exploit payload crashes unpatched code and passes… (+1 more)
 
-### Community 31 - "benchmark_retrieval.py"
-Cohesion: 0.33
-Nodes (8): evaluate_retrieval_system(), is_relevant(), main(), print_comparison_tables(), Any, Path, Check if retrieved item CWE is relevant to ground truth. Args: retrieved_cwe:…, Run retrieval evaluation across given samples for a specific configuration.
+### Community 31 - "gcc_verifier.py"
+Cohesion: 0.21
+Nodes (9): _check_gcc_available(), _probe_compiler_flags(), VulnSight Step 5: Closed-Loop GCC Sanitizer Patch Verifier. Compiles and runs a…, Return True if gcc is on PATH., Probe whether gcc supports -fsanitize=address,undefined or fall back to stack-…, Result of a single GCC sanitizer compilation + execution attempt., Read a C source file and verify it with compile_and_verify_c_code., VerificationResult (+1 more)
+
+### Community 32 - "compile_and_verify_c_code"
+Cohesion: 0.20
+Nodes (9): post, compile_and_verify_c_code(), Wrap a bare function body or full C source in a minimal main() harness so that…, Compile C source with GCC AddressSanitizer/UBSan or Fortify/Stack-Protector and…, _wrap_with_harness(), analyze_code(), verify_code_patch(), A bare function snippet without main() should be wrapped and verified clean. (+1 more)
 
 ## Knowledge Gaps
 - **100 isolated node(s):** `graphify`, `Components Implemented:`, `Demonstration Results:`, `Files Created:`, `Next Steps for Further Development:` (+95 more)
@@ -182,14 +187,14 @@ Nodes (8): evaluate_retrieval_system(), is_relevant(), main(), print_comparison_
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `retrieve_knowledge()` connect `retrieve_knowledge` to `test_plain_bm25_no_cwe_boost`, `predict_cwe_from_code`, `evaluate.py`, `server.py`, `test_cwe_hierarchy.py`, `normalize_cwe_id`, `retrieve_relevant_knowledge`, `benchmark_retrieval.py`?**
+- **Why does `predict_cwe_from_code()` connect `predict_cwe_from_code` to `compile_and_verify_c_code`, `retrieve_knowledge`, `knowledge_reasoning.py`, `server.py`, `verify_and_heal_patch`, `test_cwe_hierarchy.py`, `prepare_raft_dataset.py`, `gcc_verifier.py`?**
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+- **Why does `analyze_mitigations()` connect `predict_cwe_from_code` to `compile_and_verify_c_code`, `retrieve_knowledge`, `knowledge_reasoning.py`, `server.py`, `verify_and_heal_patch`, `prepare_raft_dataset.py`, `get_deterministic_fallback_patch`, `gcc_verifier.py`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+- **Why does `retrieve_knowledge()` connect `retrieve_knowledge` to `compile_and_verify_c_code`, `predict_cwe_from_code`, `knowledge_reasoning.py`, `server.py`, `test_cwe_hierarchy.py`?**
   _High betweenness centrality (0.050) - this node is a cross-community bridge._
-- **Why does `predict_cwe_from_code()` connect `predict_cwe_from_code` to `retrieve_knowledge`, `evaluate.py`, `server.py`, `gcc_verifier.py`, `retrieve_relevant_knowledge`, `benchmark_retrieval.py`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
-- **Why does `analyze_mitigations()` connect `predict_cwe_from_code` to `gcc_verifier.py`, `evaluate.py`, `retrieve_relevant_knowledge`, `server.py`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
-- **Are the 16 inferred relationships involving `predict_cwe_from_code()` (e.g. with `main()` and `test_build_retrieval_query_incorporates_cwes_and_code()`) actually correct?**
-  _`predict_cwe_from_code()` has 16 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 17 inferred relationships involving `predict_cwe_from_code()` (e.g. with `main()` and `test_build_retrieval_query_incorporates_cwes_and_code()`) actually correct?**
+  _`predict_cwe_from_code()` has 17 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 2 inferred relationships involving `retrieve_knowledge()` (e.g. with `test_retrieval_with_cwe_boosting()` and `test_retrieval_with_cwe_filter()`) actually correct?**
   _`retrieve_knowledge()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 3 inferred relationships involving `build_retrieval_query()` (e.g. with `main()` and `test_build_retrieval_query_incorporates_cwes_and_code()`) actually correct?**

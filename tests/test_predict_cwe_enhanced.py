@@ -296,3 +296,28 @@ def test_case_k_phase2_noisy_cases():
     p10 = predict_cwe_from_code(s10["source_code"], ".c")
     assert len(p10) > 0, "pair10 should have predictions"
     assert p10[0]["cwe_id"] == "CWE-78", f"pair10 top prediction should be CWE-78, got {p10[0]['cwe_id']}"
+
+
+# ==============================================================================
+# Case L: Integer Overflow Wraparound Before Allocation (CWE-190)
+# ==============================================================================
+def test_case_l_cwe190_intermediate_multiplication():
+    code = """
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+
+    void allocate_records(unsigned int count) {
+        // Multiplication can wrap around 32-bit unsigned int
+        unsigned int total_bytes = count * 64;
+        char *records = (char *)malloc(total_bytes);
+        if (!records) return;
+
+        memset(records, 0, count * 64);
+        printf("Allocated %u bytes\\n", total_bytes);
+        free(records);
+    }
+    """
+    preds = predict_cwe_from_code(code, ".c")
+    assert len(preds) > 0
+    assert preds[0]["cwe_id"] == "CWE-190"

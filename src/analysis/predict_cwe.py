@@ -150,8 +150,8 @@ CWE_RULES = {
     "CWE-190": {
         "name": "Integer Overflow or Wraparound",
         "patterns": [
-            r'\b(?:malloc|calloc|realloc)\s*\([^)]*(?:[a-zA-Z0-9_]+\s*\*\s*[a-zA-Z0-9_]+)[^)]*\)',
-            r'\b(?:size|len|count|nbytes|total)\s*=\s*[a-zA-Z0-9_]+\s*\*\s*[a-zA-Z0-9_]+',
+            r'\b(?:malloc|calloc|realloc|memset|memcpy|memmove)\s*\([^;]*(?:[a-zA-Z0-9_]+\s*\*\s*[a-zA-Z0-9_]+)[^;]*\)',
+            r'\b[a-zA-Z0-9_]*(?:size|len|count|nbytes|total|bytes|alloc|bufsize)[a-zA-Z0-9_]*\s*=\s*[a-zA-Z0-9_]+\s*\*\s*[a-zA-Z0-9_]+',
         ],
         "keywords": ["overflow", "integer overflow", "wraparound", "int_max", "size_max", "multiply"],
         "weight": 0.9

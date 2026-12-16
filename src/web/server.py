@@ -4,12 +4,12 @@ FastAPI Demonstration Server & REST API
 Interactive Web Interface for VulnSight: Dynamic CWE-Aware Knowledge-Level RAG.
 
 Provides live endpoints and interactive dashboard for:
-  - Source Code Input & Preset Sample Selection (17 CWEs)
-  - AST Sinks & Mitigation Guard Analysis
-  - MITRE CWE Hierarchy Taxonomy Graph Distance Mapping
-  - Dynamic BM25 Knowledge Retrieval with Hierarchical Boosting
-  - Evidence-Grounded LLM Reasoning (qwen2.5-coder:3b via Ollama)
-  - Closed-Loop GCC Verification
+- Source Code Input & Preset Sample Selection (17 CWEs)
+- AST Sinks & Mitigation Guard Analysis
+- MITRE CWE Hierarchy Taxonomy Graph Distance Mapping
+- Dynamic BM25 Knowledge Retrieval with Hierarchical Boosting
+- Evidence-Grounded LLM Reasoning (qwen2.5-coder:3b via Ollama)
+- Closed-Loop GCC Verification
 """
 
 import json
@@ -281,28 +281,44 @@ def analyze_code(req: AnalyzeRequest):
             }
         t_reasoning = round(time.time() - t_start, 4)
 
-    # Step 5: Closed-Loop GCC Sanitizer & Automated Patch Verification (Optional / Live)
+    # Step 5: Closed-Loop GCC Sanitizer & Automated Patch Verification
     verification_res = None
     t_verification = 0.0
     if req.verify_compiler or req.run_llm:
         t_start = time.time()
-        top_cwe_id = predicted_cwes[0]["cwe_id"] if predicted_cwes else "CWE-119"
-        try:
-            verification_res = verify_and_heal_patch(
-                original_code=req.code,
-                patched_code=None,
-                primary_cwe=top_cwe_id,
-                sample_name="web_analysis",
-                max_retries=2,
-                llm_model=req.model_name,
-                run_dynamic_exploit=True
-            )
-        except Exception as e:
+        llm_says_safe = (
+            isinstance(llm_result, dict)
+            and llm_result.get("detection_result", {}).get("vulnerable") is False
+        )
+        if not predicted_cwes and (not req.run_llm or llm_says_safe):
+            # Already safe: only verify clean compilation, skip exploit/healing loop
+            comp = compile_and_verify_c_code(req.code)
             verification_res = {
-                "verified": False,
-                "compile_success": False,
-                "error": str(e)
+                **comp.to_dict(),
+                "compiler_mode": comp.verifier_mode,
+                "verified": comp.compile_success,
+                "static_check_passed": True,
+                "patch_confidence": 1.0 if comp.compile_success else 0.0,
+                "retries_used": 0,
             }
+        else:
+            top_cwe_id = predicted_cwes[0]["cwe_id"] if predicted_cwes else "CWE-119"
+            try:
+                verification_res = verify_and_heal_patch(
+                    original_code=req.code,
+                    patched_code=None,
+                    primary_cwe=top_cwe_id,
+                    sample_name="web_analysis",
+                    max_retries=2,
+                    llm_model=req.model_name,
+                    run_dynamic_exploit=True
+                )
+            except Exception as e:
+                verification_res = {
+                    "verified": False,
+                    "compile_success": False,
+                    "error": str(e)
+                }
         t_verification = round(time.time() - t_start, 4)
 
     total_time = round(time.time() - start_total, 4)
@@ -333,232 +349,657 @@ def index_page():
     return HTML_CONTENT
 
 
-HTML_CONTENT = """<!DOCTYPE html>
-<html lang="en">
+HTML_CONTENT = r"""<!DOCTYPE html>
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VulnSight: Dynamic CWE-Aware RAG for Explainable Software Security</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>VulnSight — Dynamic CWE-Aware RAG</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
-    body { font-family: 'Inter', sans-serif; }
-    pre, code, textarea { font-family: 'Fira Code', monospace; }
-    .bg-grid { background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0); background-size: 24px 24px; }
-    /* Slim themed scrollbars */
-    * { scrollbar-width: thin; scrollbar-color: #334155 transparent; }
-    *::-webkit-scrollbar { width: 8px; height: 8px; }
-    *::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
-    *::-webkit-scrollbar-thumb:hover { background: #475569; }
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+    pre, code, textarea, .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Subtle dot grid + ambient mesh */
+    .bg-canvas {
+      background-image:
+        radial-gradient(800px 420px at 8% -10%, rgba(34, 211, 238, 0.09), transparent 60%),
+        radial-gradient(800px 420px at 95% -5%, rgba(99, 102, 241, 0.11), transparent 60%),
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    /* Glass surface cards */
+    .surface {
+      background: rgba(17, 17, 20, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .surface-inset {
+      background: rgba(9, 9, 11, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Slim scrollbars */
+- { scrollbar-width: thin; scrollbar-color: rgba(113, 113, 122, 0.35) transparent; }
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-thumb { background: rgba(113, 113, 122, 0.35); border-radius: 9999px; }
+    *::-webkit-scrollbar-thumb:hover { background: rgba(161, 161, 170, 0.5); }
     *::-webkit-scrollbar-track { background: transparent; }
-    /* Subtle ambient glow behind the dashboard */
-    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background: radial-gradient(900px 500px at 10% -10%, rgba(34,211,238,0.10), transparent 60%),
-                  radial-gradient(900px 500px at 100% 0%, rgba(99,102,241,0.12), transparent 60%); }
-    header, main { position: relative; z-index: 1; }
-    /* Keep evidence card headers tidy when shown in a 2-column grid */
-    #evidenceList > div .flex.items-center.justify-between { flex-wrap: wrap; gap: 0.375rem; }
+
+    /* Synchronized code editor line gutter */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+    }
+    #lineNumbers {
+      user-select: none;
+      line-height: 1.625;
+      white-space: pre;
+    }
+    #codeInput {
+      line-height: 1.625;
+      tab-size: 4;
+      white-space: pre;
+      overflow-wrap: normal;
+      overflow-x: auto;
+    }
+
+    /* Shimmer skeleton animation */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, rgba(39,39,42,0.5) 25%, rgba(63,63,70,0.6) 50%, rgba(39,39,42,0.5) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
+    }
+
+    /* Segmented button active state */
+    .seg-btn[data-active="true"] {
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      border-color: rgba(99, 102, 241, 0.45);
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-grid">
-  <!-- Top Navigation Bar -->
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50 px-6 py-3 flex items-center justify-between">
-    <div class="flex items-center space-x-4">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-        <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+<body class="bg-canvas min-h-screen lg:h-screen lg:overflow-hidden flex flex-col antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-zinc-950/80 backdrop-blur-xl px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3.5">
+      <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 via-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 ring-1 ring-white/20">
+        <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
       </div>
       <div>
-        <h1 class="text-lg font-bold bg-gradient-to-r from-cyan-400 via-indigo-300 to-white bg-clip-text text-transparent">
-          VulnSight: Dynamic CWE-Aware RAG
-        </h1>
-        <p class="text-xs text-slate-400">APJ Abdul Kalam Technological University &bull; Amal Jyothi College of Engineering</p>
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white">VulnSight</h1>
+          <span class="px-2 py-0.5 text-[10px] font-medium rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+            CWE-Aware RAG
+          </span>
+        </div>
       </div>
     </div>
-    <div class="flex items-center space-x-3 text-xs">
-      <div id="statusBadge" class="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700">
+
+    <!-- Live Telemetry Status Pills -->
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <div id="statusBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-white/10 text-zinc-300">
         <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span class="text-slate-300">Connecting to Backend...</span>
+        <span>Connecting...</span>
       </div>
-      <div class="px-3 py-1.5 rounded-full bg-indigo-950/70 border border-indigo-700/50 text-indigo-300 font-mono">
-        qwen2.5-coder:3b
+      <div id="gccBadge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-zinc-900 border border-white/10 text-zinc-400 font-mono text-[11px]">
+        <i data-lucide="terminal" class="w-3.5 h-3.5 text-zinc-400"></i>
+        <span>GCC: Checking</span>
+      </div>
+      <div id="activeModelPill" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-950/60 border border-indigo-500/30 text-indigo-300 font-mono text-[11px]">
+        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+        <span id="headerModelName" class="max-w-[160px] truncate">qwen2.5-coder:3b</span>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Layout -->
-  <main class="flex-1 min-h-0 p-4 w-full grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-1 gap-4">
-    <!-- Left Column: Source Code & Controls (5 Cols) -->
-    <div class="lg:col-span-4 min-h-0 flex flex-col space-y-4 lg:overflow-y-auto lg:pr-1">
-      <!-- Preset Sample Loader Card -->
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl">
-        <div class="flex items-center justify-between mb-3">
-          <label class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center">
-            <i class="fa-solid fa-folder-open mr-2 text-indigo-400"></i> Demonstration Presets
-          </label>
-          <span class="text-[10px] text-slate-500">17 CWE Taxonomy</span>
+  <!-- Main Split Workspace -->
+  <main class="flex-1 min-h-0 p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+    <!-- LEFT PANE: Source Code & Pipeline Configuration -->
+    <section class="lg:col-span-5 xl:col-span-4 min-h-0 flex flex-col gap-3.5 lg:overflow-y-auto lg:pr-1">
+
+      <!-- Benchmark Presets Card -->
+      <div class="surface rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-indigo-400"></i>
+            <span>Benchmark Presets</span>
+          </div>
+          <span id="cweTaxonomyBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-400">
+            17 CWEs
+          </span>
         </div>
-        <select id="sampleSelect" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
-          <option value="">-- Choose Authentic Benchmark Sample --</option>
+
+        <!-- Quick-select CWE chips -->
+        <div id="sampleChips" class="flex flex-wrap gap-1.5 mb-2.5"></div>
+
+        <select id="sampleSelect" class="w-full bg-zinc-950/90 border border-white/10 hover:border-white/20 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition">
+          <option value="">Select an authentic C vulnerability sample...</option>
         </select>
-        <p id="sampleDesc" class="text-xs text-slate-400 mt-2 italic min-h-[1.5rem]"></p>
+        <p id="sampleDesc" class="text-[11px] text-zinc-400 mt-2 leading-relaxed hidden"></p>
       </div>
 
-      <!-- Code Editor Card -->
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl flex-1 flex flex-col">
-        <div class="flex items-center justify-between mb-2">
-          <label class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center">
-            <i class="fa-solid fa-code mr-2 text-cyan-400"></i> C/C++ Target Source Code
-          </label>
-          <div class="flex items-center space-x-2 text-xs">
-            <button onclick="clearEditor()" class="text-slate-500 hover:text-slate-300 transition">Clear</button>
+      <!-- Source Code Editor Card -->
+      <div class="surface rounded-2xl p-4 flex-1 flex flex-col min-h-[340px]">
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="file-code-2" class="w-4 h-4 text-cyan-400"></i>
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Target Source</span>
+            <div class="flex items-center bg-zinc-950 border border-white/10 rounded-lg p-0.5 text-[10px] font-mono">
+              <button type="button" data-ext=".c" data-active="true" onclick="setExtension('.c')" class="ext-btn seg-btn px-2 py-0.5 rounded-md border border-transparent text-zinc-400 transition">.c</button>
+              <button type="button" data-ext=".cpp" data-active="false" onclick="setExtension('.cpp')" class="ext-btn seg-btn px-2 py-0.5 rounded-md border border-transparent text-zinc-400 transition">.cpp</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="editorStats" class="text-[10px] font-mono text-zinc-500 mr-1">0 lines</span>
+            <button type="button" onclick="copyEditorCode()" title="Copy code" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" onclick="clearEditor()" title="Clear editor" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
           </div>
         </div>
-        <textarea id="codeInput" class="w-full flex-1 min-h-[240px] bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-emerald-300 focus:outline-none focus:border-cyan-500 leading-relaxed resize-y" placeholder="// Paste C/C++ source code function here..."></textarea>
 
-        <!-- Controls & Execution Options -->
-        <div class="mt-4 pt-3 border-t border-slate-800 space-y-3">
-          <div class="flex items-center justify-between text-xs">
-            <label class="flex items-center space-x-2 text-slate-300 cursor-pointer">
-              <input type="checkbox" id="runLlmCheck" class="rounded bg-slate-950 border-slate-700 text-indigo-600 focus:ring-0">
-              <span>Execute Ollama Reasoning LLM</span>
+        <!-- Line-numbered Editor -->
+        <div class="editor-grid flex-1 min-h-[210px] surface-inset rounded-xl overflow-hidden focus-within:border-cyan-500/50 focus-within:ring-2 focus-within:ring-cyan-500/20 transition">
+          <div id="lineNumbers" class="py-3 pr-2.5 pl-2 text-right text-[11px] font-mono text-zinc-600 bg-zinc-950/60 border-r border-white/[0.06] overflow-hidden">1</div>
+          <textarea
+            id="codeInput"
+            spellcheck="false"
+            class="w-full h-full bg-transparent p-3 text-xs text-emerald-300/95 focus:outline-none resize-none"
+            placeholder="// Paste C/C++ source code here, or select a preset above...
+// Tip: Press Ctrl+Enter to run analysis"
+          ></textarea>
+        </div>
+
+        <!-- Pipeline Controls -->
+        <div class="mt-3.5 pt-3.5 border-t border-white/[0.08] space-y-3">
+          <!-- Toggle Switches -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-950/80 border border-white/[0.07] cursor-pointer hover:border-white/15 transition">
+              <div class="flex flex-col">
+                <span class="text-xs font-medium text-zinc-200">Ollama LLM</span>
+                <span class="text-[10px] text-zinc-500">Grounded reasoning</span>
+              </div>
+              <div class="relative inline-flex items-center">
+                <input type="checkbox" id="runLlmCheck" class="sr-only peer">
+                <div class="w-9 h-5 bg-zinc-800 rounded-full peer peer-checked:bg-indigo-600 transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+              </div>
             </label>
-            <span class="text-slate-500 text-[11px]">(~12-60s)</span>
+
+            <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-950/80 border border-white/[0.07] cursor-pointer hover:border-white/15 transition">
+              <div class="flex flex-col">
+                <span class="text-xs font-medium text-zinc-200">GCC + ASan</span>
+                <span class="text-[10px] text-zinc-500">Closed-loop verify</span>
+              </div>
+              <div class="relative inline-flex items-center">
+                <input type="checkbox" id="verifyCompilerCheck" checked class="sr-only peer">
+                <div class="w-9 h-5 bg-zinc-800 rounded-full peer peer-checked:bg-emerald-600 transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+              </div>
+            </label>
           </div>
 
-          <!-- Reasoning Model Selection -->
-          <div class="flex items-center justify-between text-xs bg-slate-950/80 p-2 rounded-xl border border-slate-800">
-            <label for="modelSelect" class="text-slate-400 flex items-center space-x-1.5 font-medium">
-              <i class="fa-solid fa-microchip text-indigo-400"></i>
-              <span>Reasoning Model:</span>
+          <!-- Model Dropdown -->
+          <div class="flex items-center justify-between gap-2 bg-zinc-950/80 px-3 py-2 rounded-xl border border-white/[0.07]">
+            <label for="modelSelect" class="text-[11px] text-zinc-400 flex items-center gap-1.5 font-medium shrink-0">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i>
+              <span>Model</span>
             </label>
-            <select id="modelSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-indigo-300 font-semibold focus:outline-none focus:border-indigo-500 max-w-[210px] truncate">
+            <select id="modelSelect" class="bg-zinc-900 border border-white/10 rounded-lg px-2.5 py-1 text-xs text-indigo-300 font-medium focus:outline-none focus:border-indigo-500 max-w-[230px] truncate">
               <option value="qwen2.5-coder:3b" selected>qwen2.5-coder:3b (Fast ~15s)</option>
               <option value="qwen2.5-coder:7b">qwen2.5-coder:7b (7B Coder)</option>
-              <option value="qwen2.5-coder:14b">qwen2.5-coder:14b (14B High-Capacity)</option>
-              <option value="hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M">DeepSeek-R1-Distill-7B (Reasoning)</option>
+              <option value="qwen2.5-coder:14b">qwen2.5-coder:14b (14B)</option>
+              <option value="hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M">DeepSeek-R1-Distill-7B</option>
             </select>
           </div>
 
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div>
-              <span class="text-slate-400">Top-K CVEs:</span>
-              <select id="topKSelect" class="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-slate-200 ml-1">
-                <option value="3">3</option>
-                <option value="5" selected>5</option>
-                <option value="10">10</option>
-              </select>
+          <!-- Segmented Hyperparameters -->
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="bg-zinc-950/80 px-2.5 py-2 rounded-xl border border-white/[0.07] flex items-center justify-between">
+              <span class="text-[11px] text-zinc-400">Top-K</span>
+              <div class="flex gap-1">
+                <button type="button" onclick="setTopK(3)" data-topk="3" data-active="false" class="topk-btn seg-btn px-2 py-0.5 rounded-md border border-white/10 text-[11px] font-mono text-zinc-400 hover:text-white transition">3</button>
+                <button type="button" onclick="setTopK(5)" data-topk="5" data-active="true" class="topk-btn seg-btn px-2 py-0.5 rounded-md border border-white/10 text-[11px] font-mono text-zinc-400 hover:text-white transition">5</button>
+                <button type="button" onclick="setTopK(10)" data-topk="10" data-active="false" class="topk-btn seg-btn px-2 py-0.5 rounded-md border border-white/10 text-[11px] font-mono text-zinc-400 hover:text-white transition">10</button>
+              </div>
             </div>
-            <div>
-              <span class="text-slate-400">CWE Boost (&alpha;):</span>
-              <select id="boostSelect" class="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-slate-200 ml-1">
-                <option value="1.0">1.0x</option>
-                <option value="1.5" selected>1.5x</option>
-                <option value="2.0">2.0x</option>
-              </select>
+            <div class="bg-zinc-950/80 px-2.5 py-2 rounded-xl border border-white/[0.07] flex items-center justify-between">
+              <span class="text-[11px] text-zinc-400">Boost α</span>
+              <div class="flex gap-1">
+                <button type="button" onclick="setBoost(1.0)" data-boost="1.0" data-active="false" class="boost-btn seg-btn px-1.5 py-0.5 rounded-md border border-white/10 text-[11px] font-mono text-zinc-400 hover:text-white transition">1.0x</button>
+                <button type="button" onclick="setBoost(1.5)" data-boost="1.5" data-active="true" class="boost-btn seg-btn px-1.5 py-0.5 rounded-md border border-white/10 text-[11px] font-mono text-zinc-400 hover:text-white transition">1.5x</button>
+                <button type="button" onclick="setBoost(2.0)" data-boost="2.0" data-active="false" class="boost-btn seg-btn px-1.5 py-0.5 rounded-md border border-white/10 text-[11px] font-mono text-zinc-400 hover:text-white transition">2.0x</button>
+              </div>
             </div>
           </div>
 
-          <button id="analyzeBtn" onclick="runAnalysis()" class="w-full py-3 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white shadow-lg shadow-indigo-600/30 transition flex items-center justify-center space-x-2">
-            <i class="fa-solid fa-play"></i>
-            <span>Run Complete 5-Step Pipeline</span>
+          <!-- Primary Run Button -->
+          <button id="analyzeBtn" onclick="runAnalysis()" class="w-full py-2.5 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 via-indigo-500 to-violet-600 hover:brightness-110 active:scale-[0.99] text-white shadow-lg shadow-indigo-500/25 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            <span>Run 5-Step Analysis Pipeline</span>
+            <kbd class="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-[10px] font-mono bg-black/25 rounded border border-white/15 text-white/80">Ctrl↵</kbd>
           </button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Right Column: Results & Evidence Dashboard (7 Cols) -->
-    <div class="lg:col-span-8 min-h-0 flex flex-col space-y-4 lg:overflow-y-auto lg:pr-1">
-      <!-- Pipeline Status Ribbon -->
-      <div id="timingsRibbon" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-3 grid grid-cols-4 gap-2 text-center text-xs">
-        <div class="border-r border-slate-800">
-          <div class="text-slate-500 text-[10px]">AST PREDICT</div>
-          <div id="timePredict" class="font-mono text-cyan-400 font-semibold">-</div>
-        </div>
-        <div class="border-r border-slate-800">
-          <div class="text-slate-500 text-[10px]">MITIGATION</div>
-          <div id="timeMitigation" class="font-mono text-emerald-400 font-semibold">-</div>
-        </div>
-        <div class="border-r border-slate-800">
-          <div class="text-slate-500 text-[10px]">BM25 RETRIEVAL</div>
-          <div id="timeRetrieval" class="font-mono text-amber-400 font-semibold">-</div>
-        </div>
-        <div>
-          <div class="text-slate-500 text-[10px]">TOTAL TIME</div>
-          <div id="timeTotal" class="font-mono text-indigo-400 font-semibold">-</div>
-        </div>
-      </div>
+    <!-- RIGHT PANE: Interactive Results Dashboard -->
+    <section class="lg:col-span-7 xl:col-span-8 min-h-0 flex flex-col gap-3.5 lg:overflow-y-auto lg:pr-1">
 
-      <!-- Step 1 & 2: AST Analysis & Defensive Mitigation -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- AST CWE Predictor Card -->
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
-              <i class="fa-solid fa-magnifying-glass-chart text-cyan-400 mr-2"></i> Step 1: Suspected CWEs
-            </span>
+      <!-- 5-Step Pipeline Stepper Bar -->
+      <div class="surface rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 flex-1" id="pipelineStepper">
+          <div data-step="1" class="step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-950/70 border border-white/[0.07] text-[11px] text-zinc-400">
+            <span class="step-dot w-2 h-2 rounded-full bg-zinc-600"></span>
+            <span class="font-medium">1. AST</span>
+            <span class="step-time font-mono text-[10px] text-zinc-500"></span>
           </div>
-          <div id="cwePredictions" class="space-y-2 mt-2">
-            <div class="text-xs text-slate-500 italic">Run pipeline to inspect AST predictions...</div>
+          <div data-step="2" class="step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-950/70 border border-white/[0.07] text-[11px] text-zinc-400">
+            <span class="step-dot w-2 h-2 rounded-full bg-zinc-600"></span>
+            <span class="font-medium">2. Guards</span>
+            <span class="step-time font-mono text-[10px] text-zinc-500"></span>
+          </div>
+          <div data-step="3" class="step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-950/70 border border-white/[0.07] text-[11px] text-zinc-400">
+            <span class="step-dot w-2 h-2 rounded-full bg-zinc-600"></span>
+            <span class="font-medium">3. NVD RAG</span>
+            <span class="step-time font-mono text-[10px] text-zinc-500"></span>
+          </div>
+          <div data-step="4" class="step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-950/70 border border-white/[0.07] text-[11px] text-zinc-400">
+            <span class="step-dot w-2 h-2 rounded-full bg-zinc-600"></span>
+            <span class="font-medium">4. LLM</span>
+            <span class="step-time font-mono text-[10px] text-zinc-500"></span>
+          </div>
+          <div data-step="5" class="step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-950/70 border border-white/[0.07] text-[11px] text-zinc-400">
+            <span class="step-dot w-2 h-2 rounded-full bg-zinc-600"></span>
+            <span class="font-medium">5. GCC</span>
+            <span class="step-time font-mono text-[10px] text-zinc-500"></span>
           </div>
         </div>
 
-        <!-- Mitigation Analyzer Card -->
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
-              <i class="fa-solid fa-shield-virus text-emerald-400 mr-2"></i> Step 2: Mitigation Guards
-            </span>
-            <span id="patchBadge" class="hidden px-2 py-0.5 rounded text-[10px] font-bold"></span>
+        <div class="flex items-center gap-2">
+          <div id="totalTimeBadge" class="hidden px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-[11px] font-mono text-indigo-300">
+            Total: <span id="timeTotal">-</span>
           </div>
-          <div id="mitigationDetails" class="space-y-2 mt-2">
-            <div class="text-xs text-slate-500 italic">Run pipeline to detect bounds & sanitizers...</div>
+          <button id="exportJsonBtn" onclick="exportReport()" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[11px] text-zinc-300 transition cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>JSON</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty Welcome State -->
+      <div id="emptyState" class="surface rounded-2xl p-8 flex-1 flex flex-col items-center justify-center text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-indigo-500/30 flex items-center justify-center mb-4">
+          <i data-lucide="radar" class="w-7 h-7 text-cyan-400"></i>
+        </div>
+        <h2 class="text-base font-semibold text-white mb-1.5">Ready for Vulnerability Analysis</h2>
+        <p class="text-xs text-zinc-400 max-w-md leading-relaxed mb-6">
+          Choose a benchmark C sample on the left or paste your own function to run AST sink prediction, defensive guard detection, hierarchical NVD retrieval, grounded LLM reasoning, and closed-loop GCC/ASan verification.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full max-w-2xl text-left">
+          <div class="surface-inset rounded-xl p-3">
+            <i data-lucide="scan-search" class="w-4 h-4 text-cyan-400 mb-1.5"></i>
+            <div class="text-xs font-medium text-zinc-200">AST Sinks</div>
+            <div class="text-[11px] text-zinc-500">CWE prediction</div>
+          </div>
+          <div class="surface-inset rounded-xl p-3">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-400 mb-1.5"></i>
+            <div class="text-xs font-medium text-zinc-200">Guard Audit</div>
+            <div class="text-[11px] text-zinc-500">Bounds &amp; checks</div>
+          </div>
+          <div class="surface-inset rounded-xl p-3">
+            <i data-lucide="database" class="w-4 h-4 text-amber-400 mb-1.5"></i>
+            <div class="text-xs font-medium text-zinc-200">NVD BM25</div>
+            <div class="text-[11px] text-zinc-500">Taxonomy boost</div>
+          </div>
+          <div class="surface-inset rounded-xl p-3">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-400 mb-1.5"></i>
+            <div class="text-xs font-medium text-zinc-200">GCC + ASan</div>
+            <div class="text-[11px] text-zinc-500">Verified patch</div>
           </div>
         </div>
       </div>
 
-      <!-- Step 3: Retrieved Knowledge Evidence Cards -->
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl flex-1">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
-            <i class="fa-solid fa-database text-amber-400 mr-2"></i> Step 3: Grounded CVE Knowledge (NVD)
-          </span>
-          <span id="kbCountBadge" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">72 Curated CVEs</span>
+      <!-- Loading Skeletons -->
+      <div id="loadingState" class="hidden space-y-3.5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="surface rounded-2xl p-4 space-y-3">
+            <div class="h-4 w-36 rounded skeleton"></div>
+            <div class="h-16 w-full rounded-xl skeleton"></div>
+            <div class="h-14 w-full rounded-xl skeleton"></div>
+          </div>
+          <div class="surface rounded-2xl p-4 space-y-3">
+            <div class="h-4 w-40 rounded skeleton"></div>
+            <div class="h-16 w-full rounded-xl skeleton"></div>
+            <div class="h-14 w-full rounded-xl skeleton"></div>
+          </div>
         </div>
-        <div id="evidenceList" class="grid grid-cols-1 xl:grid-cols-2 gap-3">
-          <div class="col-span-full text-xs text-slate-500 italic">Retrieved historical CVE records will display here with taxonomic distance & boost multipliers...</div>
+        <div class="surface rounded-2xl p-4 space-y-3">
+          <div class="h-4 w-52 rounded skeleton"></div>
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-3">
+            <div class="h-32 rounded-xl skeleton"></div>
+            <div class="h-32 rounded-xl skeleton"></div>
+          </div>
         </div>
       </div>
 
-      <!-- Step 4: Evidence-Grounded LLM Verdict & Explanation -->
-      <div id="llmCard" class="hidden bg-slate-900/90 border border-indigo-900/60 rounded-2xl p-4 shadow-xl">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-indigo-300 uppercase tracking-wider flex items-center">
-            <i class="fa-solid fa-brain text-indigo-400 mr-2"></i> Step 4: Evidence-Grounded Neutral Reasoning
-          </span>
-          <span id="verdictBadge" class="px-2.5 py-1 rounded-full text-xs font-bold"></span>
-        </div>
-        <div id="llmContent" class="space-y-2 text-xs"></div>
-      </div>
+      <!-- Results Container -->
+      <div id="resultsContainer" class="hidden space-y-3.5">
 
-      <!-- Step 5: Closed-Loop GCC + ASan Patch Verification -->
-      <div id="verifyCard" class="hidden bg-slate-900/90 border border-emerald-900/60 rounded-2xl p-4 shadow-xl">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-emerald-300 uppercase tracking-wider flex items-center">
-            <i class="fa-solid fa-microchip text-emerald-400 mr-2"></i> Step 5: Closed-Loop GCC Verification & Patch Repair
-          </span>
-          <span id="compilerBadge" class="px-2.5 py-1 rounded-full text-xs font-bold"></span>
+        <!-- Step 1 & Step 2 Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Step 1: AST CWE Predictions -->
+          <div class="surface rounded-2xl p-4 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                <i data-lucide="scan-search" class="w-4 h-4 text-cyan-400"></i>
+                <span>Step 1: Suspected CWEs</span>
+              </div>
+              <span id="cweCountBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">0 found</span>
+            </div>
+            <div id="cwePredictions" class="space-y-2.5 flex-1"></div>
+          </div>
+
+          <!-- Step 2: Mitigation Guards -->
+          <div class="surface rounded-2xl p-4 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                <span>Step 2: Mitigation Guards</span>
+              </div>
+              <span id="patchBadge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide"></span>
+            </div>
+            <div id="mitigationDetails" class="space-y-2.5 flex-1"></div>
+          </div>
         </div>
-        <div id="verifyContent" class="space-y-2 text-xs"></div>
+
+        <!-- Step 3: Retrieved NVD Knowledge Evidence -->
+        <div class="surface rounded-2xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-300">
+              <i data-lucide="database" class="w-4 h-4 text-amber-400"></i>
+              <span>Step 3: Grounded CVE Knowledge (NVD)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleQueryInspector()" class="flex items-center gap-1 px-2 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-[10px] font-mono text-zinc-300 transition cursor-pointer">
+                <i data-lucide="search-code" class="w-3 h-3 text-amber-400"></i>
+                <span>Inspect Query</span>
+              </button>
+              <span id="kbCountBadge" class="text-[10px] font-mono px-2 py-1 rounded-lg bg-zinc-900 border border-white/10 text-zinc-400">0 matches</span>
+            </div>
+          </div>
+
+          <!-- Collapsible BM25 Query Inspector -->
+          <div id="queryInspector" class="hidden mb-3 p-2.5 rounded-xl surface-inset text-[11px] font-mono text-amber-200/90 break-all">
+            <div class="text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Constructed BM25 Query</div>
+            <div id="queryText"></div>
+          </div>
+
+          <div id="evidenceList" class="grid grid-cols-1 xl:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Step 4: Evidence-Grounded LLM Reasoning -->
+        <div id="llmCard" class="hidden surface rounded-2xl p-4 border-indigo-500/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+              <i data-lucide="brain-circuit" class="w-4 h-4 text-indigo-400"></i>
+              <span>Step 4: Evidence-Grounded LLM Reasoning</span>
+            </div>
+            <span id="verdictBadge" class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide"></span>
+          </div>
+          <div id="llmContent" class="space-y-2.5 text-xs"></div>
+        </div>
+
+        <!-- Step 5: Closed-Loop GCC + ASan Verification -->
+        <div id="verifyCard" class="hidden surface rounded-2xl p-4 border-emerald-500/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-300">
+              <i data-lucide="terminal-square" class="w-4 h-4 text-emerald-400"></i>
+              <span>Step 5: Closed-Loop GCC Verification &amp; Patch Repair</span>
+            </div>
+            <span id="compilerBadge" class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide"></span>
+          </div>
+          <div id="verifyContent" class="space-y-3 text-xs"></div>
+        </div>
+
       </div>
-    </div>
+    </section>
   </main>
 
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
   <script>
-    // Fetch initial health and preset samples
-    window.addEventListener('DOMContentLoaded', async () => {
+    // Application State
+    const state = {
+      extension: '.c',
+      topK: 5,
+      boost: 1.5,
+      samples: [],
+      lastResult: null,
+      lastPatchedCode: null
+    };
+
+    const escapeHtml = (str) => {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    };
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        info: 'border-indigo-500/40 bg-zinc-900/95 text-zinc-100',
+        success: 'border-emerald-500/40 bg-emerald-950/95 text-emerald-200',
+        error: 'border-rose-500/40 bg-rose-950/95 text-rose-200'
+      };
+      const icons = { info: 'info', success: 'check-circle-2', error: 'alert-circle' };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2 px-3.5 py-2.5 rounded-xl border shadow-2xl backdrop-blur-md text-xs font-medium transition-all duration-200 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons({ root: toast });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-1');
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
+    }
+
+    // Editor line numbers & keyboard shortcuts
+    function updateLineNumbers() {
+      const ta = document.getElementById('codeInput');
+      const gutter = document.getElementById('lineNumbers');
+      const lines = ta.value ? ta.value.split(/\r?\n/).length : 1;
+      let nums = '';
+      for (let i = 1; i <= lines; i++) nums += i + '\n';
+      gutter.textContent = nums;
+      document.getElementById('editorStats').textContent = `${lines} ${lines === 1 ? 'line' : 'lines'}`;
+    }
+
+    function jumpToLine(lineNum) {
+      const ta = document.getElementById('codeInput');
+      const lines = ta.value.split(/\r?\n/);
+      if (!lineNum || lineNum < 1 || lineNum > lines.length) return;
+      let start = 0;
+      for (let i = 0; i < lineNum - 1; i++) start += lines[i].length + 1;
+      const end = start + lines[lineNum - 1].length;
+      ta.focus();
+      ta.setSelectionRange(start, end);
+      const lineHeight = 19.5;
+      ta.scrollTop = Math.max(0, (lineNum - 4) * lineHeight);
+      document.getElementById('lineNumbers').scrollTop = ta.scrollTop;
+    }
+
+    function setExtension(ext) {
+      state.extension = ext;
+      document.querySelectorAll('.ext-btn').forEach(b => b.dataset.active = (b.dataset.ext === ext));
+    }
+
+    function setTopK(val) {
+      state.topK = val;
+      document.querySelectorAll('.topk-btn').forEach(b => b.dataset.active = (Number(b.dataset.topk) === val));
+    }
+
+    function setBoost(val) {
+      state.boost = val;
+      document.querySelectorAll('.boost-btn').forEach(b => b.dataset.active = (Number(b.dataset.boost) === val));
+    }
+
+    function toggleQueryInspector() {
+      document.getElementById('queryInspector').classList.toggle('hidden');
+    }
+
+    async function copyEditorCode() {
+      const code = document.getElementById('codeInput').value;
+      if (!code.trim()) {
+        showToast('Editor is empty', 'info');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast('Source code copied to clipboard', 'success');
+      } catch (e) {
+        showToast('Clipboard copy failed', 'error');
+      }
+    }
+
+    async function copyPatchedCode() {
+      if (!state.lastPatchedCode) return;
+      try {
+        await navigator.clipboard.writeText(state.lastPatchedCode);
+        showToast('Verified patch copied to clipboard', 'success');
+      } catch (e) {
+        showToast('Clipboard copy failed', 'error');
+      }
+    }
+
+    function downloadPatchedCode() {
+      if (!state.lastPatchedCode) return;
+      const blob = new Blob([state.lastPatchedCode], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `vulnsight_patched${state.extension || '.c'}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Patched source file downloaded', 'success');
+    }
+
+    function clearEditor() {
+      document.getElementById('codeInput').value = '';
+      document.getElementById('sampleSelect').value = '';
+      const desc = document.getElementById('sampleDesc');
+      desc.textContent = '';
+      desc.classList.add('hidden');
+      document.querySelectorAll('.sample-chip').forEach(c => c.dataset.active = 'false');
+      updateLineNumbers();
+    }
+
+    function exportReport() {
+      if (!state.lastResult) {
+        showToast('Run analysis before exporting report', 'info');
+        return;
+      }
+      const blob = new Blob([JSON.stringify(state.lastResult, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `vulnsight_report_${Date.now()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Security dossier exported as JSON', 'success');
+    }
+
+    function setStepperState(mode, timings = null, options = {}) {
+      const pills = document.querySelectorAll('#pipelineStepper .step-pill');
+      const timeMap = timings ? {
+        1: timings.cwe_prediction_s,
+        2: timings.mitigation_analysis_s,
+        3: timings.bm25_retrieval_s,
+        4: timings.llm_reasoning_s,
+        5: timings.gcc_verification_s
+      } : {};
+
+      pills.forEach(pill => {
+        const step = Number(pill.dataset.step);
+        const dot = pill.querySelector('.step-dot');
+        const timeEl = pill.querySelector('.step-time');
+
+        if (mode === 'running') {
+          const isSkipped = (step === 4 && !options.runLlm) || (step === 5 && !options.verifyCompiler && !options.runLlm);
+          if (isSkipped) {
+            dot.className = 'step-dot w-2 h-2 rounded-full bg-zinc-700';
+            pill.className = 'step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-950/40 border border-white/[0.04] text-[11px] text-zinc-600';
+            timeEl.textContent = 'skip';
+          } else {
+            dot.className = 'step-dot w-2 h-2 rounded-full bg-cyan-400 animate-pulse';
+            pill.className = 'step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-[11px] text-cyan-200';
+            timeEl.textContent = '...';
+          }
+        } else if (mode === 'done') {
+          const isSkipped = (step === 4 && !options.runLlm) || (step === 5 && !options.verifyCompiler && !options.runLlm);
+          if (isSkipped) {
+            dot.className = 'step-dot w-2 h-2 rounded-full bg-zinc-700';
+            pill.className = 'step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-950/40 border border-white/[0.04] text-[11px] text-zinc-600';
+            timeEl.textContent = 'off';
+          } else {
+            dot.className = 'step-dot w-2 h-2 rounded-full bg-emerald-400';
+            pill.className = 'step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-[11px] text-emerald-200';
+            timeEl.textContent = timeMap[step] !== undefined ? `${timeMap[step]}s` : '';
+          }
+        } else {
+          dot.className = 'step-dot w-2 h-2 rounded-full bg-zinc-600';
+          pill.className = 'step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-950/70 border border-white/[0.07] text-[11px] text-zinc-400';
+          timeEl.textContent = '';
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
       checkHealth();
       loadSamples();
+      updateLineNumbers();
+
+      const ta = document.getElementById('codeInput');
+      const gutter = document.getElementById('lineNumbers');
+      ta.addEventListener('input', updateLineNumbers);
+      ta.addEventListener('scroll', () => { gutter.scrollTop = ta.scrollTop; });
+      ta.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          runAnalysis();
+        }
+      });
+
+      document.getElementById('modelSelect').addEventListener('change', (e) => {
+        document.getElementById('headerModelName').textContent = e.target.value;
+      });
     });
 
     async function checkHealth() {
@@ -566,14 +1007,26 @@ HTML_CONTENT = """<!DOCTYPE html>
         const res = await fetch('/api/health');
         const data = await res.json();
         const badge = document.getElementById('statusBadge');
-        if (data.ollama_connected) {
-          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="text-emerald-300">Ollama Connected (${data.available_models.length} Models)</span>`;
-          badge.className = "flex items-center space-x-2 px-3 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-800/60";
+        const gccBadge = document.getElementById('gccBadge');
 
-          // Dynamically populate Reasoning Model dropdown with friendly labels
+        if (data.active_cwes_count) {
+          document.getElementById('cweTaxonomyBadge').textContent = `${data.active_cwes_count} CWEs`;
+        }
+
+        if (data.gcc_verifier_available) {
+          gccBadge.innerHTML = `<i data-lucide="terminal" class="w-3.5 h-3.5 text-emerald-400"></i><span class="text-emerald-300">GCC: ${escapeHtml(data.gcc_verifier_mode || 'Ready')}</span>`;
+          gccBadge.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-500/30 font-mono text-[11px]';
+        } else {
+          gccBadge.innerHTML = `<i data-lucide="terminal" class="w-3.5 h-3.5 text-zinc-500"></i><span class="text-zinc-400">GCC: Unavailable</span>`;
+        }
+
+        if (data.ollama_connected) {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span><span class="text-emerald-300 font-medium">Ollama Live (${data.available_models.length})</span>`;
+          badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-500/30';
+
           if (data.available_models && data.available_models.length > 0) {
             const modelSel = document.getElementById('modelSelect');
-            const currentVal = modelSel ? modelSel.value : 'qwen2.5-coder:3b';
+            const currentVal = modelSel.value;
             const friendlyLabels = {
               'qwen2.5-coder:3b': 'qwen2.5-coder:3b (Fast SLM ~15s)',
               'qwen2.5-coder:7b': 'qwen2.5-coder:7b (7B Coder ~35s)',
@@ -583,26 +1036,62 @@ HTML_CONTENT = """<!DOCTYPE html>
               'hf.co/unsloth/LFM2-8B-A1B-GGUF:latest': 'LFM2-8B',
               'hf.co/unsloth/Qwen3.5-4B-GGUF:UD-Q4_K_XL': 'Qwen3.5-4B'
             };
-            if (modelSel) {
-              modelSel.innerHTML = '';
-              data.available_models.forEach(m => {
-                const opt = document.createElement('option');
-                opt.value = m;
-                opt.textContent = friendlyLabels[m] || m;
-                if (m === 'qwen2.5-coder:3b') opt.selected = true;
-                modelSel.appendChild(opt);
-              });
-              if (currentVal && Array.from(modelSel.options).some(o => o.value === currentVal)) {
-                modelSel.value = currentVal;
-              }
+
+            modelSel.innerHTML = '';
+            data.available_models.forEach(m => {
+              const opt = document.createElement('option');
+              opt.value = m;
+              opt.textContent = friendlyLabels[m] || m;
+              if (m === 'qwen2.5-coder:3b') opt.selected = true;
+              modelSel.appendChild(opt);
+            });
+            if (currentVal && Array.from(modelSel.options).some(o => o.value === currentVal)) {
+              modelSel.value = currentVal;
             }
+            document.getElementById('headerModelName').textContent = modelSel.value;
           }
         } else {
-          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span class="text-amber-300">Ollama Offline (AST & BM25 Active)</span>`;
-          badge.className = "flex items-center space-x-2 px-3 py-1.5 rounded-full bg-amber-950/40 border border-amber-800/60";
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span class="text-amber-300 font-medium">Ollama Offline (AST + BM25)</span>`;
+          badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/40 border border-amber-500/30';
         }
+        if (window.lucide) lucide.createIcons({ root: gccBadge });
       } catch (e) {
         console.error(e);
+      }
+    }
+
+    async function selectPresetSample(id) {
+      const select = document.getElementById('sampleSelect');
+      const desc = document.getElementById('sampleDesc');
+      select.value = id;
+
+      document.querySelectorAll('.sample-chip').forEach(c => {
+        c.dataset.active = (c.dataset.sampleId === id) ? 'true' : 'false';
+      });
+
+      if (!id) {
+        desc.textContent = '';
+        desc.classList.add('hidden');
+        return;
+      }
+
+      const sampleMeta = state.samples.find(x => x.id === id);
+      if (sampleMeta && sampleMeta.description) {
+        desc.textContent = sampleMeta.description;
+        desc.classList.remove('hidden');
+      } else {
+        desc.classList.add('hidden');
+      }
+
+      try {
+        const res = await fetch(`/api/sample/${encodeURIComponent(id)}`);
+        if (!res.ok) throw new Error('Sample could not be loaded');
+        const sData = await res.json();
+        document.getElementById('codeInput').value = sData.content;
+        updateLineNumbers();
+        showToast(`Loaded ${sampleMeta ? sampleMeta.expected_cwe : id}`, 'info');
+      } catch (e) {
+        showToast(e.message, 'error');
       }
     }
 
@@ -610,59 +1099,67 @@ HTML_CONTENT = """<!DOCTYPE html>
       try {
         const res = await fetch('/api/samples');
         const data = await res.json();
+        state.samples = data.samples || [];
+
         const select = document.getElementById('sampleSelect');
-        data.samples.forEach(s => {
+        const chips = document.getElementById('sampleChips');
+        chips.innerHTML = '';
+
+        state.samples.forEach(s => {
           const opt = document.createElement('option');
           opt.value = s.id;
           opt.textContent = `[${s.expected_cwe}] ${s.name}`;
           select.appendChild(opt);
+
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.dataset.sampleId = s.id;
+          chip.dataset.active = 'false';
+          chip.className = 'sample-chip seg-btn px-2 py-1 rounded-lg bg-zinc-950/90 border border-white/10 hover:border-indigo-500/40 text-[10px] font-mono text-zinc-300 transition cursor-pointer';
+          chip.textContent = s.expected_cwe;
+          chip.title = s.name;
+          chip.addEventListener('click', () => selectPresetSample(s.id));
+          chips.appendChild(chip);
         });
 
-        select.addEventListener('change', async (e) => {
-          const id = e.target.value;
-          if (!id) {
-            document.getElementById('sampleDesc').textContent = '';
-            return;
-          }
-          const s = data.samples.find(x => x.id === id);
-          document.getElementById('sampleDesc').textContent = s ? s.description : '';
-          const sRes = await fetch(`/api/sample/${id}`);
-          const sData = await sRes.json();
-          document.getElementById('codeInput').value = sData.content;
-        });
+        select.addEventListener('change', (e) => selectPresetSample(e.target.value));
       } catch (e) {
         console.error(e);
       }
     }
 
-    function clearEditor() {
-      document.getElementById('codeInput').value = '';
-      document.getElementById('sampleSelect').value = '';
-      document.getElementById('sampleDesc').textContent = '';
-    }
-
     async function runAnalysis() {
       const code = document.getElementById('codeInput').value;
       if (!code.trim()) {
-        alert("Please paste C/C++ source code or select a preset sample.");
+        showToast('Paste C/C++ source code or choose a preset sample first.', 'error');
         return;
       }
 
+      const runLlm = document.getElementById('runLlmCheck').checked;
+      const verifyCompiler = document.getElementById('verifyCompilerCheck').checked;
+      const modelSel = document.getElementById('modelSelect');
+      const modelName = modelSel ? modelSel.value : 'qwen2.5-coder:3b';
+
       const btn = document.getElementById('analyzeBtn');
-      const origText = btn.innerHTML;
+      const origHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> Analyzing...`;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Analyzing Pipeline...</span>`;
+      if (window.lucide) lucide.createIcons({ root: btn });
+
+      document.getElementById('emptyState').classList.add('hidden');
+      document.getElementById('resultsContainer').classList.add('hidden');
+      document.getElementById('loadingState').classList.remove('hidden');
+      setStepperState('running', null, { runLlm, verifyCompiler });
 
       try {
-        const modelSel = document.getElementById('modelSelect');
         const payload = {
           code: code,
-          file_extension: ".c",
-          top_k: parseInt(document.getElementById('topKSelect').value),
-          boost_weight: parseFloat(document.getElementById('boostSelect').value),
-          run_llm: document.getElementById('runLlmCheck').checked,
-          model_name: modelSel ? modelSel.value : "qwen2.5-coder:3b",
-          verify_compiler: true
+          file_extension: state.extension,
+          top_k: state.topK,
+          boost_weight: state.boost,
+          run_llm: runLlm,
+          model_name: modelName,
+          verify_compiler: verifyCompiler
         };
 
         const res = await fetch('/api/analyze', {
@@ -672,220 +1169,271 @@ HTML_CONTENT = """<!DOCTYPE html>
         });
 
         const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || `Server returned ${res.status}`);
+        }
+
+        state.lastResult = data;
+        setStepperState('done', data.timings, { runLlm, verifyCompiler });
         renderResults(data);
+        showToast(`Analysis completed in ${data.timings.total_pipeline_s}s`, 'success');
       } catch (e) {
-        alert("Error executing pipeline: " + e.message);
+        document.getElementById('loadingState').classList.add('hidden');
+        document.getElementById('emptyState').classList.remove('hidden');
+        setStepperState('idle');
+        showToast('Pipeline error: ' + e.message, 'error');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = origText;
+        btn.innerHTML = origHtml;
+        if (window.lucide) lucide.createIcons({ root: btn });
       }
     }
 
     function renderResults(data) {
-      // 1. Timings ribbon
-      const ribbon = document.getElementById('timingsRibbon');
-      ribbon.classList.remove('hidden');
-      document.getElementById('timePredict').textContent = data.timings.cwe_prediction_s + 's';
-      document.getElementById('timeMitigation').textContent = data.timings.mitigation_analysis_s + 's';
-      document.getElementById('timeRetrieval').textContent = data.timings.bm25_retrieval_s + 's';
-      document.getElementById('timeTotal').textContent = data.timings.total_pipeline_s + 's';
+      document.getElementById('loadingState').classList.add('hidden');
+      document.getElementById('resultsContainer').classList.remove('hidden');
 
-      // 2. AST Predictions
+      const totalBadge = document.getElementById('totalTimeBadge');
+      totalBadge.classList.remove('hidden');
+      document.getElementById('timeTotal').textContent = `${data.timings.total_pipeline_s}s`;
+
+      const exportBtn = document.getElementById('exportJsonBtn');
+      exportBtn.classList.remove('hidden');
+      exportBtn.classList.add('flex');
+
+      // 1. AST CWE Predictions
+      const preds = data.predicted_cwes || [];
+      document.getElementById('cweCountBadge').textContent = `${preds.length} found`;
       const predDiv = document.getElementById('cwePredictions');
       predDiv.innerHTML = '';
-      if (!data.predicted_cwes || data.predicted_cwes.length === 0) {
-        predDiv.innerHTML = `<div class="text-xs text-slate-500">No known vulnerability signatures detected.</div>`;
+
+      if (preds.length === 0) {
+        predDiv.innerHTML = `<div class="surface-inset rounded-xl p-3 text-xs text-zinc-400">No known vulnerability signatures matched.</div>`;
       } else {
-        data.predicted_cwes.forEach((p, idx) => {
-          const pct = Math.round(p.confidence * 100);
+        preds.forEach((p) => {
+          const pct = Math.round((p.confidence || 0) * 100);
           predDiv.innerHTML += `
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-bold text-xs text-cyan-300">${p.cwe_id}: ${p.cwe_name}</span>
-                <span class="font-mono text-xs font-semibold text-slate-300">${pct}% Conf</span>
+            <div class="surface-inset rounded-xl p-3">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-semibold text-xs text-cyan-300">${escapeHtml(p.cwe_id)}: ${escapeHtml(p.cwe_name)}</span>
+                <span class="font-mono text-[11px] font-semibold text-zinc-300 shrink-0">${pct}%</span>
               </div>
-              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-cyan-500 h-1.5 rounded-full" style="width: ${pct}%"></div>
+              <div class="w-full bg-zinc-800 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-cyan-400 to-indigo-500 h-1.5 rounded-full" style="width: ${pct}%"></div>
               </div>
-              <div class="text-[10px] text-slate-400 mt-1">${p.explanation}</div>
+              <div class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">${escapeHtml(p.explanation)}</div>
             </div>
           `;
         });
       }
 
-      // 3. Mitigation Guards
-      const mit = data.mitigation_analysis;
+      // 2. Mitigation Guards
+      const mit = data.mitigation_analysis || {};
       const patchBadge = document.getElementById('patchBadge');
       patchBadge.classList.remove('hidden');
       if (mit.is_likely_patched) {
-        patchBadge.textContent = "SAFE / MITIGATED";
-        patchBadge.className = "px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+        patchBadge.textContent = 'SAFE / MITIGATED';
+        patchBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
       } else {
-        patchBadge.textContent = "VULNERABLE (UNMITIGATED)";
-        patchBadge.className = "px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40";
+        patchBadge.textContent = 'VULNERABLE (UNMITIGATED)';
+        patchBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-rose-500/15 text-rose-300 border border-rose-500/35';
       }
 
+      const mitScorePct = Math.round((mit.mitigation_score || 0) * 100);
       const mitDiv = document.getElementById('mitigationDetails');
       mitDiv.innerHTML = `
-        <div class="flex justify-between text-xs text-slate-300 mb-2">
-          <span>Mitigation Score:</span>
-          <span class="font-mono font-bold text-emerald-400">${(mit.mitigation_score * 100).toFixed(0)}%</span>
+        <div class="surface-inset rounded-xl p-3">
+          <div class="flex justify-between text-xs text-zinc-300 mb-1.5">
+            <span>Defensive Guard Score</span>
+            <span class="font-mono font-bold text-emerald-400">${mitScorePct}%</span>
+          </div>
+          <div class="w-full bg-zinc-800 rounded-full h-1.5 overflow-hidden">
+            <div class="bg-emerald-500 h-1.5 rounded-full" style="width: ${mitScorePct}%"></div>
+          </div>
         </div>
       `;
 
       if (mit.detected_guards && mit.detected_guards.length > 0) {
-        mit.detected_guards.forEach(g => {
+        mit.detected_guards.forEach((g) => {
+          const lineNum = Number(g.line) || 0;
           mitDiv.innerHTML += `
-            <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs">
-              <div class="flex items-center space-x-1.5 text-emerald-300 font-semibold text-[11px]">
-                <i class="fa-solid fa-shield-check"></i>
-                <span>Line ${g.line || '?'}: ${g.description}</span>
+            <div onclick="${lineNum ? `jumpToLine(${lineNum})` : ''}" class="surface-inset rounded-xl p-2.5 text-xs ${lineNum ? 'cursor-pointer hover:border-emerald-500/40' : ''} transition">
+              <div class="flex items-center justify-between gap-2 text-emerald-300 font-medium text-[11px]">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="shield" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>Line ${lineNum || '?'}: ${escapeHtml(g.description)}</span>
+                </span>
+                ${lineNum ? `<span class="text-[10px] font-mono text-zinc-500">Jump</span>` : ''}
               </div>
-              <div class="text-[10px] font-mono text-slate-400 mt-0.5 truncate">${g.snippet}</div>
+              <div class="text-[10px] font-mono text-zinc-400 mt-1 truncate">${escapeHtml(g.snippet)}</div>
             </div>
           `;
         });
       } else {
-        mitDiv.innerHTML += `<div class="text-xs text-slate-500 italic">No defensive bounds checks or sanitizers detected along execution paths.</div>`;
+        mitDiv.innerHTML += `<div class="surface-inset rounded-xl p-3 text-xs text-zinc-500 italic">No defensive bounds checks or sanitizers detected along execution paths.</div>`;
       }
 
-      // 4. Retrieved CVEs
+      // 3. Retrieved NVD Evidence
+      document.getElementById('queryText').textContent = data.query || '';
+      const evItems = data.retrieved_evidence || [];
+      document.getElementById('kbCountBadge').textContent = `${evItems.length} matches`;
       const evDiv = document.getElementById('evidenceList');
       evDiv.innerHTML = '';
-      if (!data.retrieved_evidence || data.retrieved_evidence.length === 0) {
-        evDiv.innerHTML = `<div class="text-xs text-slate-500 italic">No historical CVE evidence matched.</div>`;
+
+      if (evItems.length === 0) {
+        evDiv.innerHTML = `<div class="col-span-full surface-inset rounded-xl p-3 text-xs text-zinc-500 italic">No historical CVE evidence matched.</div>`;
       } else {
-        data.retrieved_evidence.forEach(item => {
-          let distBadge = `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">Unrelated</span>`;
+        evItems.forEach((item, idx) => {
+          let distBadge = `<span class="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-400 text-[10px] font-mono">Unrelated</span>`;
           if (item.match_type === 'exact') {
-            distBadge = `<span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[10px]">d=0 (Exact Match +150% Boost)</span>`;
+            distBadge = `<span class="px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 text-[10px] font-mono">d=0 Exact (${item.cwe_boost}x)</span>`;
           } else if (item.match_type === 'parent_child') {
-            distBadge = `<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-[10px]">d=1 (Parent-Child +75% Boost)</span>`;
+            distBadge = `<span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[10px] font-mono">d=1 Parent/Child (${item.cwe_boost}x)</span>`;
           } else if (item.match_type === 'sibling' || item.match_type === 'grandparent_grandchild') {
-            distBadge = `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px]">d=2 (Sibling +37.5% Boost)</span>`;
+            distBadge = `<span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-mono">d=2 Sibling (${item.cwe_boost}x)</span>`;
           }
 
+          const hasDetails = item.abstract_cause || item.triggering_action;
+          const detailId = `evDetail_${idx}`;
+
           evDiv.innerHTML += `
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 hover:border-slate-700 transition">
-              <div class="flex items-center justify-between mb-1.5">
-                <div class="flex items-center space-x-2">
-                  <span class="font-bold text-xs text-amber-300">${item.cve_id}</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-mono">${item.cwe_id}</span>
+            <div class="surface-inset rounded-xl p-3 hover:border-white/15 transition flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-semibold text-xs text-amber-300 font-mono">${escapeHtml(item.cve_id)}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-zinc-800/90 text-zinc-300 text-[10px] font-mono">${escapeHtml(item.cwe_id)}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    ${distBadge}
+                    <span class="font-mono text-[11px] font-semibold text-cyan-400">${escapeHtml(item.relevance_score)}</span>
+                  </div>
                 </div>
-                <div class="flex items-center space-x-2">
-                  ${distBadge}
-                  <span class="font-mono text-xs font-bold text-cyan-400">Score: ${item.relevance_score}</span>
-                </div>
+                <p class="text-[11px] text-zinc-300 leading-relaxed">${escapeHtml(item.cve_description)}</p>
               </div>
-              <p class="text-xs text-slate-300 line-clamp-2">${item.cve_description}</p>
-              ${item.fixing_solution ? `<div class="mt-2 text-[11px] text-emerald-400/90 bg-emerald-950/20 border border-emerald-900/30 rounded p-1.5"><strong>Historical Remediation:</strong> ${item.fixing_solution}</div>` : ''}
+              <div class="space-y-1.5">
+                ${item.fixing_solution ? `<div class="text-[11px] text-emerald-300/90 bg-emerald-950/25 border border-emerald-500/20 rounded-lg p-2"><strong class="text-emerald-400">Fix Pattern:</strong> ${escapeHtml(item.fixing_solution)}</div>` : ''}
+                ${hasDetails ? `
+                  <button type="button" onclick="document.getElementById('${detailId}').classList.toggle('hidden')" class="text-[10px] font-mono text-zinc-400 hover:text-zinc-200 underline decoration-zinc-700 cursor-pointer">
+                    Toggle Root Cause &amp; Trigger
+                  </button>
+                  <div id="${detailId}" class="hidden p-2 rounded-lg bg-zinc-900/90 border border-white/[0.06] text-[11px] text-zinc-300 space-y-1">
+                    ${item.abstract_cause ? `<div><span class="text-zinc-500">Root Cause:</span> ${escapeHtml(item.abstract_cause)}</div>` : ''}
+                    ${item.triggering_action ? `<div><span class="text-zinc-500">Trigger:</span> ${escapeHtml(item.triggering_action)}</div>` : ''}
+                  </div>
+                ` : ''}
+              </div>
             </div>
           `;
         });
       }
 
-      // 5. LLM Reasoning
+      // 4. LLM Reasoning
       const llmCard = document.getElementById('llmCard');
       const vBadge = document.getElementById('verdictBadge');
       const llmContent = document.getElementById('llmContent');
       if (data.llm_reasoning) {
         llmCard.classList.remove('hidden');
 
-        // Extract fields from nested schema or fallback to flat schema
-        const isVuln = (data.llm_reasoning.detection_result && data.llm_reasoning.detection_result.vulnerable !== undefined)
-          ? data.llm_reasoning.detection_result.vulnerable
-          : (data.llm_reasoning.is_vulnerable !== undefined ? data.llm_reasoning.is_vulnerable : data.llm_reasoning.vulnerable);
-
-        const primaryCwe = (data.llm_reasoning.cwe_classification && data.llm_reasoning.cwe_classification.primary_cwe)
-          || data.llm_reasoning.cwe_id || data.llm_reasoning.primary_cwe || 'N/A';
-
-        const rootCause = (data.llm_reasoning.vulnerability_explanation && data.llm_reasoning.vulnerability_explanation.root_cause)
-          || data.llm_reasoning.root_cause || 'N/A';
-
-        let evidenceText = 'N/A';
-        if (data.llm_reasoning.vulnerability_explanation && data.llm_reasoning.vulnerability_explanation.retrieved_evidence_analysis) {
-          const evList = data.llm_reasoning.vulnerability_explanation.retrieved_evidence_analysis;
-          if (Array.isArray(evList) && evList.length > 0) {
-            evidenceText = evList.map(e => (typeof e === 'object' ? `${e.cve_id || ''}: ${e.relevance_explanation || e.relevance_to_target || e.analysis || ''}` : e)).join('; ');
-          } else if (typeof evList === 'string') {
-            evidenceText = evList;
-          }
-        } else if (data.llm_reasoning.evidence) {
-          evidenceText = data.llm_reasoning.evidence;
-        }
-
-        const remediationText = (data.llm_reasoning.fixing_recommendations && data.llm_reasoning.fixing_recommendations.general_advice)
-          || data.llm_reasoning.remediation || '';
-
-        const arbitrationRationale = (data.llm_reasoning.detection_result && data.llm_reasoning.detection_result.arbitration_rationale)
-          || data.llm_reasoning.arbitration_rationale || '';
-
-        const modelUsed = (data.llm_reasoning.detection_result && data.llm_reasoning.detection_result.model_used)
-          || data.model_used || (document.getElementById('modelSelect') ? document.getElementById('modelSelect').value : 'qwen2.5-coder:3b');
-
-        if (isVuln === "conflict") {
-          vBadge.textContent = "VERDICT: CONFLICT (AST vs LLM)";
-          vBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/50";
-        } else if (isVuln === true || isVuln === "true") {
-          vBadge.textContent = "VERDICT: VULNERABLE";
-          vBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/50";
+        if (data.llm_reasoning.error) {
+          vBadge.textContent = 'LLM ERROR';
+          vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/40';
+          llmContent.innerHTML = `<div class="surface-inset rounded-xl p-3 text-rose-300">${escapeHtml(data.llm_reasoning.message || 'Unknown error')}</div>`;
         } else {
-          vBadge.textContent = "VERDICT: SAFE / MITIGATED";
-          vBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/50";
-        }
+          const dr = data.llm_reasoning.detection_result || {};
+          const cc = data.llm_reasoning.cwe_classification || {};
+          const ve = data.llm_reasoning.vulnerability_explanation || {};
+          const fr = data.llm_reasoning.fixing_recommendations || {};
 
-        llmContent.innerHTML = `
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between pb-1.5 border-b border-slate-800/80 text-[11px]">
-              <span class="text-slate-400">Reasoning Model:</span>
-              <span class="px-2 py-0.5 rounded font-mono bg-indigo-950 text-indigo-300 border border-indigo-800/60 font-semibold">${modelUsed}</span>
+          const isVuln = dr.vulnerable !== undefined
+            ? dr.vulnerable
+            : (data.llm_reasoning.is_vulnerable !== undefined ? data.llm_reasoning.is_vulnerable : data.llm_reasoning.vulnerable);
+
+          const primaryCwe = cc.primary_cwe || data.llm_reasoning.cwe_id || data.llm_reasoning.primary_cwe || 'N/A';
+          const rootCause = ve.root_cause || data.llm_reasoning.root_cause || 'N/A';
+
+          let evidenceText = 'N/A';
+          if (ve.retrieved_evidence_analysis) {
+            const evList = ve.retrieved_evidence_analysis;
+            if (Array.isArray(evList) && evList.length > 0) {
+              evidenceText = evList.map(e => (typeof e === 'object' ? `${e.cve_id || ''}: ${e.relevance_explanation || e.relevance_to_target || e.analysis || ''}` : e)).join('; ');
+            } else if (typeof evList === 'string') {
+              evidenceText = evList;
+            }
+          } else if (data.llm_reasoning.evidence) {
+            evidenceText = data.llm_reasoning.evidence;
+          }
+
+          const remediationText = fr.general_advice || data.llm_reasoning.remediation || '';
+          const arbitrationRationale = dr.arbitration_rationale || data.llm_reasoning.arbitration_rationale || '';
+          const modelUsed = dr.model_used || data.model_used || 'qwen2.5-coder:3b';
+
+          if (isVuln === 'conflict') {
+            vBadge.textContent = 'VERDICT: CONFLICT (AST vs LLM)';
+            vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+          } else if (isVuln === true || isVuln === 'true') {
+            vBadge.textContent = 'VERDICT: VULNERABLE';
+            vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+          } else {
+            vBadge.textContent = 'VERDICT: SAFE / MITIGATED';
+            vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          }
+
+          llmContent.innerHTML = `
+            <div class="surface-inset rounded-xl p-3.5 space-y-2.5 leading-relaxed">
+              <div class="flex items-center justify-between pb-2 border-b border-white/[0.06] text-[11px]">
+                <span class="text-zinc-400">Reasoning Model</span>
+                <span class="px-2 py-0.5 rounded-md font-mono bg-indigo-950/80 text-indigo-300 border border-indigo-500/30 font-medium">${escapeHtml(modelUsed)}</span>
+              </div>
+              <div><span class="text-zinc-400">Primary Weakness:</span> <strong class="text-cyan-300 font-mono">${escapeHtml(primaryCwe)}</strong></div>
+              <div><span class="text-zinc-400">Root Cause:</span> <span class="text-zinc-200">${escapeHtml(rootCause)}</span></div>
+              <div><span class="text-zinc-400">Grounded Evidence:</span> <span class="text-zinc-300">${escapeHtml(evidenceText)}</span></div>
+              ${arbitrationRationale ? `<div><span class="text-zinc-400">Arbitration Rationale:</span> <span class="text-amber-200/90 italic">${escapeHtml(arbitrationRationale)}</span></div>` : ''}
+              ${remediationText ? `<div class="p-2.5 bg-indigo-950/35 border border-indigo-500/25 rounded-lg text-indigo-200"><strong class="text-indigo-300">Remediation:</strong> ${escapeHtml(remediationText)}</div>` : ''}
             </div>
-            <div><span class="text-slate-400">Primary Weakness:</span> <strong class="text-cyan-300">${primaryCwe}</strong></div>
-            <div><span class="text-slate-400">Root Cause:</span> <span class="text-slate-200">${rootCause}</span></div>
-            <div><span class="text-slate-400">Grounded Evidence:</span> <span class="text-slate-300">${evidenceText}</span></div>
-            ${arbitrationRationale ? `<div><span class="text-slate-400">Arbitration Rationale:</span> <span class="text-amber-200/90 text-xs italic">${arbitrationRationale}</span></div>` : ''}
-            ${remediationText ? `<div class="p-2 bg-indigo-950/30 border border-indigo-800/40 rounded text-indigo-200"><strong class="text-indigo-400">Remediation:</strong> ${remediationText}</div>` : ''}
-          </div>
-        `;
+          `;
+        }
       } else {
         llmCard.classList.add('hidden');
       }
 
-      // 6. Step 5 Closed-Loop GCC Verification & Patch Repair
+      // 5. Closed-Loop GCC + ASan Verification
       const verifyCard = document.getElementById('verifyCard');
       const cBadge = document.getElementById('compilerBadge');
       const vContent = document.getElementById('verifyContent');
       if (data.verification) {
         verifyCard.classList.remove('hidden');
         const v = data.verification;
-        const compOk = v.compile_success;
-        const verified = v.verified;
+        state.lastPatchedCode = v.patched_code || null;
+
+        const compOk = !!v.compile_success;
+        const verified = !!v.verified;
         const dyn = v.dynamic_test || {};
-        const dynOk = dyn.tested ? dyn.payload_neutralized : true;
+        const dynOk = dyn.tested ? !!dyn.payload_neutralized : true;
 
         if (verified && dynOk) {
-          cBadge.textContent = "🛡️ GCC + ASan VERIFIED";
-          cBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/50";
+          cBadge.textContent = 'GCC + ASan VERIFIED';
+          cBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
         } else if (compOk) {
-          cBadge.textContent = "COMPILATION SUCCESS";
-          cBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/50";
+          cBadge.textContent = 'COMPILATION SUCCESS';
+          cBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
         } else {
-          cBadge.textContent = "COMPILATION FAILED";
-          cBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/50";
+          cBadge.textContent = 'COMPILATION FAILED';
+          cBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
         }
 
         let dynHtml = '';
         if (dyn.tested) {
           dynHtml = `
-            <div class="p-2.5 bg-slate-950/80 border border-cyan-900/40 rounded-lg">
-              <div class="flex items-center space-x-1.5 text-cyan-300 font-semibold mb-1">
-                <i class="fa-solid fa-vial-circle-check"></i>
+            <div class="p-2.5 bg-zinc-900/90 border border-cyan-500/25 rounded-xl">
+              <div class="flex items-center gap-1.5 text-cyan-300 font-semibold mb-1.5">
+                <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
                 <span>Dynamic Exploit Neutralization: ${dyn.payload_neutralized ? '<span class="text-emerald-400">PASSED (Exploit Defeated)</span>' : '<span class="text-rose-400">FAILED</span>'}</span>
               </div>
-              <div class="text-[11px] text-slate-300 space-y-0.5 font-mono">
-                ${dyn.vulnerable_status ? `<div>• Vulnerable Binary: <span class="text-rose-300">${dyn.vulnerable_status}</span></div>` : ''}
-                ${dyn.patched_status ? `<div>• Patched Binary: <span class="text-emerald-300">${dyn.patched_status}</span></div>` : ''}
-                ${dyn.payload ? `<div>• Test Payload: <span class="text-amber-300">${dyn.payload}</span></div>` : ''}
+              <div class="text-[11px] text-zinc-300 space-y-0.5 font-mono">
+                ${dyn.vulnerable_status ? `<div>• Vulnerable Binary: <span class="text-rose-300">${escapeHtml(dyn.vulnerable_status)}</span></div>` : ''}
+                ${dyn.patched_status ? `<div>• Patched Binary: <span class="text-emerald-300">${escapeHtml(dyn.patched_status)}</span></div>` : ''}
+                ${dyn.payload ? `<div>• Test Payload: <span class="text-amber-300">${escapeHtml(dyn.payload)}</span></div>` : ''}
               </div>
             </div>
           `;
@@ -895,30 +1443,37 @@ HTML_CONTENT = """<!DOCTYPE html>
         if (v.patched_code) {
           patchHtml = `
             <div class="mt-2">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-slate-400 font-semibold">Verified Safe Replacement Patch:</span>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">Source: ${v.patch_source || 'synthesized'}</span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-zinc-300 font-semibold">Verified Safe Replacement Patch</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 font-mono">Source: ${escapeHtml(v.patch_source || 'synthesized')}</span>
+                  <button type="button" onclick="copyPatchedCode()" class="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[10px] text-zinc-200 transition cursor-pointer">Copy</button>
+                  <button type="button" onclick="downloadPatchedCode()" class="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[10px] text-zinc-200 transition cursor-pointer">Download</button>
+                </div>
               </div>
-              <pre class="p-2.5 bg-slate-950 border border-slate-800 rounded-lg text-emerald-300 text-[11px] font-mono overflow-x-auto max-h-56"><code>${v.patched_code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>
+              <pre class="p-3 bg-zinc-950 border border-white/[0.07] rounded-xl text-emerald-300 text-[11px] font-mono overflow-x-auto max-h-60"><code>${escapeHtml(v.patched_code)}</code></pre>
             </div>
           `;
         }
 
         vContent.innerHTML = `
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
-            <div class="grid grid-cols-2 gap-2 pb-1.5 border-b border-slate-800/80 text-[11px]">
-              <div><span class="text-slate-400">Compiler Mode:</span> <span class="font-mono text-cyan-300 font-semibold">${v.compiler_mode || 'fortify_stack_protect'}</span></div>
-              <div><span class="text-slate-400">Patch Confidence:</span> <span class="font-mono text-emerald-400 font-bold">${((v.patch_confidence || 0.95) * 100).toFixed(0)}%</span></div>
-              <div><span class="text-slate-400">Static Mitigation Check:</span> <span class="font-mono ${v.static_check_passed ? 'text-emerald-400 font-bold' : 'text-amber-400'}">${v.static_check_passed ? 'PASSED (0 Unmitigated Sinks)' : 'WARNING'}</span></div>
-              <div><span class="text-slate-400">Self-Healing Retries:</span> <span class="font-mono text-slate-300">${v.retries_used !== undefined ? v.retries_used : 0}</span></div>
+          <div class="surface-inset rounded-xl p-3.5 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2 pb-2 border-b border-white/[0.06] text-[11px]">
+              <div><span class="text-zinc-400">Compiler Mode:</span> <span class="font-mono text-cyan-300 font-semibold">${escapeHtml(v.compiler_mode || v.verifier_mode || 'fortify_stack_protect')}</span></div>
+              <div><span class="text-zinc-400">Patch Confidence:</span> <span class="font-mono text-emerald-400 font-bold">${(((v.patch_confidence !== undefined ? v.patch_confidence : 0.95)) * 100).toFixed(0)}%</span></div>
+              <div><span class="text-zinc-400">Static Mitigation Check:</span> <span class="font-mono ${v.static_check_passed ? 'text-emerald-400 font-bold' : 'text-amber-400'}">${v.static_check_passed ? 'PASSED (0 Unmitigated Sinks)' : 'WARNING'}</span></div>
+              <div><span class="text-zinc-400">Self-Healing Retries:</span> <span class="font-mono text-zinc-300">${v.retries_used !== undefined ? escapeHtml(v.retries_used) : 0}</span></div>
             </div>
             ${dynHtml}
             ${patchHtml}
           </div>
         `;
       } else {
+        state.lastPatchedCode = null;
         verifyCard.classList.add('hidden');
       }
+
+      if (window.lucide) lucide.createIcons({ root: document.getElementById('resultsContainer') });
     }
   </script>
 </body>
