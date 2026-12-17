@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "src/analysis/predict_cwe.py": {
-    "mtime": 1797398181.449532,
-    "seen": 1797403634.5217087,
-    "ast_hash": "ad5f044c44e8c6deee9993c4e8986cbd",
+    "mtime": 1797491139.3835366,
+    "seen": 1797512442.4056077,
+    "ast_hash": "43bb62cae15aa67b05b1f7578773dbb6",
     "semantic_hash": ""
   },
   "src/ingestion/fetch_nvd.py": {
@@ -144,9 +144,9 @@
     "semantic_hash": "6a0c13e551342134b440471bfb946c7f"
   },
   "src/reasoning/knowledge_reasoning.py": {
-    "mtime": 1792944388.613794,
-    "seen": 1797268808.07994,
-    "ast_hash": "1d5b3801abd7881baa890ed00bdd262e",
+    "mtime": 1797508859.1445923,
+    "seen": 1797512442.4056203,
+    "ast_hash": "8b28ed33da204f4a709c174be8291e2a",
     "semantic_hash": ""
   },
   "src/retrieval/bm25_retrieval.py": {
@@ -348,15 +348,15 @@
     "semantic_hash": ""
   },
   "src/verification/gcc_verifier.py": {
-    "mtime": 1792944022.8775015,
-    "seen": 1797268808.0799456,
-    "ast_hash": "5e4a644bc5d854a2dc809be875532805",
+    "mtime": 1797491807.1457443,
+    "seen": 1797512442.4056292,
+    "ast_hash": "2a57abc16c47ac455a409c00e5fc0338",
     "semantic_hash": ""
   },
   "src/web/server.py": {
-    "mtime": 1797399206.9482365,
-    "seen": 1797403634.5217297,
-    "ast_hash": "c6a103c3b02bb5ef35f5e76509612629",
+    "mtime": 1797508859.3586023,
+    "seen": 1797512442.40563,
+    "ast_hash": "aa52396ace4450e25d49a97d8607a6fa",
     "semantic_hash": ""
   },
   "tests/test_cwe_hierarchy.py": {
@@ -384,9 +384,9 @@
     "semantic_hash": ""
   },
   "tests/test_mitigation_analysis.py": {
-    "mtime": 1792876298.8319287,
-    "seen": 1797268808.0799541,
-    "ast_hash": "2ca20eac1f64a80b7a612ed1fc407bba",
+    "mtime": 1797491156.028225,
+    "seen": 1797512442.4056385,
+    "ast_hash": "00d6f4dcb9b2c01067df30f2238a7a06",
     "semantic_hash": ""
   },
   "tests/test_predict_cwe_enhanced.py": {
@@ -396,15 +396,15 @@
     "semantic_hash": ""
   },
   "tests/test_reasoning_llm.py": {
-    "mtime": 1792392117.595238,
-    "seen": 1792867797.7153006,
-    "ast_hash": "1a3a6c9ef621c5f04555694562997423",
+    "mtime": 1797508881.3415983,
+    "seen": 1797512442.4056418,
+    "ast_hash": "6225764b327d3d03ba1ba03fcf468836",
     "semantic_hash": ""
   },
   "tests/test_web_server.py": {
-    "mtime": 1792944361.7605243,
-    "seen": 1797268808.0799575,
-    "ast_hash": "2735fd2f16d3e4e292c322ccdeb80e2c",
+    "mtime": 1797508859.5906131,
+    "seen": 1797512442.4056425,
+    "ast_hash": "f0176f772cab0c9831a7892da4263b17",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -483,6 +483,18 @@
     "mtime": 1797328118.4665473,
     "seen": 1797403634.5217383,
     "ast_hash": "aed72cd3ffef8c83c76bc04d662d00a1",
+    "semantic_hash": ""
+  },
+  "src/training/distill_raft_teacher.py": {
+    "mtime": 1797491884.6446214,
+    "seen": 1797512442.4056253,
+    "ast_hash": "a0a135ef8c924f8997e057c983e06fe9",
+    "semantic_hash": ""
+  },
+  "tests/test_distill_raft_teacher.py": {
+    "mtime": 1797491911.4089272,
+    "seen": 1797512442.4056349,
+    "ast_hash": "20e452d0ea1d52f03d2b0706d42e2822",
     "semantic_hash": ""
   }
 }

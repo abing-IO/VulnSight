@@ -364,6 +364,7 @@ def analyze_mitigations(
     cwe476_sinks = []
     cwe416_sinks = []
     cwe134_sinks = []
+    cwe190_sinks = []
 
     cwe78_guards = []
     cwe119_guards = []
@@ -669,6 +670,12 @@ def analyze_mitigations(
                 "snippet": line.strip()[:100],
                 "description": "Bounded format function with explicit destination buffer capacity"
             })
+        # Integer overflow sinks (CWE-190): size/allocation multiplication
+        m_mul_call = re.search(r'\b(malloc|calloc|realloc|memset|memcpy|memmove)\s*\([^;]*\b[a-zA-Z0-9_]+\s*\*\s*[a-zA-Z0-9_]+[^;]*\)', line)
+        if m_mul_call:
+            cwe190_sinks.append({"name": m_mul_call.group(1), "line": idx, "snippet": line.strip()[:100], "type": "arithmetic_alloc"})
+        elif re.search(r'\b[a-zA-Z0-9_]*(?:size|len|count|nbytes|total|bytes|alloc|bufsize)[a-zA-Z0-9_]*\s*=\s*[a-zA-Z0-9_]+\s*\*\s*[a-zA-Z0-9_]+', line, re.I):
+            cwe190_sinks.append({"name": "size_multiplication", "line": idx, "snippet": line.strip()[:100], "type": "integer_multiplication"})
 
     # Deduplicate guards by line and type
     all_guards = []
@@ -704,6 +711,8 @@ def analyze_mitigations(
             target_cwes.add("CWE-416")
         if cwe134_sinks or any(g["cwe_target"] == "CWE-134" for g in all_guards):
             target_cwes.add("CWE-134")
+        if cwe190_sinks or any(g["type"] == "overflow_guard" for g in all_guards):
+            target_cwes.add("CWE-190")
 
 
     # 3. CWE-Specific Mitigation Scoping & Patch Likelihood Decision
@@ -739,6 +748,11 @@ def analyze_mitigations(
     cwe134_mitigated = False
     if cwe134_has_sink:
         cwe134_mitigated = any(g["cwe_target"] == "CWE-134" for g in all_guards)
+
+    cwe190_has_sink = len(cwe190_sinks) > 0
+    cwe190_mitigated = False
+    if cwe190_has_sink:
+        cwe190_mitigated = any(g["type"] == "overflow_guard" for g in all_guards)
 
     neutralized_sinks = []
     unmitigated_sinks = []
@@ -785,6 +799,13 @@ def analyze_mitigations(
             neutralized_sinks.extend([s["name"] for s in cwe134_sinks])
         else:
             unmitigated_sinks.extend([s["name"] for s in cwe134_sinks])
+
+    if "CWE-190" in target_cwes and cwe190_has_sink:
+        target_sinks.extend(cwe190_sinks)
+        if cwe190_mitigated:
+            neutralized_sinks.extend([s["name"] for s in cwe190_sinks])
+        else:
+            unmitigated_sinks.extend([s["name"] for s in cwe190_sinks])
 
     # Compute overall is_likely_patched:
     # 1. Must require a recognized sink AND a guard that neutralizes it.

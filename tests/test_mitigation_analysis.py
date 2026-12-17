@@ -227,3 +227,35 @@ def test_build_reasoning_prompt_with_mitigation():
     assert "Is Likely Patched / Mitigated: True" in prompt_with_mit
     assert "Explicit bounds check with early exit" in prompt_with_mit
     assert "Neutralized Dangerous Sinks: strcpy" in prompt_with_mit
+
+
+def test_cwe190_unmitigated_vs_mitigated():
+    vuln_code = """
+    void allocate_records(unsigned int count) {
+        unsigned int total_bytes = count * 64;
+        char *records = (char *)malloc(total_bytes);
+        if (!records) return;
+        memset(records, 0, count * 64);
+        free(records);
+    }
+    """
+    preds_v = predict_cwe_from_code(vuln_code, ".c")
+    res_v = analyze_mitigations(vuln_code, ".c", predicted_cwes=preds_v)
+    assert res_v["is_likely_patched"] is False
+    assert len(res_v["unmitigated_sinks"]) > 0
+
+    safe_code = """
+    #include <limits.h>
+    void allocate_records(unsigned int count) {
+        if (count > UINT_MAX / 64) return;
+        unsigned int total_bytes = count * 64;
+        char *records = (char *)malloc(total_bytes);
+        if (!records) return;
+        memset(records, 0, count * 64);
+        free(records);
+    }
+    """
+    preds_s = predict_cwe_from_code(safe_code, ".c")
+    res_s = analyze_mitigations(safe_code, ".c", predicted_cwes=preds_s)
+    assert res_s["is_likely_patched"] is True
+    assert res_s["mitigation_score"] >= 0.70

@@ -212,3 +212,51 @@ def test_api_verify_with_original_code():
     assert v.get("compile_success") is True
     assert v.get("verified") is True
 
+
+def test_api_health_includes_gemini_optin_fields():
+    """Verify /api/health reports opt-in Gemini configuration without leaking secrets."""
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    data = response.json()
+    assert "gemini_configured" in data
+    assert isinstance(data["gemini_configured"], bool)
+    assert "gemini-3.8-flash" in data.get("gemini_models", [])
+
+
+def test_api_analyze_comparison_mode_mocked(monkeypatch):
+    """Verify /api/analyze supports opt-in Gemini alongside local Ollama comparison."""
+    from unittest.mock import patch
+
+    fake_local = {
+        "detection_result": {"vulnerable": True, "confidence": 0.85, "model_used": "qwen2.5-coder:3b"},
+        "cwe_classification": {"primary_cwe": "CWE-78"},
+        "vulnerability_explanation": {"root_cause": "Local root cause", "retrieved_evidence_analysis": []},
+        "fixing_recommendations": {"general_advice": "Local fix"},
+    }
+    fake_gemini = {
+        "detection_result": {"vulnerable": True, "confidence": 0.92, "model_used": "gemini-3.8-flash"},
+        "cwe_classification": {"primary_cwe": "CWE-78"},
+        "vulnerability_explanation": {"root_cause": "Cloud root cause", "retrieved_evidence_analysis": []},
+        "fixing_recommendations": {"general_advice": "Cloud fix"},
+    }
+
+    with patch("src.web.server.generate_explanation_with_knowledge", return_value=fake_local), \
+         patch("src.web.server.generate_explanation_with_gemini", return_value=fake_gemini):
+        response = client.post(
+            "/api/analyze",
+            json={
+                "code": "int run(char *s) { return system(s); }",
+                "run_llm": True,
+                "run_gemini": True,
+                "gemini_model": "gemini-3.8-flash",
+                "verify_compiler": False,
+            },
+        )
+
+    assert response.status_code == 200
+    res = response.json()
+    assert res["llm_reasoning"]["detection_result"]["model_used"] == "qwen2.5-coder:3b"
+    assert res["gemini_reasoning"]["detection_result"]["model_used"] == "gemini-3.8-flash"
+    assert res["gemini_model_used"] == "gemini-3.8-flash"
+    assert "gemini_reasoning_s" in res["timings"]
+

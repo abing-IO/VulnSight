@@ -1,16 +1,16 @@
 {
   "0": "extract_knowledge.py",
-  "1": "retrieve_knowledge",
+  "1": "knowledge_reasoning.py",
   "2": "extract_cve_info",
   "3": "predict_cwe_from_code",
   "4": "fetch",
-  "5": "knowledge_reasoning.py",
+  "5": "evaluate.py",
   "6": "run_pipeline",
   "7": "server.py",
   "8": "run_step",
   "9": "verify_and_heal_patch",
   "10": "Forensic Analysis of Phase 2 Evaluation: Empirical Bottlenecks and Root-Cause Diagnostics",
-  "11": "test_cwe_hierarchy.py",
+  "11": "retrieve_knowledge",
   "12": "Phase 3.1 Technical Report: CWE Predictor Improvement & Retrieval Validation",
   "13": "Phase 3.2 Controlled Evaluation Report: Full Empirical Assessment",
   "14": "Phase 3.2 Post-Experiment Audit Report: Artifact Verification & Anomaly Investigation",
@@ -31,6 +31,6 @@
   "29": "TestGccVerifier",
   "30": "get_deterministic_fallback_patch",
   "31": "gcc_verifier.py",
-  "32": "compile_and_verify_c_code",
+  "32": "extract_evaluation_cves",
   "33": "training/__init__.py"
 }

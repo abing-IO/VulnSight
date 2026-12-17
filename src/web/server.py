@@ -32,7 +32,14 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 from src.analysis.predict_cwe import predict_cwe_from_code, analyze_mitigations, strip_c_comments
 from src.retrieval.bm25_retrieval import build_retrieval_query, retrieve_knowledge
 from src.retrieval.cwe_hierarchy import get_cwe_name, get_cwe_distance, get_match_type, calculate_hierarchical_boost, CWE_DEFINITIONS
-from src.reasoning.knowledge_reasoning import generate_explanation_with_knowledge
+from src.reasoning.knowledge_reasoning import (
+    generate_explanation_with_knowledge,
+    generate_explanation_with_gemini,
+    get_gemini_api_key,
+    list_gemini_models,
+    DEFAULT_GEMINI_MODEL,
+    AVAILABLE_GEMINI_MODELS,
+)
 from src.verification.gcc_verifier import (
     compile_and_verify_c_code,
     verify_and_heal_patch,
@@ -69,6 +76,8 @@ class AnalyzeRequest(BaseModel):
     boost_weight: float = 1.5
     run_llm: bool = False
     model_name: str = "qwen2.5-coder:3b"
+    run_gemini: bool = False
+    gemini_model: str = DEFAULT_GEMINI_MODEL
     verify_compiler: bool = False
 
 
@@ -99,6 +108,8 @@ def health_check():
         "knowledge_base_exists": KB_FILE.exists(),
         "ollama_connected": ollama_ok,
         "available_models": ollama_models,
+        "gemini_configured": bool(get_gemini_api_key()),
+        "gemini_models": list_gemini_models(),
         "active_cwes_count": len(CWE_DEFINITIONS),
         "gcc_verifier_available": GCC_AVAILABLE,
         "gcc_verifier_mode": VERIFIER_MODE
@@ -258,7 +269,7 @@ def analyze_code(req: AnalyzeRequest):
             "fixing_solution": item.get("fixing_solution", {}).get("general_solution", "")
         })
 
-    # Step 4: Evidence-Grounded LLM Reasoning (Optional / Live)
+    # Step 4a: Local Ollama Evidence-Grounded LLM Reasoning (Optional / Default Engine)
     llm_result = None
     t_reasoning = 0.0
     if req.run_llm:
@@ -281,16 +292,41 @@ def analyze_code(req: AnalyzeRequest):
             }
         t_reasoning = round(time.time() - t_start, 4)
 
+    # Step 4b: Opt-In Gemini Cloud Reasoning (Comparison / Fast Demo Mode)
+    gemini_result = None
+    t_gemini = 0.0
+    if req.run_gemini:
+        t_start = time.time()
+        try:
+            gemini_result = generate_explanation_with_gemini(
+                source_code=req.code,
+                predicted_cwe=predicted_cwes,
+                knowledge_items=retrieved_items,
+                gemini_model=req.gemini_model,
+                temperature=0.1,
+                mitigation_analysis=mitigation_res,
+                timeout=60,
+                raise_on_error=False,
+            )
+        except Exception as e:
+            gemini_result = {
+                "error": True,
+                "message": f"Gemini reasoning failed: {str(e)}"
+            }
+        t_gemini = round(time.time() - t_start, 4)
+
     # Step 5: Closed-Loop GCC Sanitizer & Automated Patch Verification
     verification_res = None
     t_verification = 0.0
-    if req.verify_compiler or req.run_llm:
+    if req.verify_compiler or req.run_llm or req.run_gemini:
         t_start = time.time()
+        active_reasoning = llm_result if req.run_llm else gemini_result
         llm_says_safe = (
-            isinstance(llm_result, dict)
-            and llm_result.get("detection_result", {}).get("vulnerable") is False
+            isinstance(active_reasoning, dict)
+            and active_reasoning.get("detection_result", {}).get("vulnerable") is False
         )
-        if not predicted_cwes and (not req.run_llm or llm_says_safe):
+        any_reasoning_requested = req.run_llm or req.run_gemini
+        if not predicted_cwes and (not any_reasoning_requested or llm_says_safe):
             # Already safe: only verify clean compilation, skip exploit/healing loop
             comp = compile_and_verify_c_code(req.code)
             verification_res = {
@@ -303,6 +339,8 @@ def analyze_code(req: AnalyzeRequest):
             }
         else:
             top_cwe_id = predicted_cwes[0]["cwe_id"] if predicted_cwes else "CWE-119"
+            patch_provider = "gemini" if (req.run_gemini and not req.run_llm) else "ollama"
+            patch_model = req.gemini_model if patch_provider == "gemini" else req.model_name
             try:
                 verification_res = verify_and_heal_patch(
                     original_code=req.code,
@@ -310,8 +348,9 @@ def analyze_code(req: AnalyzeRequest):
                     primary_cwe=top_cwe_id,
                     sample_name="web_analysis",
                     max_retries=2,
-                    llm_model=req.model_name,
-                    run_dynamic_exploit=True
+                    llm_model=patch_model,
+                    run_dynamic_exploit=True,
+                    patch_provider=patch_provider,
                 )
             except Exception as e:
                 verification_res = {
@@ -326,11 +365,13 @@ def analyze_code(req: AnalyzeRequest):
     return {
         "status": "success",
         "model_used": req.model_name,
+        "gemini_model_used": req.gemini_model if req.run_gemini else None,
         "timings": {
             "cwe_prediction_s": t_predict,
             "mitigation_analysis_s": t_mitigation,
             "bm25_retrieval_s": t_retrieval,
             "llm_reasoning_s": t_reasoning,
+            "gemini_reasoning_s": t_gemini,
             "gcc_verification_s": t_verification,
             "total_pipeline_s": total_time
         },
@@ -339,6 +380,7 @@ def analyze_code(req: AnalyzeRequest):
         "mitigation_analysis": mitigation_res,
         "retrieved_evidence": evidence_cards,
         "llm_reasoning": llm_result,
+        "gemini_reasoning": gemini_result,
         "verification": verification_res
     }
 
@@ -457,6 +499,10 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
         <span>Connecting...</span>
       </div>
+      <div id="geminiStatusBadge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-zinc-900 border border-white/10 text-zinc-400 font-mono text-[11px]" title="Opt-in Cloud Comparison Engine">
+        <i data-lucide="cloud" class="w-3.5 h-3.5 text-zinc-400"></i>
+        <span>Gemini: Opt-In</span>
+      </div>
       <div id="gccBadge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-zinc-900 border border-white/10 text-zinc-400 font-mono text-[11px]">
         <i data-lucide="terminal" class="w-3.5 h-3.5 text-zinc-400"></i>
         <span>GCC: Checking</span>
@@ -532,42 +578,69 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         <!-- Pipeline Controls -->
         <div class="mt-3.5 pt-3.5 border-t border-white/[0.08] space-y-3">
           <!-- Toggle Switches -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-950/80 border border-white/[0.07] cursor-pointer hover:border-white/15 transition">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-zinc-950/80 border border-white/[0.07] cursor-pointer hover:border-white/15 transition">
               <div class="flex flex-col">
-                <span class="text-xs font-medium text-zinc-200">Ollama LLM</span>
-                <span class="text-[10px] text-zinc-500">Grounded reasoning</span>
+                <span class="text-[11px] font-medium text-zinc-200">Ollama LLM</span>
+                <span class="text-[9px] text-zinc-500">Local (default)</span>
               </div>
-              <div class="relative inline-flex items-center">
+              <div class="relative inline-flex items-center shrink-0">
                 <input type="checkbox" id="runLlmCheck" class="sr-only peer">
-                <div class="w-9 h-5 bg-zinc-800 rounded-full peer peer-checked:bg-indigo-600 transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+                <div class="w-8 h-4.5 bg-zinc-800 rounded-full peer peer-checked:bg-indigo-600 transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:after:translate-x-3.5"></div>
               </div>
             </label>
 
-            <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-950/80 border border-white/[0.07] cursor-pointer hover:border-white/15 transition">
+            <label class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-zinc-950/80 border border-white/[0.07] cursor-pointer hover:border-violet-500/30 transition" title="Opt-in cloud comparison or fast demo mode (requires GEMINI_API_KEY)">
               <div class="flex flex-col">
-                <span class="text-xs font-medium text-zinc-200">GCC + ASan</span>
-                <span class="text-[10px] text-zinc-500">Closed-loop verify</span>
+                <span class="text-[11px] font-medium text-zinc-200">Gemini Cloud</span>
+                <span class="text-[9px] text-zinc-500">Opt-in compare</span>
               </div>
-              <div class="relative inline-flex items-center">
+              <div class="relative inline-flex items-center shrink-0">
+                <input type="checkbox" id="runGeminiCheck" class="sr-only peer">
+                <div class="w-8 h-4.5 bg-zinc-800 rounded-full peer peer-checked:bg-violet-600 transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:after:translate-x-3.5"></div>
+              </div>
+            </label>
+
+            <label class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-zinc-950/80 border border-white/[0.07] cursor-pointer hover:border-white/15 transition">
+              <div class="flex flex-col">
+                <span class="text-[11px] font-medium text-zinc-200">GCC + ASan</span>
+                <span class="text-[9px] text-zinc-500">Patch verify</span>
+              </div>
+              <div class="relative inline-flex items-center shrink-0">
                 <input type="checkbox" id="verifyCompilerCheck" checked class="sr-only peer">
-                <div class="w-9 h-5 bg-zinc-800 rounded-full peer peer-checked:bg-emerald-600 transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+                <div class="w-8 h-4.5 bg-zinc-800 rounded-full peer peer-checked:bg-emerald-600 transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:after:translate-x-3.5"></div>
               </div>
             </label>
           </div>
 
-          <!-- Model Dropdown -->
-          <div class="flex items-center justify-between gap-2 bg-zinc-950/80 px-3 py-2 rounded-xl border border-white/[0.07]">
-            <label for="modelSelect" class="text-[11px] text-zinc-400 flex items-center gap-1.5 font-medium shrink-0">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i>
-              <span>Model</span>
-            </label>
-            <select id="modelSelect" class="bg-zinc-900 border border-white/10 rounded-lg px-2.5 py-1 text-xs text-indigo-300 font-medium focus:outline-none focus:border-indigo-500 max-w-[230px] truncate">
-              <option value="qwen2.5-coder:3b" selected>qwen2.5-coder:3b (Fast ~15s)</option>
-              <option value="qwen2.5-coder:7b">qwen2.5-coder:7b (7B Coder)</option>
-              <option value="qwen2.5-coder:14b">qwen2.5-coder:14b (14B)</option>
-              <option value="hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M">DeepSeek-R1-Distill-7B</option>
-            </select>
+          <!-- Model Dropdowns -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 bg-zinc-950/80 px-3 py-2 rounded-xl border border-white/[0.07]">
+              <label for="modelSelect" class="text-[11px] text-zinc-400 flex items-center gap-1.5 font-medium shrink-0">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i>
+                <span>Local Model</span>
+              </label>
+              <select id="modelSelect" class="bg-zinc-900 border border-white/10 rounded-lg px-2.5 py-1 text-xs text-indigo-300 font-medium focus:outline-none focus:border-indigo-500 max-w-[230px] truncate">
+                <option value="qwen2.5-coder:3b" selected>qwen2.5-coder:3b (Fast ~15s)</option>
+                <option value="qwen2.5-coder:7b">qwen2.5-coder:7b (7B Coder)</option>
+                <option value="qwen2.5-coder:14b">qwen2.5-coder:14b (14B)</option>
+                <option value="hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M">DeepSeek-R1-Distill-7B</option>
+              </select>
+            </div>
+
+            <div id="geminiModelRow" class="hidden flex items-center justify-between gap-2 bg-zinc-950/80 px-3 py-2 rounded-xl border border-violet-500/25">
+              <label for="geminiModelSelect" class="text-[11px] text-violet-300 flex items-center gap-1.5 font-medium shrink-0">
+                <i data-lucide="cloud" class="w-3.5 h-3.5 text-violet-400"></i>
+                <span>Gemini Model</span>
+              </label>
+              <select id="geminiModelSelect" class="bg-zinc-900 border border-violet-500/30 rounded-lg px-2.5 py-1 text-xs text-violet-200 font-medium focus:outline-none focus:border-violet-400 max-w-[230px] truncate">
+                <option value="gemini-3.8-flash" selected>gemini-3.8-flash (Fast ~2s)</option>
+                <option value="gemini-3.5-flash">gemini-3.5-flash (Lightweight)</option>
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen (Coding)</option>
+                <option value="gemini-4-carbon">gemini-4-carbon (Deep Reasoning)</option>
+                <option value="gemini-3.1-pro">gemini-3.1-pro</option>
+              </select>
+            </div>
           </div>
 
           <!-- Segmented Hyperparameters -->
@@ -937,11 +1010,15 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 
     function setStepperState(mode, timings = null, options = {}) {
       const pills = document.querySelectorAll('#pipelineStepper .step-pill');
+      const step4Active = !!(options.runLlm || options.runGemini);
+      const step5Active = !!(options.verifyCompiler || options.runLlm || options.runGemini);
       const timeMap = timings ? {
         1: timings.cwe_prediction_s,
         2: timings.mitigation_analysis_s,
         3: timings.bm25_retrieval_s,
-        4: timings.llm_reasoning_s,
+        4: (options.runLlm && options.runGemini)
+            ? `${timings.llm_reasoning_s}s|${timings.gemini_reasoning_s}s`
+            : (options.runGemini ? timings.gemini_reasoning_s : timings.llm_reasoning_s),
         5: timings.gcc_verification_s
       } : {};
 
@@ -951,7 +1028,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         const timeEl = pill.querySelector('.step-time');
 
         if (mode === 'running') {
-          const isSkipped = (step === 4 && !options.runLlm) || (step === 5 && !options.verifyCompiler && !options.runLlm);
+          const isSkipped = (step === 4 && !step4Active) || (step === 5 && !step5Active);
           if (isSkipped) {
             dot.className = 'step-dot w-2 h-2 rounded-full bg-zinc-700';
             pill.className = 'step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-950/40 border border-white/[0.04] text-[11px] text-zinc-600';
@@ -962,7 +1039,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
             timeEl.textContent = '...';
           }
         } else if (mode === 'done') {
-          const isSkipped = (step === 4 && !options.runLlm) || (step === 5 && !options.verifyCompiler && !options.runLlm);
+          const isSkipped = (step === 4 && !step4Active) || (step === 5 && !step5Active);
           if (isSkipped) {
             dot.className = 'step-dot w-2 h-2 rounded-full bg-zinc-700';
             pill.className = 'step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-950/40 border border-white/[0.04] text-[11px] text-zinc-600';
@@ -970,7 +1047,8 @@ HTML_CONTENT = r"""<!DOCTYPE html>
           } else {
             dot.className = 'step-dot w-2 h-2 rounded-full bg-emerald-400';
             pill.className = 'step-pill flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-[11px] text-emerald-200';
-            timeEl.textContent = timeMap[step] !== undefined ? `${timeMap[step]}s` : '';
+            const tVal = timeMap[step];
+            timeEl.textContent = tVal !== undefined ? (String(tVal).includes('|') ? tVal : `${tVal}s`) : '';
           }
         } else {
           dot.className = 'step-dot w-2 h-2 rounded-full bg-zinc-600';
@@ -1000,6 +1078,13 @@ HTML_CONTENT = r"""<!DOCTYPE html>
       document.getElementById('modelSelect').addEventListener('change', (e) => {
         document.getElementById('headerModelName').textContent = e.target.value;
       });
+
+      const geminiChk = document.getElementById('runGeminiCheck');
+      if (geminiChk) {
+        geminiChk.addEventListener('change', () => {
+          document.getElementById('geminiModelRow').classList.toggle('hidden', !geminiChk.checked);
+        });
+      }
     });
 
     async function checkHealth() {
@@ -1008,6 +1093,43 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         const data = await res.json();
         const badge = document.getElementById('statusBadge');
         const gccBadge = document.getElementById('gccBadge');
+        const gemBadge = document.getElementById('geminiStatusBadge');
+
+        if (gemBadge) {
+          if (data.gemini_configured) {
+            gemBadge.innerHTML = `<i data-lucide="cloud" class="w-3.5 h-3.5 text-violet-400"></i><span class="text-violet-300">Gemini: Opt-In Ready</span>`;
+            gemBadge.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-violet-950/40 border border-violet-500/30 font-mono text-[11px]';
+          } else {
+            gemBadge.innerHTML = `<i data-lucide="cloud-off" class="w-3.5 h-3.5 text-zinc-500"></i><span class="text-zinc-400">Gemini: Key Unset</span>`;
+            gemBadge.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-zinc-900 border border-white/10 font-mono text-[11px]';
+          }
+          if (window.lucide) lucide.createIcons({ root: gemBadge });
+        }
+
+        if (data.gemini_models && data.gemini_models.length > 0) {
+          const gemSel = document.getElementById('geminiModelSelect');
+          if (gemSel) {
+            const prevGem = gemSel.value;
+            const gemLabels = {
+              'gemini-3.8-flash': 'gemini-3.8-flash (Fast ~2s)',
+              'gemini-3.5-flash': 'gemini-3.5-flash (Lightweight)',
+              'gemini-4-hydrogen': 'gemini-4-hydrogen (Coding)',
+              'gemini-4-carbon': 'gemini-4-carbon (Deep Reasoning)',
+              'gemini-3.1-pro': 'gemini-3.1-pro'
+            };
+            gemSel.innerHTML = '';
+            data.gemini_models.forEach((gm, idx) => {
+              const opt = document.createElement('option');
+              opt.value = gm;
+              opt.textContent = gemLabels[gm] || gm;
+              if (gm === 'gemini-3.8-flash' || idx === 0) opt.selected = true;
+              gemSel.appendChild(opt);
+            });
+            if (prevGem && Array.from(gemSel.options).some(o => o.value === prevGem)) {
+              gemSel.value = prevGem;
+            }
+          }
+        }
 
         if (data.active_cwes_count) {
           document.getElementById('cweTaxonomyBadge').textContent = `${data.active_cwes_count} CWEs`;
@@ -1136,9 +1258,12 @@ HTML_CONTENT = r"""<!DOCTYPE html>
       }
 
       const runLlm = document.getElementById('runLlmCheck').checked;
+      const runGemini = document.getElementById('runGeminiCheck').checked;
       const verifyCompiler = document.getElementById('verifyCompilerCheck').checked;
       const modelSel = document.getElementById('modelSelect');
       const modelName = modelSel ? modelSel.value : 'qwen2.5-coder:3b';
+      const geminiSel = document.getElementById('geminiModelSelect');
+      const geminiModel = geminiSel ? geminiSel.value : 'gemini-3.8-flash';
 
       const btn = document.getElementById('analyzeBtn');
       const origHtml = btn.innerHTML;
@@ -1149,7 +1274,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
       document.getElementById('emptyState').classList.add('hidden');
       document.getElementById('resultsContainer').classList.add('hidden');
       document.getElementById('loadingState').classList.remove('hidden');
-      setStepperState('running', null, { runLlm, verifyCompiler });
+      setStepperState('running', null, { runLlm, runGemini, verifyCompiler });
 
       try {
         const payload = {
@@ -1159,6 +1284,8 @@ HTML_CONTENT = r"""<!DOCTYPE html>
           boost_weight: state.boost,
           run_llm: runLlm,
           model_name: modelName,
+          run_gemini: runGemini,
+          gemini_model: geminiModel,
           verify_compiler: verifyCompiler
         };
 
@@ -1174,7 +1301,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         }
 
         state.lastResult = data;
-        setStepperState('done', data.timings, { runLlm, verifyCompiler });
+        setStepperState('done', data.timings, { runLlm, runGemini, verifyCompiler });
         renderResults(data);
         showToast(`Analysis completed in ${data.timings.total_pipeline_s}s`, 'success');
       } catch (e) {
@@ -1216,7 +1343,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
             <div class="surface-inset rounded-xl p-3">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <span class="font-semibold text-xs text-cyan-300">${escapeHtml(p.cwe_id)}: ${escapeHtml(p.cwe_name)}</span>
-                <span class="font-mono text-[11px] font-semibold text-zinc-300 shrink-0">${pct}%</span>
+                <span class="font-mono text-[11px] font-semibold text-zinc-300 shrink-0" title="Heuristic pattern-evidence confidence">${pct}% Conf</span>
               </div>
               <div class="w-full bg-zinc-800 rounded-full h-1.5 overflow-hidden">
                 <div class="bg-gradient-to-r from-cyan-400 to-indigo-500 h-1.5 rounded-full" style="width: ${pct}%"></div>
@@ -1231,12 +1358,15 @@ HTML_CONTENT = r"""<!DOCTYPE html>
       const mit = data.mitigation_analysis || {};
       const patchBadge = document.getElementById('patchBadge');
       patchBadge.classList.remove('hidden');
-      if (mit.is_likely_patched) {
+      if (mit.is_likely_patched === true) {
         patchBadge.textContent = 'SAFE / MITIGATED';
         patchBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
-      } else {
+      } else if (mit.is_likely_patched === false) {
         patchBadge.textContent = 'VULNERABLE (UNMITIGATED)';
         patchBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-rose-500/15 text-rose-300 border border-rose-500/35';
+      } else {
+        patchBadge.textContent = 'NO SINK / UNVERIFIED';
+        patchBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-zinc-700/40 text-zinc-300 border border-zinc-600/50';
       }
 
       const mitScorePct = Math.round((mit.mitigation_score || 0) * 100);
@@ -1328,50 +1458,149 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         });
       }
 
-      // 4. LLM Reasoning
+      // 4. LLM Reasoning & Optional Side-by-Side Gemini Comparison
       const llmCard = document.getElementById('llmCard');
       const vBadge = document.getElementById('verdictBadge');
       const llmContent = document.getElementById('llmContent');
-      if (data.llm_reasoning) {
+
+      const extractReasoningFields = (obj, fallbackModel) => {
+        const dr = obj.detection_result || {};
+        const cc = obj.cwe_classification || {};
+        const ve = obj.vulnerability_explanation || {};
+        const fr = obj.fixing_recommendations || {};
+
+        if (obj.error || dr.vulnerable === null) {
+          return {
+            hasError: true,
+            errorMsg: obj.message || dr.error || ve.error || 'Reasoning backend failed',
+            modelUsed: dr.model_used || fallbackModel
+          };
+        }
+
+        const isVuln = dr.vulnerable !== undefined
+          ? dr.vulnerable
+          : (obj.is_vulnerable !== undefined ? obj.is_vulnerable : obj.vulnerable);
+
+        let evidenceText = 'N/A';
+        if (ve.retrieved_evidence_analysis) {
+          const evList = ve.retrieved_evidence_analysis;
+          if (Array.isArray(evList) && evList.length > 0) {
+            evidenceText = evList.map(e => (typeof e === 'object' ? `${e.cve_id || ''}: ${e.relevance_explanation || e.relevance_to_target || e.analysis || ''}` : e)).join('; ');
+          } else if (typeof evList === 'string') {
+            evidenceText = evList;
+          }
+        } else if (obj.evidence) {
+          evidenceText = obj.evidence;
+        }
+
+        return {
+          hasError: false,
+          isVuln,
+          confidence: dr.confidence !== undefined ? dr.confidence : null,
+          primaryCwe: cc.primary_cwe || obj.cwe_id || obj.primary_cwe || 'N/A',
+          rootCause: ve.root_cause || obj.root_cause || 'N/A',
+          evidenceText,
+          remediationText: fr.general_advice || obj.remediation || '',
+          arbitrationRationale: dr.arbitration_rationale || obj.arbitration_rationale || '',
+          modelUsed: dr.model_used || fallbackModel
+        };
+      };
+
+      const verdictPillHtml = (isVuln) => {
+        if (isVuln === 'conflict') {
+          return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">CONFLICT</span>`;
+        }
+        if (isVuln === true || isVuln === 'true') {
+          return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">VULNERABLE</span>`;
+        }
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">SAFE / MITIGATED</span>`;
+      };
+
+      const renderReasoningBody = (f, tagLabel, tagColor, latencySec) => {
+        if (f.hasError) {
+          return `
+            <div class="surface-inset rounded-xl p-3.5 space-y-2 border-rose-500/30">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-semibold ${tagColor}">${escapeHtml(tagLabel)}</span>
+                <span class="font-mono text-rose-300">FAILED</span>
+              </div>
+              <div class="text-xs text-rose-300">${escapeHtml(f.errorMsg)}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="surface-inset rounded-xl p-3.5 space-y-2.5 leading-relaxed">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2 border-b border-white/[0.06] text-[11px]">
+              <div class="flex items-center gap-1.5">
+                <span class="font-semibold ${tagColor}">${escapeHtml(tagLabel)}</span>
+                <span class="px-2 py-0.5 rounded-md font-mono bg-zinc-900 text-zinc-200 border border-white/10">${escapeHtml(f.modelUsed)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${latencySec ? `<span class="font-mono text-[10px] text-zinc-400">${escapeHtml(latencySec)}s</span>` : ''}
+                ${verdictPillHtml(f.isVuln)}
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span><span class="text-zinc-400">Primary CWE:</span> <strong class="text-cyan-300 font-mono">${escapeHtml(f.primaryCwe)}</strong></span>
+              ${f.confidence !== null ? `<span class="font-mono text-zinc-300">${Math.round(f.confidence * 100)}% Conf</span>` : ''}
+            </div>
+            <div><span class="text-zinc-400">Root Cause:</span> <span class="text-zinc-200">${escapeHtml(f.rootCause)}</span></div>
+            <div><span class="text-zinc-400">Grounded Evidence:</span> <span class="text-zinc-300">${escapeHtml(f.evidenceText)}</span></div>
+            ${f.arbitrationRationale ? `<div><span class="text-zinc-400">Arbitration:</span> <span class="text-amber-200/90 italic">${escapeHtml(f.arbitrationRationale)}</span></div>` : ''}
+            ${f.remediationText ? `<div class="p-2.5 bg-indigo-950/35 border border-indigo-500/25 rounded-lg text-indigo-200"><strong class="text-indigo-300">Remediation:</strong> ${escapeHtml(f.remediationText)}</div>` : ''}
+          </div>
+        `;
+      };
+
+      const hasLocal = !!data.llm_reasoning;
+      const hasGemini = !!data.gemini_reasoning;
+
+      if (hasLocal || hasGemini) {
         llmCard.classList.remove('hidden');
 
-        if (data.llm_reasoning.error) {
-          vBadge.textContent = 'LLM ERROR';
-          vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/40';
-          llmContent.innerHTML = `<div class="surface-inset rounded-xl p-3 text-rose-300">${escapeHtml(data.llm_reasoning.message || 'Unknown error')}</div>`;
-        } else {
-          const dr = data.llm_reasoning.detection_result || {};
-          const cc = data.llm_reasoning.cwe_classification || {};
-          const ve = data.llm_reasoning.vulnerability_explanation || {};
-          const fr = data.llm_reasoning.fixing_recommendations || {};
+        if (hasLocal && hasGemini) {
+          const fLocal = extractReasoningFields(data.llm_reasoning, data.model_used || 'qwen2.5-coder:3b');
+          const fGem = extractReasoningFields(data.gemini_reasoning, data.gemini_model_used || 'gemini-3.8-flash');
+          const tLocal = data.timings ? data.timings.llm_reasoning_s : 0;
+          const tGem = data.timings ? data.timings.gemini_reasoning_s : 0;
 
-          const isVuln = dr.vulnerable !== undefined
-            ? dr.vulnerable
-            : (data.llm_reasoning.is_vulnerable !== undefined ? data.llm_reasoning.is_vulnerable : data.llm_reasoning.vulnerable);
-
-          const primaryCwe = cc.primary_cwe || data.llm_reasoning.cwe_id || data.llm_reasoning.primary_cwe || 'N/A';
-          const rootCause = ve.root_cause || data.llm_reasoning.root_cause || 'N/A';
-
-          let evidenceText = 'N/A';
-          if (ve.retrieved_evidence_analysis) {
-            const evList = ve.retrieved_evidence_analysis;
-            if (Array.isArray(evList) && evList.length > 0) {
-              evidenceText = evList.map(e => (typeof e === 'object' ? `${e.cve_id || ''}: ${e.relevance_explanation || e.relevance_to_target || e.analysis || ''}` : e)).join('; ');
-            } else if (typeof evList === 'string') {
-              evidenceText = evList;
-            }
-          } else if (data.llm_reasoning.evidence) {
-            evidenceText = data.llm_reasoning.evidence;
+          if (!fLocal.hasError && !fGem.hasError && fLocal.isVuln === fGem.isVuln) {
+            vBadge.textContent = `COMPARE AGREE: ${fLocal.isVuln ? 'VULNERABLE' : 'SAFE / MITIGATED'}`;
+            vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          } else if (!fLocal.hasError && !fGem.hasError) {
+            vBadge.textContent = 'COMPARE DISAGREE (LOCAL vs CLOUD)';
+            vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+          } else {
+            vBadge.textContent = 'COMPARISON PARTIAL';
+            vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-zinc-700/40 text-zinc-300 border border-zinc-600/50';
           }
 
-          const remediationText = fr.general_advice || data.llm_reasoning.remediation || '';
-          const arbitrationRationale = dr.arbitration_rationale || data.llm_reasoning.arbitration_rationale || '';
-          const modelUsed = dr.model_used || data.model_used || 'qwen2.5-coder:3b';
+          const speedup = (tLocal > 0 && tGem > 0) ? `${(tLocal / tGem).toFixed(1)}x faster cloud` : '';
+          llmContent.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-violet-950/30 border border-violet-500/25 text-[11px]">
+              <span class="text-violet-200 font-medium">Side-by-Side Comparison: Local Air-Gapped SLM vs Opt-In Gemini Cloud</span>
+              <span class="font-mono text-zinc-300">Local: ${escapeHtml(tLocal)}s · Gemini: ${escapeHtml(tGem)}s ${speedup ? `(${escapeHtml(speedup)})` : ''}</span>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-3">
+              ${renderReasoningBody(fLocal, 'Local Ollama', 'text-indigo-300', tLocal)}
+              ${renderReasoningBody(fGem, 'Gemini Cloud (Opt-In)', 'text-violet-300', tGem)}
+            </div>
+          `;
+        } else {
+          const singleObj = hasLocal ? data.llm_reasoning : data.gemini_reasoning;
+          const f = extractReasoningFields(
+            singleObj,
+            hasLocal ? (data.model_used || 'qwen2.5-coder:3b') : (data.gemini_model_used || 'gemini-3.8-flash')
+          );
+          const lat = data.timings ? (hasLocal ? data.timings.llm_reasoning_s : data.timings.gemini_reasoning_s) : 0;
 
-          if (isVuln === 'conflict') {
+          if (f.hasError) {
+            vBadge.textContent = hasLocal ? 'LLM ERROR' : 'GEMINI ERROR';
+            vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/40';
+          } else if (f.isVuln === 'conflict') {
             vBadge.textContent = 'VERDICT: CONFLICT (AST vs LLM)';
             vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
-          } else if (isVuln === true || isVuln === 'true') {
+          } else if (f.isVuln === true || f.isVuln === 'true') {
             vBadge.textContent = 'VERDICT: VULNERABLE';
             vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
           } else {
@@ -1379,19 +1608,12 @@ HTML_CONTENT = r"""<!DOCTYPE html>
             vBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
           }
 
-          llmContent.innerHTML = `
-            <div class="surface-inset rounded-xl p-3.5 space-y-2.5 leading-relaxed">
-              <div class="flex items-center justify-between pb-2 border-b border-white/[0.06] text-[11px]">
-                <span class="text-zinc-400">Reasoning Model</span>
-                <span class="px-2 py-0.5 rounded-md font-mono bg-indigo-950/80 text-indigo-300 border border-indigo-500/30 font-medium">${escapeHtml(modelUsed)}</span>
-              </div>
-              <div><span class="text-zinc-400">Primary Weakness:</span> <strong class="text-cyan-300 font-mono">${escapeHtml(primaryCwe)}</strong></div>
-              <div><span class="text-zinc-400">Root Cause:</span> <span class="text-zinc-200">${escapeHtml(rootCause)}</span></div>
-              <div><span class="text-zinc-400">Grounded Evidence:</span> <span class="text-zinc-300">${escapeHtml(evidenceText)}</span></div>
-              ${arbitrationRationale ? `<div><span class="text-zinc-400">Arbitration Rationale:</span> <span class="text-amber-200/90 italic">${escapeHtml(arbitrationRationale)}</span></div>` : ''}
-              ${remediationText ? `<div class="p-2.5 bg-indigo-950/35 border border-indigo-500/25 rounded-lg text-indigo-200"><strong class="text-indigo-300">Remediation:</strong> ${escapeHtml(remediationText)}</div>` : ''}
-            </div>
-          `;
+          llmContent.innerHTML = renderReasoningBody(
+            f,
+            hasLocal ? 'Local Ollama' : 'Gemini Cloud (Opt-In)',
+            hasLocal ? 'text-indigo-300' : 'text-violet-300',
+            lat
+          );
         }
       } else {
         llmCard.classList.add('hidden');

@@ -529,6 +529,7 @@ def verify_and_heal_patch(
     llm_model: str = DEFAULT_OLLAMA_MODEL,
     run_dynamic_exploit: bool = True,
     save_dir: Optional[str | Path] = None,
+    patch_provider: str = "ollama",
 ) -> Dict[str, Any]:
     """
     Closed-loop GCC compilation, static mitigation verification, self-healing retry loop,
@@ -562,7 +563,8 @@ def verify_and_heal_patch(
         current_patch, patch_source = synthesize_secure_patch(
             original_code,
             primary_cwe=primary_cwe,
-            model=llm_model
+            model=llm_model,
+            provider=patch_provider,
         )
     else:
         current_patch = patched_code
@@ -636,19 +638,46 @@ Output ONLY the C source code inside a ```c ... ``` markdown block without any e
 """
             healed_code = None
             try:
-                payload = {
-                    "model": llm_model,
-                    "prompt": heal_prompt,
-                    "stream": False,
-                    "options": {"temperature": 0.1, "num_predict": 1024}
-                }
-                h_res = requests.post(OLLAMA_API_BASE, json=payload, timeout=60)
-                if h_res.status_code == 200:
-                    raw_h = h_res.json().get("response", "")
-                    extracted = extract_c_code_from_markdown(raw_h)
-                    if extracted and ("int " in extracted or "void " in extracted) and "{" in extracted:
-                        healed_code = extracted
-                        patch_source = "self_healed"
+                if patch_provider == "gemini":
+                    from reasoning.knowledge_reasoning import (
+                        GEMINI_API_BASE,
+                        DEFAULT_GEMINI_MODEL,
+                        get_gemini_api_key,
+                    )
+                    resolved_key = get_gemini_api_key()
+                    if resolved_key:
+                        g_model = llm_model if llm_model.startswith("gemini") else DEFAULT_GEMINI_MODEL
+                        h_res = requests.post(
+                            f"{GEMINI_API_BASE}/{g_model}:generateContent",
+                            params={"key": resolved_key},
+                            json={
+                                "contents": [{"role": "user", "parts": [{"text": heal_prompt}]}],
+                                "generationConfig": {"temperature": 0.1, "maxOutputTokens": 1536},
+                            },
+                            timeout=60,
+                        )
+                        if h_res.status_code == 200:
+                            cands = h_res.json().get("candidates") or []
+                            parts = ((cands[0].get("content") or {}).get("parts") or []) if cands else []
+                            raw_h = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
+                            extracted = extract_c_code_from_markdown(raw_h)
+                            if extracted and ("int " in extracted or "void " in extracted) and "{" in extracted:
+                                healed_code = extracted
+                                patch_source = "self_healed"
+                else:
+                    payload = {
+                        "model": llm_model,
+                        "prompt": heal_prompt,
+                        "stream": False,
+                        "options": {"temperature": 0.1, "num_predict": 1024}
+                    }
+                    h_res = requests.post(OLLAMA_API_BASE, json=payload, timeout=60)
+                    if h_res.status_code == 200:
+                        raw_h = h_res.json().get("response", "")
+                        extracted = extract_c_code_from_markdown(raw_h)
+                        if extracted and ("int " in extracted or "void " in extracted) and "{" in extracted:
+                            healed_code = extracted
+                            patch_source = "self_healed"
             except Exception:
                 pass
 

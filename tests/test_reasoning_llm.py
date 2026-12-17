@@ -17,10 +17,17 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 from reasoning.knowledge_reasoning import (
     build_reasoning_prompt,
     call_ollama_reasoning,
+    call_gemini_reasoning,
     generate_explanation_with_knowledge,
+    generate_explanation_with_gemini,
+    list_gemini_models,
+    synthesize_secure_patch,
     OllamaReasoningError,
+    GeminiReasoningError,
     OLLAMA_API_BASE,
-    DEFAULT_OLLAMA_MODEL
+    DEFAULT_OLLAMA_MODEL,
+    DEFAULT_GEMINI_MODEL,
+    AVAILABLE_GEMINI_MODELS,
 )
 
 SAMPLE_CODE = """
@@ -345,3 +352,107 @@ def test_generate_explanation_failure_payload():
     # Provenance must still be preserved even on LLM failure!
     assert failed_explanation["knowledge_augmentation"]["knowledge_items_used"] == 2
     assert failed_explanation["knowledge_augmentation"]["retrieved_cves"] == ["CVE-2002-1898", "CVE-1999-0027"]
+
+
+# 9. Test Opt-In Gemini API Missing Key Handling
+def test_gemini_missing_key_handling(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+
+    with pytest.raises(GeminiReasoningError):
+        call_gemini_reasoning("test prompt")
+
+    failed = generate_explanation_with_gemini(
+        source_code=SAMPLE_CODE,
+        predicted_cwe=SAMPLE_PREDICTIONS,
+        knowledge_items=SAMPLE_KNOWLEDGE_ITEMS,
+        raise_on_error=False,
+    )
+    assert failed["detection_result"]["vulnerable"] is None
+    assert "GEMINI_FAILED" in failed["detection_result"]["detection_method"]
+    assert "GEMINI_API_KEY" in failed["detection_result"]["error"]
+
+
+# 10. Test Opt-In Gemini Reasoning Schema Parity (Mocked)
+def test_generate_explanation_with_gemini_mocked(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-dummy-key")
+    gemini_json = json.dumps({
+        "source_code_observations": {"observed_sinks": ["system(buf)"]},
+        "guard_evaluation": {"guards_effective_and_complete": False, "explanation": "No guard"},
+        "vulnerability_analysis": {
+            "root_cause": "Unvalidated input passed to system()",
+            "triggering_condition": "Shell metacharacters in input",
+            "impact": "Remote code execution",
+        },
+        "primary_cwe": {"cwe_id": "CWE-78", "cwe_name": "OS Command Injection", "justification": "system() call"},
+        "retrieved_evidence_analysis": [{"cve_id": "CVE-2002-1898", "relevance_explanation": "Same shell pattern"}],
+        "remediation": {"general_strategy": "Use execve", "concrete_code_fixes": ["Validate input"], "safe_alternatives": ["execvp"]},
+        "is_vulnerable": True,
+        "confidence": 0.91,
+        "limitations": "None",
+    })
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.json.return_value = {
+        "candidates": [{"content": {"parts": [{"text": gemini_json}]}}]
+    }
+
+    with patch("requests.post", return_value=mock_resp) as mock_post:
+        res = generate_explanation_with_gemini(
+            source_code=SAMPLE_CODE,
+            predicted_cwe=SAMPLE_PREDICTIONS,
+            knowledge_items=SAMPLE_KNOWLEDGE_ITEMS,
+            gemini_model=DEFAULT_GEMINI_MODEL,
+        )
+
+    assert mock_post.called
+    assert res["detection_result"]["vulnerable"] is True
+    assert res["detection_result"]["model_used"] == DEFAULT_GEMINI_MODEL
+    assert "Gemini Cloud Opt-In" in res["detection_result"]["detection_method"]
+    assert res["cwe_classification"]["primary_cwe"] == "CWE-78"
+    assert res["vulnerability_explanation"]["retrieved_evidence_analysis"][0]["verified_in_retrieval"] is True
+    assert res["limitations_and_assumptions"]["reasoning_engine"] == "Gemini Cloud API (Opt-In Comparison)"
+
+
+# 11. Test Opt-In Gemini Patch Synthesis (Mocked)
+def test_synthesize_secure_patch_gemini_mocked(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-dummy-key")
+    patched_c = "```c\n#include <stdio.h>\nint safe_fn(void) { return 0; }\n```"
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.json.return_value = {
+        "candidates": [{"content": {"parts": [{"text": patched_c}]}}]
+    }
+
+    with patch("requests.post", return_value=mock_resp):
+        code_out, source_tag = synthesize_secure_patch(
+            source_code="int safe_fn(void) { return 0; }",
+            primary_cwe="CWE-119",
+            model=DEFAULT_GEMINI_MODEL,
+            provider="gemini",
+        )
+
+    assert source_tag == "gemini_synthesized"
+    assert "int safe_fn(void)" in code_out
+
+
+# 12. Test Dynamic Gemini Model Discovery + Fallback
+def test_list_gemini_models_fallback_and_dynamic(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    assert list_gemini_models() == AVAILABLE_GEMINI_MODELS
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-dummy-key")
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.json.return_value = {
+        "models": [
+            {"name": "models/gemini-embedding-001", "supportedGenerationMethods": ["embedContent"]},
+            {"name": "models/gemini-3.8-live", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-4-carbon", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-3.8-flash", "supportedGenerationMethods": ["generateContent"]},
+        ]
+    }
+    with patch("requests.get", return_value=mock_resp):
+        models = list_gemini_models()
+    assert models == ["gemini-3.8-flash", "gemini-4-carbon"]
